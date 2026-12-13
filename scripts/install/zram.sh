@@ -2,7 +2,7 @@
 # =============================================================================
 #  Swap in RAM (zram, compressed): idle memory can leave RAM without touching
 #  the SSD. With no swap at all this machine had OOM kills on ordinary peaks.
-#  Installs from config/etc/:
+#  Installs from assets/etc/:
 #    systemd/zram-generator.conf          /dev/zram0, zstd, up to 8 GiB
 #    sysctl.d/99-vm-zram-parameters.conf  swap eagerly (it's cheap now)
 #    tmpfiles.d/zswap-off.conf            zswap off (no double compression)
@@ -16,7 +16,7 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
-ETC_SRC="$REPO_DIR/config/etc"
+ETC_SRC="$REPO_DIR/assets/etc"
 FILES=(
     systemd/zram-generator.conf
     sysctl.d/99-vm-zram-parameters.conf

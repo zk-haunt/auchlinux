@@ -1,0 +1,30 @@
+## A small audit ruleset (scripts/install/harden-system.sh installs it and
+## loads it with `augenrules --load`): the places changed to gain or keep
+## root, and kernel modules loading. Each rule is worth reading, not noise.
+##   sudo ausearch -i -k <key>     sudo aureport --key --summary
+
+# Start clean, room for bursts, log (not panic) on failure, keep loading if
+# one rule fails. (augenrules moves -D, -b, -f first: if the kernel refuses
+# -b, nothing loads; harden-system.sh warns about the lsm= order behind that.)
+-D
+-b 8192
+-f 1
+-c
+
+# Accounts and groups: who exists, who can become root.
+-w /etc/passwd -p wa -k identity
+-w /etc/shadow -p wa -k identity
+-w /etc/group -p wa -k identity
+-w /etc/gshadow -p wa -k identity
+-w /etc/sudoers -p wa -k sudoers
+-w /etc/sudoers.d/ -p wa -k sudoers
+
+# Persistence: a preloaded library runs in every program; a system unit or a
+# local pacman hook runs as root (packaged hooks under /usr are pacman's own).
+-w /etc/ld.so.preload -p wa -k preload
+-w /etc/systemd/system/ -p wa -k systemd-units
+-w /etc/pacman.d/hooks/ -p wa -k pacman-hooks
+
+# Kernel modules loaded or removed (expected at boot and with new hardware).
+-a always,exit -F arch=b64 -S init_module,finit_module,delete_module -k modules
+-a always,exit -F arch=b32 -S init_module,finit_module,delete_module -k modules

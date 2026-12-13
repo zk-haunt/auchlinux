@@ -1,0 +1,136 @@
+# KDE colours, light (Catppuccin Latte), each blended toward the wallpaper,
+# for light mode. Keep every [Colors:*] group (see kdeglobals).
+
+[Colors:Window]
+BackgroundNormal={{ "#eff1f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+BackgroundAlternate={{ "#e6e9ef" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNormal={{ "#4c4f69" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundInactive={{ "#6c6f85" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundActive={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundLink={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundVisited={{ "#7287fd" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNegative=#d20f39
+ForegroundNeutral=#df8e1d
+ForegroundPositive=#40a02b
+DecorationFocus={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+DecorationHover={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+[Colors:View]
+BackgroundNormal={{ "#e6e9ef" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+BackgroundAlternate={{ "#eff1f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNormal={{ "#4c4f69" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundInactive={{ "#6c6f85" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundActive={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundLink={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundVisited={{ "#7287fd" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNegative=#d20f39
+ForegroundNeutral=#df8e1d
+ForegroundPositive=#40a02b
+DecorationFocus={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+DecorationHover={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+[Colors:Button]
+BackgroundNormal={{ "#ccd0da" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+BackgroundAlternate={{ "#bcc0cc" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNormal={{ "#4c4f69" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundInactive={{ "#6c6f85" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundActive={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundLink={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundVisited={{ "#7287fd" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNegative=#d20f39
+ForegroundNeutral=#df8e1d
+ForegroundPositive=#40a02b
+DecorationFocus={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+DecorationHover={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+[Colors:Selection]
+BackgroundNormal={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+BackgroundAlternate={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNormal={{ "#eff1f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundInactive={{ "#eff1f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundActive={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundLink={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundVisited={{ "#7287fd" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNegative=#d20f39
+ForegroundNeutral=#df8e1d
+ForegroundPositive=#40a02b
+DecorationFocus={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+DecorationHover={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+[Colors:Tooltip]
+BackgroundNormal={{ "#dce0e8" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+BackgroundAlternate={{ "#e6e9ef" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNormal={{ "#4c4f69" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundInactive={{ "#6c6f85" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundActive={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundLink={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundVisited={{ "#7287fd" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNegative=#d20f39
+ForegroundNeutral=#df8e1d
+ForegroundPositive=#40a02b
+DecorationFocus={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+DecorationHover={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+[Colors:Complementary]
+BackgroundNormal={{ "#dce0e8" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+BackgroundAlternate={{ "#e6e9ef" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNormal={{ "#4c4f69" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundInactive={{ "#6c6f85" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundActive={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundLink={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundVisited={{ "#7287fd" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNegative=#d20f39
+ForegroundNeutral=#df8e1d
+ForegroundPositive=#40a02b
+DecorationFocus={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+DecorationHover={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+[Colors:Header]
+BackgroundNormal={{ "#e6e9ef" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+BackgroundAlternate={{ "#eff1f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNormal={{ "#4c4f69" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundInactive={{ "#6c6f85" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundActive={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundLink={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundVisited={{ "#7287fd" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNegative=#d20f39
+ForegroundNeutral=#df8e1d
+ForegroundPositive=#40a02b
+DecorationFocus={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+DecorationHover={{ "#1e66f5" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+[ColorEffects:Disabled]
+Color=172,176,190
+ColorAmount=0
+ColorEffect=0
+ContrastAmount=0.65
+ContrastEffect=1
+IntensityAmount=0.1
+IntensityEffect=2
+
+[ColorEffects:Inactive]
+ChangeSelectionColor=true
+Color=140,143,161
+ColorAmount=0.025
+ColorEffect=2
+ContrastAmount=0.1
+ContrastEffect=2
+Enable=false
+IntensityAmount=0
+IntensityEffect=0
+
+[WM]
+activeBackground=239,241,245
+activeBlend=30,102,245
+activeForeground=76,79,105
+inactiveBackground=230,233,239
+inactiveBlend=140,143,161
+inactiveForeground=108,111,133
+
+[General]
+TerminalApplication=kitty
+
+[Icons]
+Theme=Tela-circle-dracula
+
+[KDE]
+widgetStyle=kvantum
+
+[UiSettings]
+ColorScheme=Auchlinux Latte
+
+[Wallet]
+Enabled=false

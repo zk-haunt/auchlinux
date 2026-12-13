@@ -1,0 +1,18 @@
+[Unit]
+# The desktop shell (~/.config/quickshell/onmeds). No [Install]: it belongs to the
+# Hyprland session, which starts it (bar.sh, from autostart).
+Description=Quickshell desktop shell (bar, notifications, launcher)
+Documentation=https://quickshell.org/docs/
+PartOf=graphical-session.target
+After=graphical-session.target
+# the tray's register first, so a shell restart keeps the icons
+Wants=auch-sni-watcher.service
+After=auch-sni-watcher.service
+
+[Service]
+Type=exec
+# a second start (a manual `qs`) exits instead of stacking a second bar
+ExecStart=/usr/bin/qs -c onmeds --no-duplicate
+Restart=on-failure
+RestartSec=2
+Slice=app-graphical.slice

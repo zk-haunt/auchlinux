@@ -323,7 +323,7 @@ if pacman -Qq v4l2loopback-dkms &>/dev/null; then
 fi
 
 # 9. Hardening (scripts/install/harden-system.sh): firewall, kernel settings, audit, ClamAV
-#    updates and more; re-run it alone after editing config/etc/
+#    updates and more; re-run it alone after editing assets/etc/
 if [[ -x ./scripts/install/harden-system.sh ]]; then
     ./scripts/install/harden-system.sh || warn "System hardening reported an error; re-run ./scripts/install/harden-system.sh to see it."
 fi

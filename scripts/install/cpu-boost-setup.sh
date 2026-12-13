@@ -3,7 +3,7 @@
 # battery). power-profiles-daemon turns boost off only in Powersave, so this
 # installs a switch of its own:
 #   /usr/local/bin/auch-cpu-boost   from scripts/system/: root-owned, writes sysfs
-#   /etc/polkit-1/rules.d/50-auchlinux-cpu-boost.rules   from config/etc/: the
+#   /etc/polkit-1/rules.d/50-auchlinux-cpu-boost.rules   from assets/etc/: the
 #                                   local, active wheel user runs it via pkexec
 # The user side is config/hypr/scripts/cpu-boost.sh. Safe to re-run.
 #
@@ -13,7 +13,7 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 HELPER_SRC="$REPO_DIR/scripts/system/auch-cpu-boost"
-RULE_SRC="$REPO_DIR/config/etc/polkit-1/rules.d/50-auchlinux-cpu-boost.rules"
+RULE_SRC="$REPO_DIR/assets/etc/polkit-1/rules.d/50-auchlinux-cpu-boost.rules"
 HELPER=/usr/local/bin/auch-cpu-boost
 RULE=/etc/polkit-1/rules.d/50-auchlinux-cpu-boost.rules
 

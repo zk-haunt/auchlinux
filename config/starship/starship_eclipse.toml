@@ -1,4 +1,4 @@
-# zk ("Material"): two lines, rounded pills in the terminal's colours (the
+# eclipse (the Eclipse style's prompt): two lines, rounded pills in the terminal's colours (the
 # kitty palette, which follows the wallpaper): the folder, git, and how long a
 # slow command took; the time on the right. The prompt below.
 add_newline = true

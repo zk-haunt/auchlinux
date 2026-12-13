@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # =============================================================================
-#  The login screen: SDDM, a theme to fall back on, then the auch theme on top.
+#  The login screen: SDDM, a theme to fall back on, then the onmeds theme on top.
 #  ./install-sddm.sh (as yourself; asks for sudo)
-#  Later, for the auch theme: sudo ./scripts/extras/update-sddm-theme.sh update
+#  Later, for the onmeds theme: sudo ./scripts/extras/update-sddm-theme.sh update
 # =============================================================================
 set -euo pipefail
 
@@ -42,7 +42,7 @@ for dm in lightdm gdm gdm3 lxdm lxdm-gtk3; do
 done
 sudo systemctl enable sddm
 
-step "3/5  A theme to fall back on, if the auch theme is ever removed"
+step "3/5  A theme to fall back on, if the onmeds theme is ever removed"
 echo "  1) Corners   2) Candy   3) Winter (a snowy video, 17 MB)"
 echo "  4) Simple SDDM 2 (from GitHub)   5) none (SDDM's own)"
 read -rp "  Choice [1-5, default 1]: " choice </dev/tty || choice=1
@@ -82,12 +82,12 @@ else
     echo "  no ~/.face.icon: skipped"
 fi
 
-step "5/5  The auch theme on top (scripts/extras/update-sddm-theme.sh install)"
+step "5/5  The onmeds theme on top (scripts/extras/update-sddm-theme.sh install)"
 if ! sudo "$REPO/scripts/extras/update-sddm-theme.sh" install; then
-    echo "The auch theme didn't go on; SDDM works with the fallback theme." >&2
+    echo "The onmeds theme didn't go on; SDDM works with the fallback theme." >&2
     echo "Try it again with: sudo ./scripts/extras/update-sddm-theme.sh install" >&2
     exit 1
 fi
 
 echo
-echo "Done: reboot, and you log in on SDDM with the auch theme."
+echo "Done: reboot, and you log in on SDDM with the onmeds theme."

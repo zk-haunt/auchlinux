@@ -1,0 +1,8 @@
+# Yazi keys added to the preset's (`~` lists them all; g h, g c, g d exist).
+
+[mgr]
+prepend_keymap = [
+	{ on = [ "g", "p" ], run = "cd ~/Pictures",             desc = "Go to ~/Pictures" },
+	{ on = [ "g", "s" ], run = "cd ~/Pictures/Screenshots", desc = "Go to screenshots" },
+	{ on = [ "g", "w" ], run = "cd ~/Pictures/wallpapers",  desc = "Go to wallpapers" },
+]

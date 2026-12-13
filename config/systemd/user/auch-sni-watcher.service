@@ -1,0 +1,28 @@
+[Unit]
+# The tray's register (sni-watcher.py), outside the shell so a shell restart
+# keeps every tray icon; quickshell.service starts after it. No [Install]:
+# it belongs to the Hyprland session.
+Description=Tray icon register (StatusNotifierWatcher) for the shell
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+# ready once it holds the name, or is queued behind the shell's own watcher
+Type=notify
+NotifyAccess=main
+ExecStart=/usr/bin/python3 -I %h/.config/hypr/scripts/sni-watcher.py
+Restart=on-failure
+RestartSec=2
+Slice=app-graphical.slice
+
+# only the session bus: nothing written, no network, no way up
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+LockPersonality=yes
+RestrictRealtime=yes
+SystemCallArchitectures=native
+MemoryMax=100M

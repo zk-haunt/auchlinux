@@ -1,0 +1,22 @@
+# Yazi theme: layout and symbols only; the colours are the "auch" flavor,
+# which matugen writes from the wallpaper (matugen/templates/yazi-flavor.toml).
+
+[flavor]
+dark  = "auch"
+light = "auch"
+
+[mgr]
+border_symbol = "│"
+marker_symbol = "▎"
+
+# rounded ends on tabs, the hovered row and the status bar, like the bar's islands
+[tabs]
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+[indicator]
+padding = { open = "", close = "" }
+
+[status]
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }

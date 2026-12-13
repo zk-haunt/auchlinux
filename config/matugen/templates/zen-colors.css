@@ -1,0 +1,12 @@
+/* Zen Browser's colours; zen-theme.sh puts them before data/zen-chrome.css
+   in each profile it themes. */
+--auch-accent: {{colors.primary.default.hex}};
+--auch-on-accent: {{colors.on_primary.default.hex}};
+--auch-background: {{colors.surface.default.hex}};
+--auch-window: {{colors.surface_container_low.default.hex}};
+--auch-base: {{colors.surface_container_low.default.hex}};
+--auch-surface0: {{colors.surface_container.default.hex}};
+--auch-surface1: {{colors.surface_container_high.default.hex}};
+--auch-surface2: {{colors.surface_container_highest.default.hex}};
+--auch-text: {{colors.on_surface.default.hex}};
+--auch-subtext: {{colors.on_surface_variant.default.hex}};

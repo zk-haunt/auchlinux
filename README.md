@@ -25,7 +25,7 @@ Reboot into Hyprland. `Super + /` lists every keybind; wallpapers go in
 
 ## Styles
 
-`Ctrl + Alt + W` switches the whole desktop between seven styles: **Onmeds**, my own design;
+`Ctrl + Alt + W` switches the whole desktop between seven styles: **onmeds**, my own design;
 **Eclipse**, curved frames and floating islands; **Cypher**, cyberpunk; and four after other systems' looks:
 **Pacman** (Nothing OS), **Aluminium** (Googlebook), **Tahoe** (macOS Tahoe) and **Spyms** (Windows 11).
 auchlinux isn't affiliated with any of them.

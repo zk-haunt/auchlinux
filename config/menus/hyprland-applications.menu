@@ -1,0 +1,12 @@
+<!DOCTYPE Menu PUBLIC "-//freedesktop//DTD Menu 1.0//EN"
+ "http://www.freedesktop.org/standards/menu-spec/1.0/menu.dtd">
+<!-- Every installed app, for Dolphin's "Open with" (KDE reads this as
+     XDG_MENU_PREFIX=hyprland- outside Plasma; apply-config rebuilds its cache). -->
+<Menu>
+	<Name>Applications</Name>
+	<DefaultAppDirs/>
+	<DefaultDirectoryDirs/>
+	<Include>
+		<All/>
+	</Include>
+</Menu>

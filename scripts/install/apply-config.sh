@@ -107,8 +107,7 @@ FOLDERS=(
   "startpage"                           # the browsers' start page (hypr/scripts/startpage.sh)
   "menus"
   "matugen"
-  "quickshell"                          # live-reloads by itself when its files change
-  "eclipse"                             # the Eclipse desktop style's shell (Ctrl+Alt+W), a Quickshell config of its own
+  "quickshell"                          # onmeds/ (ours) and eclipse/ (the Eclipse style's shell)
   "Kvantum"
   "uwsm"
   "xsettingsd"
@@ -437,20 +436,20 @@ if [[ -e /usr/local/bin/auch-cpu-boost && -f $BOOST_HELPER_SRC ]] \
 fi
 
 # Everything past this point writes files outside the synced folders and
-# restarts live services (keepassxc, hyprctl reload, gsettings,
+# restarts live services (hyprctl reload, gsettings,
 # theme tarball extraction). A dry run must not do any of it, so stop here.
 if $DRY_RUN; then
   echo
   echo "==== DRY RUN complete: nothing was written ===="
   if $FULL_SYNC; then
     echo "Not shown/performed in a dry run: individual file copies (dolphinrc,"
-    echo "kdeglobals, mimeapps.list), keepassxc restart,"
+    echo "kdeglobals, mimeapps.list, keepassxc if it has none),"
     echo "ksycoca rebuild, chmod sweep, hyprctl reload (if Hyprland's files changed),"
     echo "gsettings cursor sync, and icon/theme tarball extraction."
   else
     echo "Partial sync (${SELECTED_FOLDERS[*]}): only those folders, plus the chmod"
     echo "sweep and, if Hyprland's files changed, hyprctl reload. No single files,"
-    echo "keepassxc or theme setup."
+    echo "KeePassXC or theme setup."
   fi
   echo "Re-run without --dry-run to apply."
   exit 0
@@ -472,32 +471,18 @@ if $FULL_SYNC; then
   done
 
   # KeePassXC rewrites its ini on exit: stop it (-9), copy, start it again
-  if [ -f "$REPO_CONFIG_DIR/keepassxc/keepassxc.ini" ]; then
-    echo "[Sync] Syncing keepassxc config..."
-    kp_was_running=false
-    if pgrep -x keepassxc >/dev/null; then
-      kp_was_running=true
-      pkill -9 -x keepassxc 2>/dev/null
-      sleep 1
-    fi
+  # KeePassXC's settings only when it has none: it rewrites the file itself,
+  # and yours may hold a KeeShare key and your own choices
+  if [ -f "$REPO_CONFIG_DIR/keepassxc/keepassxc.ini" ] && [ ! -f "$TARGET_DIR/keepassxc/keepassxc.ini" ]; then
+    echo "[Seed] keepassxc settings"
     mkdir -p "$TARGET_DIR/keepassxc"
-    cp -f "$REPO_CONFIG_DIR/keepassxc/keepassxc.ini" "$TARGET_DIR/keepassxc/keepassxc.ini"
-    if [ "$kp_was_running" = true ]; then
-      echo "[Reload] Restarting keepassxc to apply theme..."
-      (keepassxc >/dev/null 2>&1 &)
-    fi
+    cp "$REPO_CONFIG_DIR/keepassxc/keepassxc.ini" "$TARGET_DIR/keepassxc/keepassxc.ini"
   fi
 
   if [ -f "$REPO_CONFIG_DIR/dolphin_kxmlgui/dolphinui.rc" ]; then
     echo "[Sync] Syncing Dolphin UI layout to ~/.local/share/kxmlgui5/dolphin/..."
     mkdir -p "$HOME/.local/share/kxmlgui5/dolphin"
     cp -f "$REPO_CONFIG_DIR/dolphin_kxmlgui/dolphinui.rc" "$HOME/.local/share/kxmlgui5/dolphin/dolphinui.rc"
-  fi
-
-  if [ -f "$REPO_CONFIG_DIR/dolphin_global_dir" ]; then
-    echo "[Sync] Syncing Dolphin global sorting layout..."
-    mkdir -p "$HOME/.local/share/dolphin/view_properties/global"
-    cp -f "$REPO_CONFIG_DIR/dolphin_global_dir" "$HOME/.local/share/dolphin/view_properties/global/.directory"
   fi
 fi
 
@@ -525,7 +510,7 @@ elif pgrep -x "Hyprland" > /dev/null; then
   echo "[Reload] Reloading Hyprland configuration..."
   hyprctl reload || true
   
-  # Quickshell needs no restart: it reloads itself when ~/.config/quickshell
+  # Quickshell needs no restart: it reloads itself when ~/.config/quickshell/onmeds
   # changes. A new quickshell.service takes effect at the next login or
   # `bar.sh restart`.
 fi

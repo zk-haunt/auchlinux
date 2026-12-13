@@ -1,4 +1,4 @@
-# zen ("Minimal"): one line, no boxes. The folder, the branch, what changed,
+# prompt (the Tahoe style's): one line, no boxes. The folder, the branch, what changed,
 # the prompt; how long a slow command took and the time go to the far right.
 add_newline = true
 format = "$directory$git_branch$git_status$character"

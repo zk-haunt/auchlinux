@@ -1,0 +1,14 @@
+[Unit]
+# The Eclipse style's shell (~/.config/quickshell/eclipse), beside the desktop's own
+# (quickshell.service), which keeps the menus and keys eclipse has none for.
+# No [Install]: bar.sh and change-style.sh start and stop it with the style.
+Description=eclipse shell (the Eclipse desktop style)
+PartOf=graphical-session.target
+After=graphical-session.target quickshell.service
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/qs -p %h/.config/quickshell/eclipse --no-duplicate
+Restart=on-failure
+RestartSec=2
+Slice=app-graphical.slice

@@ -1,0 +1,138 @@
+# KDE colours, dark (Catppuccin Mocha with the desktop's accent), each blended
+# toward the wallpaper; wall-menu.sh puts it in ~/.config/kdeglobals. Keep
+# every [Colors:*] group: Qt Quick and Kirigami apps read them, and fall back
+# to Breeze Light (white) when one is missing.
+
+[Colors:Window]
+BackgroundNormal={{ "#1e1e2e" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+BackgroundAlternate={{ "#181825" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNormal={{ "#e8eaed" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundInactive={{ "#a6adc8" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundActive={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundLink={{ "#89b4fa" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundVisited={{ "#b4befe" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNegative={{ "#f38ba8" | to_color | blend: {{colors.tertiary.default.hex}}, 1.0 }}
+ForegroundNeutral=#f9e2af
+ForegroundPositive=#a6e3a1
+DecorationFocus={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+DecorationHover={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+[Colors:View]
+BackgroundNormal={{ "#181825" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+BackgroundAlternate={{ "#1e1e2e" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNormal={{ "#e8eaed" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundInactive={{ "#a6adc8" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundActive={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundLink={{ "#89b4fa" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundVisited={{ "#b4befe" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNegative={{ "#f38ba8" | to_color | blend: {{colors.tertiary.default.hex}}, 1.0 }}
+ForegroundNeutral=#f9e2af
+ForegroundPositive=#a6e3a1
+DecorationFocus={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+DecorationHover={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+[Colors:Button]
+BackgroundNormal={{ "#313244" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+BackgroundAlternate={{ "#45475a" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNormal={{ "#e8eaed" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundInactive={{ "#a6adc8" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundActive={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundLink={{ "#89b4fa" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundVisited={{ "#b4befe" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNegative={{ "#f38ba8" | to_color | blend: {{colors.tertiary.default.hex}}, 1.0 }}
+ForegroundNeutral=#f9e2af
+ForegroundPositive=#a6e3a1
+DecorationFocus={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+DecorationHover={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+[Colors:Selection]
+BackgroundNormal={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+BackgroundAlternate={{ "#89b4fa" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNormal={{ "#1e1e2e" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundInactive={{ "#1e1e2e" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundActive={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundLink={{ "#89b4fa" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundVisited={{ "#b4befe" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNegative={{ "#f38ba8" | to_color | blend: {{colors.tertiary.default.hex}}, 1.0 }}
+ForegroundNeutral=#f9e2af
+ForegroundPositive=#a6e3a1
+DecorationFocus={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+DecorationHover={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+[Colors:Tooltip]
+BackgroundNormal={{ "#11111b" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+BackgroundAlternate={{ "#181825" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNormal={{ "#e8eaed" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundInactive={{ "#a6adc8" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundActive={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundLink={{ "#89b4fa" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundVisited={{ "#b4befe" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNegative={{ "#f38ba8" | to_color | blend: {{colors.tertiary.default.hex}}, 1.0 }}
+ForegroundNeutral=#f9e2af
+ForegroundPositive=#a6e3a1
+DecorationFocus={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+DecorationHover={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+[Colors:Complementary]
+BackgroundNormal={{ "#11111b" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+BackgroundAlternate={{ "#181825" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNormal={{ "#e8eaed" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundInactive={{ "#a6adc8" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundActive={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundLink={{ "#89b4fa" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundVisited={{ "#b4befe" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNegative={{ "#f38ba8" | to_color | blend: {{colors.tertiary.default.hex}}, 1.0 }}
+ForegroundNeutral=#f9e2af
+ForegroundPositive=#a6e3a1
+DecorationFocus={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+DecorationHover={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+[Colors:Header]
+BackgroundNormal={{ "#181825" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+BackgroundAlternate={{ "#1e1e2e" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNormal={{ "#e8eaed" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundInactive={{ "#a6adc8" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundActive={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundLink={{ "#89b4fa" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundVisited={{ "#b4befe" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+ForegroundNegative={{ "#f38ba8" | to_color | blend: {{colors.tertiary.default.hex}}, 1.0 }}
+ForegroundNeutral=#f9e2af
+ForegroundPositive=#a6e3a1
+DecorationFocus={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+DecorationHover={{ "#a6bbda" | to_color | blend: {{colors.primary.default.hex}}, 1.0 }}
+[ColorEffects:Disabled]
+Color=88,91,112
+ColorAmount=0
+ColorEffect=0
+ContrastAmount=0.65
+ContrastEffect=1
+IntensityAmount=0.1
+IntensityEffect=2
+
+[ColorEffects:Inactive]
+ChangeSelectionColor=true
+Color=127,132,156
+ColorAmount=0.025
+ColorEffect=2
+ContrastAmount=0.1
+ContrastEffect=2
+Enable=false
+IntensityAmount=0
+IntensityEffect=0
+
+[WM]
+activeBackground=30,30,46
+activeBlend=166,187,218
+activeForeground=232,234,237
+inactiveBackground=24,24,37
+inactiveBlend=127,132,156
+inactiveForeground=166,173,200
+
+[General]
+TerminalApplication=kitty
+
+[Icons]
+Theme=Tela-circle-dracula
+
+[KDE]
+widgetStyle=kvantum
+
+[UiSettings]
+ColorScheme=Auchlinux Mocha
+
+[Wallet]
+Enabled=false

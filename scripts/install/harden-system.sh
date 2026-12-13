@@ -3,14 +3,14 @@
 #  System hardening: firewall (ufw), kernel settings, coredumps off, removable
 #  media options, unused modules blocked, auditd (and a journal copy), ClamAV's
 #  daily update, time sync, /boot root-only, fwupd metadata, informant check.
-#  Installs config/etc/ to /etc (apply-config only handles ~/.config).
+#  Installs assets/etc/ to /etc (apply-config only handles ~/.config).
 #
 #     ./scripts/install/harden-system.sh    as yourself; asks for sudo; safe to re-run
 # =============================================================================
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
-ETC="$REPO_DIR/config/etc"
+ETC="$REPO_DIR/assets/etc"
 
 BLUE='\033[0;34m'; YELLOW='\033[1;33m'; NC='\033[0m'
 info() { echo -e "${BLUE}[+] $*${NC}"; }

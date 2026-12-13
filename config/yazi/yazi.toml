@@ -1,0 +1,19 @@
+# Yazi: only what differs from its preset.
+
+[mgr]
+ratio          = [ 1, 3, 4 ]   # parent | current | a wider preview pane
+sort_by        = "natural"     # file2 before file10
+linemode       = "size"
+
+[preview]
+tab_size      = 4
+max_width     = 1200           # kitty draws real images; give them pixels
+max_height    = 1600
+image_quality = 85
+
+[opener]
+# $EDITOR, else nvim (Yazi opened from the Hyprland bind never ran zsh)
+edit = [
+	{ run = "${EDITOR:-nvim} %s", desc = "$EDITOR", for = "unix", block = true },
+	{ run = "nvim %s",            desc = "Neovim",  for = "unix", block = true },
+]

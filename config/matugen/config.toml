@@ -1,0 +1,119 @@
+# matugen: the wallpaper's colours into every template below (wall-menu.sh
+# runs it at each wallpaper, scheme or mode change). Edit the templates, not
+# what they write.
+[config]
+reload_apps = false
+set_wallpaper = false
+
+# ── The desktop ──────────────────────────────────────────────────────────
+[templates.hyprland]
+input_path = "~/.config/matugen/templates/colors-hyprland.lua"
+output_path = "~/.config/hypr/hyprland/colors.lua"
+
+# the shell recolours itself when this changes (kept out of ~/.config/quickshell/onmeds,
+# which apply-config syncs with --delete)
+[templates.quickshell]
+input_path = "~/.config/matugen/templates/colors-quickshell.json"
+output_path = "~/.local/state/quickshell/colors.json"
+
+# ── The terminal ─────────────────────────────────────────────────────────
+[templates.kitty]
+input_path = "~/.config/matugen/templates/colors-kitty.conf"
+output_path = "~/.config/kitty/color.conf"
+
+[templates.yazi]
+input_path = "~/.config/matugen/templates/yazi-flavor.toml"
+output_path = "~/.config/yazi/flavors/auch.yazi/flavor.toml"
+
+[templates.nvim]
+input_path = "~/.config/matugen/templates/nvim-colors.lua"
+output_path = "~/.local/state/auch/nvim-colors.lua"
+
+# the two fastfetch looks in the wallpaper's colours
+[templates.fastfetch_onmeds]
+input_path = "~/.config/matugen/templates/fastfetch-onmeds.jsonc"
+output_path = "~/.config/fastfetch/config_onmeds.jsonc"
+
+[templates.fastfetch_aluminium]
+input_path = "~/.config/matugen/templates/fastfetch-aluminium.jsonc"
+output_path = "~/.config/fastfetch/config_aluminium.jsonc"
+
+# ── GTK and Qt apps ──────────────────────────────────────────────────────
+# GTK: colors.css, which gtk.css (app-style.sh) loads except in tahoe
+[templates.gtk3]
+input_path = "~/.config/matugen/templates/gtk3.css"
+output_path = "~/.config/gtk-3.0/colors.css"
+
+[templates.gtk4]
+input_path = "~/.config/matugen/templates/gtk4.css"
+output_path = "~/.config/gtk-4.0/colors.css"
+
+# Qt (Dolphin, KeePassXC, Ark...): Kvantum, qt6ct and kdeglobals, a dark and a
+# light set each time; wall-menu.sh puts the mode's in place (Qt apps take it
+# when they next start).
+[templates.kvantum_config_dark]
+input_path = "~/.config/matugen/templates/qt/kvantum.kvconfig"
+output_path = "~/.local/state/auch/qt/dark/KvAuchMatugen.kvconfig"
+
+[templates.kvantum_svg_dark]
+input_path = "~/.config/matugen/templates/qt/kvantum.svg"
+output_path = "~/.local/state/auch/qt/dark/KvAuchMatugen.svg"
+
+[templates.qtct_dark]
+input_path = "~/.config/matugen/templates/qt/qtct-colors.conf"
+output_path = "~/.local/state/auch/qt/dark/matugen.conf"
+
+[templates.kdeglobals_dark]
+input_path = "~/.config/matugen/templates/qt/kdeglobals"
+output_path = "~/.local/state/auch/qt/dark/kdeglobals"
+
+[templates.kvantum_config_light]
+input_path = "~/.config/matugen/templates/qt/kvantum-light.kvconfig"
+output_path = "~/.local/state/auch/qt/light/KvAuchMatugen.kvconfig"
+
+[templates.kvantum_svg_light]
+input_path = "~/.config/matugen/templates/qt/kvantum-light.svg"
+output_path = "~/.local/state/auch/qt/light/KvAuchMatugen.svg"
+
+[templates.qtct_light]
+input_path = "~/.config/matugen/templates/qt/qtct-colors-light.conf"
+output_path = "~/.local/state/auch/qt/light/matugen.conf"
+
+[templates.kdeglobals_light]
+input_path = "~/.config/matugen/templates/qt/kdeglobals-light"
+output_path = "~/.local/state/auch/qt/light/kdeglobals"
+
+# ── Other apps ───────────────────────────────────────────────────────────
+# the start page (config/startpage)
+[templates.startpage]
+input_path = "~/.config/matugen/templates/startpage-colors.css"
+output_path = "~/.config/startpage/auch-colors.css"
+
+# Zen Browser (zen-theme.sh copies it into the profiles it themes)
+[templates.zen]
+input_path = "~/.config/matugen/templates/zen-colors.css"
+output_path = "~/.local/state/auch/zen-colors.css"
+
+# Telegram: a palette picked by hand (Settings → Chat Settings → Choose from file)
+[templates.telegram]
+input_path = "~/.config/matugen/templates/telegram.tdesktop-palette"
+output_path = "~/.local/state/auch/auch.tdesktop-palette"
+
+# files app-colours.sh puts in place for the apps installed: VS Code (a theme
+# in our extension), Discord through Vencord or Vesktop, Spotify through
+# spicetify, Obsidian (a snippet in each vault)
+[templates.vscode]
+input_path = "~/.config/matugen/templates/vscode-theme.json"
+output_path = "~/.local/state/auch/apps/vscode-theme.json"
+
+[templates.vencord]
+input_path = "~/.config/matugen/templates/vencord-theme.css"
+output_path = "~/.local/state/auch/apps/auch.theme.css"
+
+[templates.spicetify]
+input_path = "~/.config/matugen/templates/spicetify-color.ini"
+output_path = "~/.local/state/auch/apps/spicetify-color.ini"
+
+[templates.obsidian]
+input_path = "~/.config/matugen/templates/obsidian-snippet.css"
+output_path = "~/.local/state/auch/apps/obsidian-auch.css"

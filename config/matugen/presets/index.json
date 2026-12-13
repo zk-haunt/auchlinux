@@ -1,0 +1,1256 @@
+[
+ {
+  "name": "catppuccin",
+  "label": "Catppuccin",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#1e1e2e",
+    "#cba6f7",
+    "#b4befe",
+    "#f5c2e7",
+    "#cdd6f4"
+   ],
+   "light": [
+    "#eff1f5",
+    "#8839ef",
+    "#7287fd",
+    "#ea76cb",
+    "#4c4f69"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "gruvbox",
+  "label": "Gruvbox",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#282828",
+    "#fabd2f",
+    "#8ec07c",
+    "#fe8019",
+    "#ebdbb2"
+   ],
+   "light": [
+    "#fbf1c7",
+    "#b57614",
+    "#427b58",
+    "#af3a03",
+    "#3c3836"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "rosepine",
+  "label": "Rosé Pine",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#191724",
+    "#c4a7e7",
+    "#9ccfd8",
+    "#ebbcba",
+    "#e0def4"
+   ],
+   "light": [
+    "#faf4ed",
+    "#907aa9",
+    "#56949f",
+    "#d7827e",
+    "#575279"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "nord",
+  "label": "Nord",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#2e3440",
+    "#88c0d0",
+    "#81a1c1",
+    "#b48ead",
+    "#eceff4"
+   ],
+   "light": [
+    "#eceff4",
+    "#5e81ac",
+    "#81a1c1",
+    "#b48ead",
+    "#2e3440"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "everforest",
+  "label": "Everforest",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#2d353b",
+    "#a7c080",
+    "#83c092",
+    "#dbbc7f",
+    "#d3c6aa"
+   ],
+   "light": [
+    "#fdf6e3",
+    "#8da101",
+    "#35a77c",
+    "#dfa000",
+    "#5c6a72"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "tokyonight",
+  "label": "Tokyo Night",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#1a1b26",
+    "#7aa2f7",
+    "#7dcfff",
+    "#bb9af7",
+    "#c0caf5"
+   ],
+   "light": [
+    "#e1e2e7",
+    "#2e7de9",
+    "#007197",
+    "#9854f1",
+    "#3760bf"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "dracula",
+  "label": "Dracula",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#282a36",
+    "#bd93f9",
+    "#8be9fd",
+    "#ff79c6",
+    "#f8f8f2"
+   ],
+   "light": [
+    "#fef7ff",
+    "#6b538c",
+    "#645a70",
+    "#7f525b",
+    "#1d1a20"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "kanagawa",
+  "label": "Kanagawa",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#1f1f28",
+    "#7e9cd8",
+    "#7aa89f",
+    "#957fb8",
+    "#dcd7ba"
+   ],
+   "light": [
+    "#f2ecbc",
+    "#4d699b",
+    "#597b75",
+    "#624c83",
+    "#545464"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "kanagawa-dragon",
+  "label": "Kanagawa Dragon",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#181616",
+    "#8ba4b0",
+    "#8ea4a2",
+    "#a292a3",
+    "#c5c9c5"
+   ],
+   "light": [
+    "#f5fafd",
+    "#0e6681",
+    "#4c616b",
+    "#5c5b7e",
+    "#171c1f"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "ayu",
+  "label": "Ayu",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#0b0e14",
+    "#e6b450",
+    "#39bae6",
+    "#ffb454",
+    "#bfbdb6"
+   ],
+   "light": [
+    "#fcfcfc",
+    "#ffaa33",
+    "#55b4d4",
+    "#fa8d3e",
+    "#5c6166"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "ayu-mirage",
+  "label": "Ayu Mirage",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#242936",
+    "#ffcc66",
+    "#5ccfe6",
+    "#ffad66",
+    "#cccac2"
+   ],
+   "light": [
+    "#fff8f2",
+    "#79590c",
+    "#6c5c3f",
+    "#4c6545",
+    "#201b13"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "onedark",
+  "label": "One Dark",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#282c34",
+    "#61afef",
+    "#56b6c2",
+    "#c678dd",
+    "#abb2bf"
+   ],
+   "light": [
+    "#fafafa",
+    "#4078f2",
+    "#0184bc",
+    "#a626a4",
+    "#383a42"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "solarized",
+  "label": "Solarized",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#002b36",
+    "#268bd2",
+    "#2aa198",
+    "#6c71c4",
+    "#93a1a1"
+   ],
+   "light": [
+    "#fdf6e3",
+    "#268bd2",
+    "#2aa198",
+    "#6c71c4",
+    "#586e75"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "monokai",
+  "label": "Monokai",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#272822",
+    "#a6e22e",
+    "#66d9ef",
+    "#ae81ff",
+    "#f8f8f2"
+   ],
+   "light": [
+    "#fafaee",
+    "#506628",
+    "#596248",
+    "#396661",
+    "#1a1c15"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "nightowl",
+  "label": "Night Owl",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#011627",
+    "#82aaff",
+    "#7fdbca",
+    "#c792ea",
+    "#d6deeb"
+   ],
+   "light": [
+    "#faf9ff",
+    "#455e91",
+    "#575e71",
+    "#715573",
+    "#1a1b20"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "poimandres",
+  "label": "Poimandres",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#1b1e28",
+    "#5de4c7",
+    "#add7ff",
+    "#fcc5e9",
+    "#a6accd"
+   ],
+   "light": [
+    "#f5fbf7",
+    "#086b5a",
+    "#4b635c",
+    "#426278",
+    "#171d1b"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "vesper",
+  "label": "Vesper",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#101010",
+    "#ffc799",
+    "#99ffe4",
+    "#a0a0a0",
+    "#ffffff"
+   ],
+   "light": [
+    "#fff8f5",
+    "#88521c",
+    "#745943",
+    "#5b6237",
+    "#221a14"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "synthwave",
+  "label": "SynthWave '84",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#262335",
+    "#ff7edb",
+    "#36f9f6",
+    "#fede5d",
+    "#f4eee4"
+   ],
+   "light": [
+    "#fff8f9",
+    "#844c72",
+    "#705766",
+    "#81533f",
+    "#201a1d"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "horizon",
+  "label": "Horizon",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#1c1e26",
+    "#e95678",
+    "#25b0bc",
+    "#b877db",
+    "#d5d8da"
+   ],
+   "light": [
+    "#fff8f7",
+    "#8e4956",
+    "#76565b",
+    "#795831",
+    "#22191a"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "palenight",
+  "label": "Palenight",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#292d3e",
+    "#c792ea",
+    "#89ddff",
+    "#82aaff",
+    "#a6accd"
+   ],
+   "light": [
+    "#fff7fd",
+    "#725188",
+    "#675a6e",
+    "#815154",
+    "#1e1a20"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "material-ocean",
+  "label": "Material Ocean",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#0f111a",
+    "#84ffff",
+    "#82aaff",
+    "#c792ea",
+    "#a6accd"
+   ],
+   "light": [
+    "#f4fbfa",
+    "#006a6a",
+    "#4a6363",
+    "#4b607c",
+    "#161d1d"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "material-darker",
+  "label": "Material Darker",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#212121",
+    "#ff9800",
+    "#89ddff",
+    "#c792ea",
+    "#eeffff"
+   ],
+   "light": [
+    "#fff8f5",
+    "#855318",
+    "#725a42",
+    "#58633a",
+    "#211a14"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "nightfox",
+  "label": "Nightfox",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#192330",
+    "#719cd6",
+    "#63cdcf",
+    "#9d79d6",
+    "#cdcecf"
+   ],
+   "light": [
+    "#f8f9ff",
+    "#3a608f",
+    "#545f71",
+    "#6d5677",
+    "#191c20"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "carbonfox",
+  "label": "Carbonfox",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#161616",
+    "#78a9ff",
+    "#3ddbd9",
+    "#be95ff",
+    "#f2f4f8"
+   ],
+   "light": [
+    "#f9f9ff",
+    "#425e91",
+    "#565e71",
+    "#705574",
+    "#1a1c20"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "oxocarbon",
+  "label": "Oxocarbon",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#161616",
+    "#be95ff",
+    "#3ddbd9",
+    "#ff7eb6",
+    "#dde1e6"
+   ],
+   "light": [
+    "#ffffff",
+    "#8a3ffc",
+    "#08bdba",
+    "#ee5396",
+    "#393939"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "github",
+  "label": "GitHub",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#0d1117",
+    "#58a6ff",
+    "#3fb950",
+    "#bc8cff",
+    "#e6edf3"
+   ],
+   "light": [
+    "#ffffff",
+    "#0969da",
+    "#1a7f37",
+    "#8250df",
+    "#1f2328"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "flexoki",
+  "label": "Flexoki",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#100f0f",
+    "#3aa99f",
+    "#4385be",
+    "#ce5d97",
+    "#cecdc3"
+   ],
+   "light": [
+    "#fffcf0",
+    "#24837b",
+    "#205ea6",
+    "#a02f6f",
+    "#100f0f"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "shadesofpurple",
+  "label": "Shades of Purple",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#2d2b55",
+    "#fad000",
+    "#9effff",
+    "#fb94ff",
+    "#ffffff"
+   ],
+   "light": [
+    "#fff8ef",
+    "#705d0d",
+    "#675e40",
+    "#45664d",
+    "#1e1b13"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "cobalt2",
+  "label": "Cobalt2",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#193549",
+    "#ffc600",
+    "#9effff",
+    "#ff9d00",
+    "#ffffff"
+   ],
+   "light": [
+    "#fff8f1",
+    "#755b0b",
+    "#6a5d3f",
+    "#486548",
+    "#1f1b13"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "papercolor",
+  "label": "PaperColor",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#1c1c1c",
+    "#5fafd7",
+    "#00afaf",
+    "#af87d7",
+    "#d0d0d0"
+   ],
+   "light": [
+    "#eeeeee",
+    "#005f87",
+    "#0087af",
+    "#8700af",
+    "#444444"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "iceberg",
+  "label": "Iceberg",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#161821",
+    "#84a0c6",
+    "#89b8c2",
+    "#a093c7",
+    "#c6c8d1"
+   ],
+   "light": [
+    "#e8e9ec",
+    "#2d539e",
+    "#3f83a6",
+    "#7759b4",
+    "#33374c"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "zenburn",
+  "label": "Zenburn",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#3f3f3f",
+    "#8cd0d3",
+    "#93e0e3",
+    "#dc8cc3",
+    "#dcdccc"
+   ],
+   "light": [
+    "#f4fbfa",
+    "#00696d",
+    "#4a6364",
+    "#4d5f7c",
+    "#161d1d"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "catppuccin-frappe",
+  "label": "Catppuccin Frappé",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#303446",
+    "#ca9ee6",
+    "#babbf1",
+    "#f4b8e4",
+    "#c6d0f5"
+   ],
+   "light": [
+    "#fff7fd",
+    "#725188",
+    "#675a6e",
+    "#815154",
+    "#1e1a20"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "catppuccin-macchiato",
+  "label": "Catppuccin Macchiato",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#24273a",
+    "#c6a0f6",
+    "#b7bdf8",
+    "#f5bde6",
+    "#cad3f5"
+   ],
+   "light": [
+    "#fff7ff",
+    "#6c538c",
+    "#655a6f",
+    "#80525a",
+    "#1d1a20"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "rosepine-moon",
+  "label": "Rosé Pine Moon",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#232136",
+    "#c4a7e7",
+    "#9ccfd8",
+    "#ea9a97",
+    "#e0def4"
+   ],
+   "light": [
+    "#fff7ff",
+    "#6c538c",
+    "#655a6f",
+    "#80525a",
+    "#1d1a20"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "tokyonight-storm",
+  "label": "Tokyo Night Storm",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#24283b",
+    "#7aa2f7",
+    "#7dcfff",
+    "#bb9af7",
+    "#c0caf5"
+   ],
+   "light": [
+    "#faf9ff",
+    "#455e91",
+    "#575e71",
+    "#715573",
+    "#1a1b20"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "tokyonight-moon",
+  "label": "Tokyo Night Moon",
+  "family": "editor",
+  "dots": {
+   "dark": [
+    "#222436",
+    "#82aaff",
+    "#86e1fc",
+    "#c099ff",
+    "#c8d3f5"
+   ],
+   "light": [
+    "#faf9ff",
+    "#455e91",
+    "#575e71",
+    "#715573",
+    "#1a1b20"
+   ]
+  },
+  "light": false
+ },
+ {
+  "name": "amethyst",
+  "label": "Amethyst",
+  "family": "gem",
+  "dots": {
+   "dark": [
+    "#1a1524",
+    "#9b6bd6",
+    "#be9fe4",
+    "#e8a6c9",
+    "#e5e0ef"
+   ],
+   "light": [
+    "#f4f1fa",
+    "#7450a0",
+    "#553b76",
+    "#a2748d",
+    "#2c2538"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "ruby",
+  "label": "Ruby",
+  "family": "gem",
+  "dots": {
+   "dark": [
+    "#210e18",
+    "#e0245e",
+    "#eb7196",
+    "#f2b880",
+    "#ecd9e3"
+   ],
+   "light": [
+    "#f9ecf2",
+    "#a81b46",
+    "#7b1434",
+    "#a9815a",
+    "#341c29"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "sapphire",
+  "label": "Sapphire",
+  "family": "gem",
+  "dots": {
+   "dark": [
+    "#101524",
+    "#2f6fd8",
+    "#78a1e6",
+    "#8fd3e8",
+    "#dae0ef"
+   ],
+   "light": [
+    "#edf1fa",
+    "#2353a2",
+    "#1a3d77",
+    "#6494a2",
+    "#1f2538"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "emerald",
+  "label": "Emerald",
+  "family": "gem",
+  "dots": {
+   "dark": [
+    "#101d1a",
+    "#2fbf71",
+    "#78d5a3",
+    "#d8c46a",
+    "#dae8e5"
+   ],
+   "light": [
+    "#edf7f3",
+    "#238f55",
+    "#1a693e",
+    "#97894a",
+    "#1f2f2b"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "topaz",
+  "label": "Topaz",
+  "family": "gem",
+  "dots": {
+   "dark": [
+    "#231a15",
+    "#f0a640",
+    "#f5c583",
+    "#7fb8e8",
+    "#ede6e0"
+   ],
+   "light": [
+    "#faf5f0",
+    "#b47c30",
+    "#845b23",
+    "#5981a2",
+    "#362c26"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "jade",
+  "label": "Jade",
+  "family": "gem",
+  "dots": {
+   "dark": [
+    "#101a1b",
+    "#2fa37f",
+    "#78c3ac",
+    "#c9d98a",
+    "#dae6e6"
+   ],
+   "light": [
+    "#edf5f4",
+    "#237a5f",
+    "#1a5a46",
+    "#8d9861",
+    "#1f2b2d"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "lapis",
+  "label": "Lapis",
+  "family": "gem",
+  "dots": {
+   "dark": [
+    "#111322",
+    "#3d5fbf",
+    "#8197d5",
+    "#e6c35c",
+    "#dbdfed"
+   ],
+   "light": [
+    "#eef0f9",
+    "#2e478f",
+    "#223469",
+    "#a18840",
+    "#212335"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "garnet",
+  "label": "Garnet",
+  "family": "gem",
+  "dots": {
+   "dark": [
+    "#1d1016",
+    "#b23a48",
+    "#cd7f88",
+    "#e8b4a0",
+    "#e7dbe1"
+   ],
+   "light": [
+    "#f6edf0",
+    "#862c36",
+    "#622028",
+    "#a27e70",
+    "#2f1f27"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "opal",
+  "label": "Opal",
+  "family": "gem",
+  "dots": {
+   "dark": [
+    "#181e22",
+    "#7fc7c0",
+    "#acdbd6",
+    "#e8a6d6",
+    "#e2e9ed"
+   ],
+   "light": [
+    "#f2f7f9",
+    "#5f9590",
+    "#466d6a",
+    "#a27496",
+    "#293035"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "obsidian",
+  "label": "Obsidian",
+  "family": "gem",
+  "dots": {
+   "dark": [
+    "#191721",
+    "#8a87b8",
+    "#b3b1d1",
+    "#c7a6e8",
+    "#e3e3ec"
+   ],
+   "light": [
+    "#f3f3f8",
+    "#68658a",
+    "#4c4a65",
+    "#8b74a2",
+    "#2a2834"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "amber",
+  "label": "Amber",
+  "family": "gem",
+  "dots": {
+   "dark": [
+    "#221a11",
+    "#e8a317",
+    "#f0c368",
+    "#d96c3a",
+    "#ece6dc"
+   ],
+   "light": [
+    "#faf5ed",
+    "#ae7a11",
+    "#805a0d",
+    "#984c29",
+    "#352b21"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "citrine",
+  "label": "Citrine",
+  "family": "gem",
+  "dots": {
+   "dark": [
+    "#201d13",
+    "#d9c22e",
+    "#e6d777",
+    "#9fd9a0",
+    "#ebe9de"
+   ],
+   "light": [
+    "#f9f7ef",
+    "#a39222",
+    "#776b19",
+    "#6f9870",
+    "#342f23"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "aquamarine",
+  "label": "Aquamarine",
+  "family": "gem",
+  "dots": {
+   "dark": [
+    "#131f22",
+    "#4fd6c1",
+    "#8de4d7",
+    "#9fb4f0",
+    "#ddebed"
+   ],
+   "light": [
+    "#eff8f9",
+    "#3ba091",
+    "#2b766a",
+    "#6f7ea8",
+    "#233135"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "rosequartz",
+  "label": "Rose Quartz",
+  "family": "gem",
+  "dots": {
+   "dark": [
+    "#221a21",
+    "#e8a0b8",
+    "#f0c1d1",
+    "#b8a6e8",
+    "#ece5ec"
+   ],
+   "light": [
+    "#faf5f8",
+    "#ae788a",
+    "#805865",
+    "#8174a2",
+    "#352b34"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "peridot",
+  "label": "Peridot",
+  "family": "gem",
+  "dots": {
+   "dark": [
+    "#1a1e14",
+    "#9cc43a",
+    "#bfd97f",
+    "#e8d27a",
+    "#e5e9e0"
+   ],
+   "light": [
+    "#f4f7ef",
+    "#75932c",
+    "#566c20",
+    "#a29355",
+    "#2c2f25"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "turquoise",
+  "label": "Turquoise",
+  "family": "gem",
+  "dots": {
+   "dark": [
+    "#0f1e22",
+    "#2ec4c4",
+    "#77d9d9",
+    "#f0a070",
+    "#dae9ed"
+   ],
+   "light": [
+    "#edf7f9",
+    "#229393",
+    "#196c6c",
+    "#a8704e",
+    "#1f2f35"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "moonstone",
+  "label": "Moonstone",
+  "family": "gem",
+  "dots": {
+   "dark": [
+    "#1c1d24",
+    "#a8bcd8",
+    "#c6d3e6",
+    "#d8c8e8",
+    "#e6e8ef"
+   ],
+   "light": [
+    "#f5f7fa",
+    "#7e8da2",
+    "#5c6777",
+    "#978ca2",
+    "#2e2e38"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "malachite",
+  "label": "Malachite",
+  "family": "gem",
+  "dots": {
+   "dark": [
+    "#0e1a19",
+    "#1fa36b",
+    "#6dc39f",
+    "#7fd6c1",
+    "#d8e6e4"
+   ],
+   "light": [
+    "#ecf5f3",
+    "#177a50",
+    "#115a3b",
+    "#599687",
+    "#1d2b2b"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "tanzanite",
+  "label": "Tanzanite",
+  "family": "gem",
+  "dots": {
+   "dark": [
+    "#141324",
+    "#5a5fd6",
+    "#9497e4",
+    "#c08ae8",
+    "#dedfef"
+   ],
+   "light": [
+    "#f0f0fa",
+    "#4447a0",
+    "#323476",
+    "#8661a2",
+    "#242338"
+   ]
+  },
+  "light": true
+ },
+ {
+  "name": "coral",
+  "label": "Coral",
+  "family": "gem",
+  "dots": {
+   "dark": [
+    "#231617",
+    "#f0785a",
+    "#f5a794",
+    "#f0c07a",
+    "#ede1e3"
+   ],
+   "light": [
+    "#faf2f2",
+    "#b45a44",
+    "#844232",
+    "#a88655",
+    "#362629"
+   ]
+  },
+  "light": true
+ }
+]

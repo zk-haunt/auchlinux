@@ -1,0 +1,11 @@
+
+export APP2UNIT_SLICES='a=app-graphical.slice b=background-graphical.slice s=session-graphical.slice'
+export APP2UNIT_TYPE="service"
+
+# uwsm reads this at login: the variables for every app, from env.d/*.sh
+for f in ${XDG_CONFIG_HOME:-$HOME/.config}/uwsm/env.d/*.sh; do
+  if [[ -r "$f" ]]; then
+    source "$f"
+  fi
+done
+# (add your own as another env.d/*.sh; POSIX sh)

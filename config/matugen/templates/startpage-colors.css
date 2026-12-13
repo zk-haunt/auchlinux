@@ -1,0 +1,20 @@
+/* The start page's colours (matugen writes config/startpage/auch-colors.css),
+   dark and light. */
+:root {
+    --bg: {{colors.surface.dark.hex}};
+    --panel: {{colors.surface_container_low.dark.hex}};
+    --tile: {{colors.surface_container_high.dark.hex}};
+    --tile-hover: {{colors.surface_container_highest.dark.hex}};
+    --text: {{colors.on_surface.dark.hex}};
+    --muted: {{colors.on_surface_variant.dark.hex}};
+    --accent: {{colors.primary.dark.hex}};
+}
+:root.light {
+    --bg: {{colors.surface.light.hex}};
+    --panel: {{colors.surface_container_low.light.hex}};
+    --tile: {{colors.surface_container_high.light.hex}};
+    --tile-hover: {{colors.surface_container_highest.light.hex}};
+    --text: {{colors.on_surface.light.hex}};
+    --muted: {{colors.on_surface_variant.light.hex}};
+    --accent: {{colors.primary.light.hex}};
+}

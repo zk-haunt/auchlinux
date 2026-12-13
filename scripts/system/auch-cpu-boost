@@ -1,0 +1,41 @@
+#!/bin/sh
+# auch-cpu-boost on|off: switch CPU boost (running above the base clock).
+#
+# Installed root-owned to /usr/local/bin (cpu-boost-setup.sh) and run through
+# pkexec by the shell's Boost row; a polkit rule allows exactly this file
+# without a password, so it stays this small: two arguments, fixed files.
+#
+# Per core (cpufreq/policy*/boost) with the global switch left on, which
+# power-profiles-daemon needs to change profiles. per-core: cpu-boost.sh
+# looks for that word to tell this version from the first.
+set -eu
+PATH=/usr/bin:/bin
+
+CPUFREQ=/sys/devices/system/cpu/cpufreq
+GLOBAL=$CPUFREQ/boost                                  # AMD, and most cpufreq drivers
+INTEL=/sys/devices/system/cpu/intel_pstate/no_turbo    # Intel: inverted
+
+case "${1:-}" in
+    on)  want=1 intel=0 ;;
+    off) want=0 intel=1 ;;
+    *)   echo "usage: auch-cpu-boost on|off" >&2; exit 2 ;;
+esac
+
+if [ -w "$GLOBAL" ]; then
+    set -- "$CPUFREQ"/policy*/boost
+    if [ -e "$1" ]; then
+        # the global switch on first, or the kernel refuses the per-core ones
+        [ "$(cat "$GLOBAL")" = 1 ] || echo 1 > "$GLOBAL"
+        failed=0
+        for f in "$@"; do
+            echo "$want" > "$f" || failed=1
+        done
+        exit "$failed"
+    fi
+    echo "$want" > "$GLOBAL"
+elif [ -w "$INTEL" ]; then
+    echo "$intel" > "$INTEL"
+else
+    echo "auch-cpu-boost: this CPU has no boost switch" >&2
+    exit 1
+fi

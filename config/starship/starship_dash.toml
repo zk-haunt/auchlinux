@@ -1,4 +1,4 @@
-# lol ("Rich"): everything at a glance on the first line. Who and where, the
+# dash (the Aluminium and Spyms styles' prompt): everything at a glance on the first line. Who and where, the
 # folder, git, the languages this folder uses, how long a slow command took,
 # battery and time, and the prompt on the next.
 add_newline = true

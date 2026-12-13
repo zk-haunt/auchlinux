@@ -1,0 +1,7 @@
+# the Hyprland session's own variables, from env-hyprland.d/*.sh (set here so
+# Hyprland doesn't set them itself)
+for f in "${XDG_CONFIG_HOME:-$HOME/.config}"/uwsm/env-hyprland.d/*.sh; do
+  if [[ -r "$f" ]]; then
+    source "$f"
+  fi
+done

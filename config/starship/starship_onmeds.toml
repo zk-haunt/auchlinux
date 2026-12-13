@@ -1,3 +1,5 @@
+# onmeds (the default, and the onmeds and Pacman styles' prompt): powerline
+# arrows and pipes.
 # a blank line before each prompt, so commands are easier to tell apart
 add_newline = true
 # Pipes ╰─ ╭─
