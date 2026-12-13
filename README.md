@@ -1,0 +1,32 @@
+# auchlinux
+
+Arch Linux with Hyprland and a desktop shell made in [Quickshell](https://quickshell.org/).
+
+> [!WARNING]
+> `install.sh` wipes the disk you choose (LUKS, systemd-boot). Try it in a VM first.
+
+```bash
+# 1. The base system, from the Arch ISO
+curl -fsSL https://raw.githubusercontent.com/zk-haunt/auchlinux/main/install.sh | bash
+
+# 2. After the reboot
+git clone https://github.com/zk-haunt/auchlinux.git ~/auchlinux && cd ~/auchlinux
+./scripts/dev-utils.sh       # Rust, Go, Node (before the packages)
+./install-packages.sh        # the packages, then the configs
+./scripts/term-n-font.sh     # zsh, fonts, prompt
+./scripts/manage-sddm.sh     # login screen
+```
+
+Reboot into Hyprland. `Super + /` lists every keybind; wallpapers go in
+`~/Pictures/wallpapers` (`Super + Shift + W`).
+
+## Styles
+
+`Ctrl + Alt + W` switches the whole desktop between seven styles: **Onmeds**, my own design;
+**Eclipse**, curved frames and floating islands; **Cypher**, cyberpunk; and four after other systems' looks:
+**Pacman** (Nothing OS), **Aluminium** (Googlebook), **Tahoe** (macOS Tahoe) and **Spyms** (Windows 11).
+auchlinux isn't affiliated with any of them.
+
+Last tested on Hyprland 0.57.2, Quickshell 0.3.2 and linux-zen 7.3. Arch moves fast: expect breakage.
+
+[GPL-3.0](LICENSE) · [Credits](CREDITS.md)

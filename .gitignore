@@ -1,0 +1,8 @@
+# Python caches (made when the scripts run from the repo)
+__pycache__/
+*.pyc
+
+# Notes kept on this machine only, not published.
+/hardening.md
+/keyring.md
+/manual.md
