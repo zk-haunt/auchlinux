@@ -1,0 +1,87 @@
+// dots: your wallpaper drawn in braille dots on the left (a portrait when the
+// wallpaper is too dark or too flat to draw), then you, a line, and six short
+// lines with an icon each, and the colours. After 1amSimp1e's dotted neofetch
+// (1amSimp1e/dots, GPL-3.0), our own config. The picture is a text file, so
+// it shows in any terminal: hypr/scripts/braille-art.py --look writes it when
+// this look is picked and again at each new wallpaper.
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "type": "file",
+        "source": "~/.config/fastfetch/assets/dots.txt",
+        "color": {
+            "1": "38;2;166;210;255"
+        },
+        "padding": {
+            "top": 1,
+            "left": 2,
+            "right": 4
+        }
+    },
+    "display": {
+        "separator": " : ",
+        "color": {
+            "keys": "magenta",
+            "title": "cyan"
+        },
+        "key": {
+            "width": 3
+        }
+    },
+    "modules": [
+        "break",
+        {
+            "type": "title",
+            "format": "{1}@{2}",
+            "color": {
+                "user": "cyan",
+                "at": "white",
+                "host": "cyan"
+            }
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[90m────────────"
+        },
+        {
+            "type": "os",
+            "key": "\uf303",
+            "keyColor": "magenta",
+            "format": "{name} {arch}"
+        },
+        {
+            "type": "kernel",
+            "key": "\uf17c",
+            "keyColor": "yellow",
+            "format": "{release}"
+        },
+        {
+            "type": "packages",
+            "key": "\uf487",
+            "keyColor": "green"
+        },
+        {
+            "type": "shell",
+            "key": ">_",
+            "keyColor": "cyan",
+            "format": "{pretty-name} {version}"
+        },
+        {
+            "type": "wm",
+            "key": "\uf2d0",
+            "keyColor": "blue",
+            "format": "{pretty-name}"
+        },
+        {
+            "type": "memory",
+            "key": "\uf85a",
+            "keyColor": "red",
+            "format": "{used} / {total} ({percentage})"
+        },
+        "break",
+        {
+            "type": "custom",
+            "format": "\u001b[91m███\u001b[96m███\u001b[93m███\u001b[97m███\u001b[95m███\u001b[94m███\u001b[37m███"
+        }
+    ]
+}

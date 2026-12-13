@@ -1,0 +1,27 @@
+Themes bundled with auchlinux: the cursors, GTK themes and login (SDDM) themes
+Arch's repositories don't carry. scripts/install/install-themes.sh installs them
+from here (checking each file against the SHA-256 below first), and
+install-sddm.sh takes the login themes from here. Each keeps its own licence,
+beside it. Fetched 2026-12-12 from the pinned sources below; to update one,
+fetch the new file, check it, replace it here and its line in install-themes.sh.
+
+file | sha256 | from (licence)
+bibata/Bibata-Modern-Classic.tar.xz | 7d3495864e5bbef02f5e77de760b2905903b63c71495a78ef6306d19a3b556d8 | https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Classic.tar.xz (GPL-3.0)
+bibata/Bibata-Modern-Ice.tar.xz | a68cae60c4dc706350e194ebc91c5fe48bc7bc9d59e119555834a2a7ee5078ef | https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Ice.tar.xz (GPL-3.0)
+bibata/hypr_Bibata-Modern-Ice.tar.gz | d5f8124479cd3ab67ab68547aa2313a67cd8da56a8660495f5f547bba3d2d102 | https://github.com/LOSEARDES77/Bibata-Cursor-hyprcursor/releases/download/v1.1/hypr_Bibata-Modern-Ice.tar.gz (GPL-3.0)
+bibata/LICENSE | fe92c7ac268ce17193b98298336d3793a843a94eba9efc7ad112f9f48ad9b214 | https://raw.githubusercontent.com/ful1e5/Bibata_Cursor/v2.0.7/LICENSE (GPL-3.0)
+bibata/LICENSE-hyprcursor | fe92c7ac268ce17193b98298336d3793a843a94eba9efc7ad112f9f48ad9b214 | https://raw.githubusercontent.com/LOSEARDES77/Bibata-Cursor-hyprcursor/v1.1/LICENSE (GPL-3.0)
+hyde/Gtk_Wallbash.tar.gz | bb9d49ff2d4da2df8392868d6dce7e81d48e1d431a3db6fbb6501251cca47d00 | https://raw.githubusercontent.com/HyDE-Project/HyDE/b8cc6472317ef62c76b6c96c55ba3b693bee4778/Source/arcs/Gtk_Wallbash.tar.gz (GPL-3.0)
+hyde/LICENSE | 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986 | https://raw.githubusercontent.com/HyDE-Project/HyDE/b8cc6472317ef62c76b6c96c55ba3b693bee4778/LICENSE (GPL-3.0)
+hyde/Sddm_Candy.tar.gz | 338ba1d142414e0bfea8abea45166a314e4fbb1889ccdfc1d256f8c7e2e73081 | https://raw.githubusercontent.com/HyDE-Project/HyDE/b8cc6472317ef62c76b6c96c55ba3b693bee4778/Source/arcs/Sddm_Candy.tar.gz (GPL-3.0)
+hyde/Sddm_Corners.tar.gz | 20dee179525e411f364cb1b8bf6b3b4ba5f1f879082e9685e72f7ef6102067d0 | https://raw.githubusercontent.com/HyDE-Project/HyDE/b8cc6472317ef62c76b6c96c55ba3b693bee4778/Source/arcs/Sddm_Corners.tar.gz (GPL-3.0)
+mactahoe/COPYING | 47508b7d79f238a7e7225c21d2c9234b860c6d1931d8f9f2d545a2db0e26a25f | https://raw.githubusercontent.com/vinceliuice/MacTahoe-gtk-theme/0aa2a2ba1e07277a49dae9a3b90881c899d2afbe/COPYING (MIT)
+mactahoe/MacTahoe-Dark.tar.xz | 08e816e5352247955d1cfa64b44af0aeee77cfbc52b52b4f4d4becf650cf5e15 | https://raw.githubusercontent.com/vinceliuice/MacTahoe-gtk-theme/0aa2a2ba1e07277a49dae9a3b90881c899d2afbe/release/MacTahoe-Dark.tar.xz (MIT)
+mactahoe/MacTahoe-Light.tar.xz | cfbc592771b487e51375f28d4a3d25cb94d3abaaaece57d6b371d8186d308991 | https://raw.githubusercontent.com/vinceliuice/MacTahoe-gtk-theme/0aa2a2ba1e07277a49dae9a3b90881c899d2afbe/release/MacTahoe-Light.tar.xz (MIT)
+winter/bg.mp4 | 47e61fa6ada109c1fb577ef43010289eb00a04f2577ebc61677ddc7c9be1e026 | https://raw.githubusercontent.com/Darkkal44/qylock/c2933f27b655a999911e6699e1b2c67e59cbd428/themes/winter/bg.mp4 (GPL-3.0)
+winter/font/OFL.txt | ab609b0e110d622435ff337cdf233288556e011bbf9bd0550be98846c0630819 | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/orbitron/OFL.txt (Orbitron's OFL-1.1)
+winter/font/Orbitron-VariableFont_wght.ttf | 46eefc7084fd9abffd87547c47f729b6071c7f7a8d5af281266bb09e5461c435 | https://raw.githubusercontent.com/Darkkal44/qylock/c2933f27b655a999911e6699e1b2c67e59cbd428/themes/winter/font/Orbitron-VariableFont_wght.ttf (OFL-1.1)
+winter/LICENSE | 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986 | https://raw.githubusercontent.com/Darkkal44/qylock/c2933f27b655a999911e6699e1b2c67e59cbd428/LICENSE (GPL-3.0)
+winter/Main.qml | 1c82fe0505c3391df12dc4ec3f871c49ff07487222599afdaae0817fdc4ca8c4 | https://raw.githubusercontent.com/Darkkal44/qylock/c2933f27b655a999911e6699e1b2c67e59cbd428/themes/winter/Main.qml (GPL-3.0)
+winter/metadata.desktop | 7313aee4d9e89c4d9e165cc17b05fcf5b485f192c1a9d0f86115273fe6e371ff | https://raw.githubusercontent.com/Darkkal44/qylock/c2933f27b655a999911e6699e1b2c67e59cbd428/themes/winter/metadata.desktop (GPL-3.0)
+winter/theme.conf | 7313aee4d9e89c4d9e165cc17b05fcf5b485f192c1a9d0f86115273fe6e371ff | https://raw.githubusercontent.com/Darkkal44/qylock/c2933f27b655a999911e6699e1b2c67e59cbd428/themes/winter/theme.conf (GPL-3.0)

@@ -1,0 +1,32 @@
+// fastfetch "aluminium": the onmeds look (seven short lines in the
+// wallpaper's colours) with fastfetch's own ChromeOS logo in Chrome's colours,
+// for the Aluminium desktop style. matugen writes it to
+// ~/.config/fastfetch/config_aluminium.jsonc at each wallpaper change.
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "source": "ChromeOS",
+    "padding": { "top": 0, "left": 1, "right": 3 }
+  },
+  "display": {
+    "separator": "  ",
+    "color": {
+      "keys": "{{colors.primary.dark.hex}}",
+      "output": "{{colors.on_surface.dark.hex}}"
+    }
+  },
+  "modules": [
+    {
+      "type": "title",
+      "format": "{user-name}@{host-name}",
+      "color": { "user": "{{colors.primary.dark.hex}}", "at": "{{colors.outline.dark.hex}}", "host": "{{colors.tertiary.dark.hex}}" }
+    },
+    { "type": "os", "key": "󰣇" },
+    { "type": "kernel", "key": "󰌽" },
+    { "type": "wm", "key": "󱂬" },
+    { "type": "uptime", "key": "󰅐" },
+    { "type": "packages", "key": "󰏖" },
+    { "type": "memory", "key": "󰘚" },
+    { "type": "colors", "symbol": "circle" }
+  ]
+}

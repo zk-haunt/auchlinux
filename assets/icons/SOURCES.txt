@@ -1,0 +1,8 @@
+Icons bundled with auchlinux: WhiteSur (Mac-style app icons for the Tahoe
+style's dock), which Arch's repositories don't carry. scripts/install/install-icons.sh
+installs it from here after checking the SHA-256 below. GPL-3.0, its licence
+beside it. Fetched 2026-12-12 from the pinned source below.
+
+file | sha256 | from (licence)
+whitesur/COPYING | 8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903 | https://raw.githubusercontent.com/vinceliuice/WhiteSur-icon-theme/73d8040da51a9ed74e47c7366e7e9ff437601a5c/COPYING (GPL-3.0)
+whitesur/WhiteSur-icon-theme-73d8040da51a9ed74e47c7366e7e9ff437601a5c.tar.gz | 96661649071d8a9664b40d42abea75286175234473106156e9a4b25f54e6cb0c | https://github.com/vinceliuice/WhiteSur-icon-theme/archive/73d8040da51a9ed74e47c7366e7e9ff437601a5c.tar.gz (GPL-3.0)

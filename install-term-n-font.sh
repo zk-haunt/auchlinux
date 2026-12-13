@@ -62,7 +62,7 @@ fi
 # ─── 4. Deploy dotfiles from repo ────────────────────────────────────────────
 section "Deploying config files from repo"
 info "Running apply-config.sh for zsh, starship, kitty..."
-"$REPO_DIR/scripts/apply-config.sh" zsh starship kitty
+"$REPO_DIR/scripts/install/apply-config.sh" zsh starship kitty
 ok "Config files deployed"
 
 # ─── 5. Install oh-my-zsh ────────────────────────────────────────────────────
@@ -139,18 +139,18 @@ mkdir -p "$ZDOTDIR/completions"
 ok "functions/ and completions/ ready"
 
 # ─── 8. Theme mode file ──────────────────────────────────────────────────────
-section "Setting default theme (lol)"
+section "Setting default theme (onmeds)"
 THEME_FILE="$ZDOTDIR/zsh_theme_mode"
 if [[ ! -f "$THEME_FILE" ]]; then
-    echo "lol" > "$THEME_FILE"
-    ok "Theme mode set to: lol"
+    echo "onmeds" > "$THEME_FILE"
+    ok "Theme mode set to: onmeds"
 else
     ok "Theme mode already set to: $(cat "$THEME_FILE")"
 fi
 
 # ─── 9. Starship config symlink ──────────────────────────────────────────────
 section "Linking Starship config"
-CURRENT_MODE="$(cat "$THEME_FILE" 2>/dev/null || echo lol)"
+CURRENT_MODE="$(cat "$THEME_FILE" 2>/dev/null || echo onmeds)"
 STARSHIP_SRC="$HOME/.config/starship/starship_${CURRENT_MODE}.toml"
 STARSHIP_LINK="$HOME/.config/starship/starship.toml"
 
@@ -158,8 +158,8 @@ if [[ -f "$STARSHIP_SRC" ]]; then
     ln -sf "$STARSHIP_SRC" "$STARSHIP_LINK"
     ok "Starship → starship_${CURRENT_MODE}.toml"
 else
-    ln -sf "$HOME/.config/starship/starship_lol.toml" "$STARSHIP_LINK"
-    warn "starship_${CURRENT_MODE}.toml not found: fell back to lol"
+    ln -sf "$HOME/.config/starship/starship_onmeds.toml" "$STARSHIP_LINK"
+    warn "starship_${CURRENT_MODE}.toml not found: fell back to onmeds"
 fi
 
 # ─── 9a. Linking Fastfetch config ──────────────────────────────────────────
@@ -171,8 +171,8 @@ if [[ -f "$FASTFETCH_SRC" ]]; then
     ln -sf "$FASTFETCH_SRC" "$FASTFETCH_LINK"
     ok "Fastfetch → config_${CURRENT_MODE}.jsonc"
 else
-    ln -sf "$HOME/.config/fastfetch/config_lol.jsonc" "$FASTFETCH_LINK"
-    warn "config_${CURRENT_MODE}.jsonc not found: fell back to lol"
+    ln -sf "$HOME/.config/fastfetch/config_onmeds.jsonc" "$FASTFETCH_LINK"
+    warn "config_${CURRENT_MODE}.jsonc not found: fell back to onmeds"
 fi
 
 # ─── 9b. Sync pacman file database (needed for command_not_found_handler)
@@ -203,7 +203,7 @@ printf "  %-34s %s\n" "starship"                     "$(check starship) $(starsh
 printf "  %-34s %s\n" "eza"                           "$(check eza)"
 printf "  %-34s %s\n" "fzf"                           "$(check fzf) $(fzf --version 2>/dev/null || echo)"
 printf "  %-34s %s\n" "fastfetch"                    "$(check fastfetch)"
-printf "  %-34s %s\n" "Active theme"                 "$(cat "$THEME_FILE" 2>/dev/null || echo lol)"
+printf "  %-34s %s\n" "Active theme"                 "$(cat "$THEME_FILE" 2>/dev/null || echo onmeds)"
 printf "  %-34s %s\n" "Starship config linked"        "$([[ -L "$STARSHIP_LINK" ]] && readlink "$STARSHIP_LINK" | xargs basename || echo "✗ NOT linked")"
 echo ""
 
@@ -214,11 +214,17 @@ echo "  ╔═══════════════════════
 echo "  ║               Theme Switcher Reference               ║"
 echo "  ╠══════════════════════════════════════════════════════╣"
 echo "  ║  Keybind: Super + Alt + T                            ║"
-echo "  ║  Cycles:  lol → zen → onmeds → zk → lol              ║"
+echo "  ║  Cycles:  onmeds → eclipse → prompt → dash →         ║"
+echo "  ║           cypher → onmeds                            ║"
 echo "  ╠══════════════════════════════════════════════════════╣"
-echo "  ║  lol     │ Starship (lol)         + fastfetch        ║"
-echo "  ║  zen     │ Starship (Minimalist)  + fastfetch        ║"
-echo "  ║  onmeds  │ Starship (Powerline)   + fastfetch        ║"
-echo "  ║  zk      │ Starship (zk)          + fastfetch        ║"
+echo "  ║  onmeds    │ pipes, powerline arrows   + fastfetch   ║"
+echo "  ║  eclipse   │ two lines, rounded pills  + fastfetch   ║"
+echo "  ║  prompt    │ one line, no boxes        + fastfetch   ║"
+echo "  ║  dash      │ everything on one line    + fastfetch   ║"
+echo "  ║  cypher    │ brackets, red and cyan    + fastfetch   ║"
+echo "  ║  Each desktop style brings its own: Onmeds, Pacman:  ║"
+echo "  ║  onmeds; Cypher: cypher; Aluminium, Spyms: dash;     ║"
+echo "  ║  Eclipse: eclipse; Tahoe: prompt (unless you picked  ║"
+echo "  ║  another while on it).                               ║"
 echo "  ╚══════════════════════════════════════════════════════╝"
 echo ""

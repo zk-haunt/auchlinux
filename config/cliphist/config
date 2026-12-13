@@ -1,0 +1,2 @@
+# The clipboard history keeps the last 200 entries, not cliphist's default 750: copied text lingers less.
+max-items 500

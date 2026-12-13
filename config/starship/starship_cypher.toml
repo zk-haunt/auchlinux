@@ -1,0 +1,55 @@
+# cypher (after the Cypher desktop style): two lines in brackets, a code
+# breaker's console: [user@machine]─[folder]─[branch] and how long a slow
+# command took, the time on the right; the prompt below as >>. In the
+# terminal's colours (kitty's cypher look makes them red and cyan).
+add_newline = true
+format = """
+[┌─](bold red)$username$hostname$directory$git_branch$git_status$cmd_duration$fill$time
+[└─](bold red)$character"""
+
+[fill]
+symbol = " "
+
+[username]
+show_always = true
+style_user = "bold cyan"
+style_root = "bold red"
+format = "[\\[](bold red)[$user]($style)"
+
+[hostname]
+ssh_only = false
+style = "cyan"
+format = "[@](red)[$hostname]($style)[\\]](bold red)"
+
+[directory]
+style = "bold yellow"
+truncation_length = 3
+truncate_to_repo = true
+read_only = " 󰌾"
+read_only_style = "red"
+format = "[─\\[](bold red)[$path]($style)[$read_only]($read_only_style)[\\]](bold red)"
+
+[git_branch]
+symbol = " "
+style = "bold green"
+format = "[─\\[](bold red)[$symbol$branch]($style)[\\]](bold red)"
+
+[git_status]
+style = "red"
+format = "([ $all_status$ahead_behind]($style))"
+
+[cmd_duration]
+min_time = 2000
+style = "bold yellow"
+format = "[─\\[](bold red)[⧗ $duration]($style)[\\]](bold red)"
+
+[time]
+disabled = false
+time_format = "%H:%M:%S"
+style = "dimmed cyan"
+format = "[$time]($style)"
+
+[character]
+success_symbol = "[>>](bold cyan)"
+error_symbol = "[>>](bold red)"
+vimcmd_symbol = "[<<](bold cyan)"

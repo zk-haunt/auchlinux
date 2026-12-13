@@ -1,0 +1,44 @@
+# zk ("Material"): two lines, rounded pills in the terminal's colours (the
+# kitty palette, which follows the wallpaper): the folder, git, and how long a
+# slow command took; the time on the right. The prompt below.
+add_newline = true
+format = """
+[╭─](bright-black)$directory$git_branch$git_status$cmd_duration$fill$time
+[╰─](bright-black)$character"""
+
+[fill]
+symbol = " "
+
+[directory]
+style = "bg:blue fg:black"
+read_only = " 󰌾"
+read_only_style = "bg:blue fg:black"
+truncation_length = 3
+truncate_to_repo = true
+format = "[](fg:blue)[󰉋 $path]($style)[$read_only]($read_only_style)[](fg:blue) "
+
+# The branch and its status share one pill; the status closes it.
+[git_branch]
+symbol = "󰘬"
+style = "bg:purple fg:black"
+format = "[](fg:purple)[$symbol $branch]($style)"
+
+[git_status]
+style = "bg:purple fg:black"
+format = "([ $all_status$ahead_behind]($style))[](fg:purple) "
+
+[cmd_duration]
+min_time = 2000
+style = "bg:yellow fg:black"
+format = "[](fg:yellow)[󱎫 $duration]($style)[](fg:yellow) "
+
+[time]
+disabled = false
+time_format = "%H:%M"
+style = "bright-black"
+format = "[󰥔 $time]($style)"
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold green)"

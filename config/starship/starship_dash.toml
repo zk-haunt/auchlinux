@@ -1,0 +1,100 @@
+# lol ("Rich"): everything at a glance on the first line. Who and where, the
+# folder, git, the languages this folder uses, how long a slow command took,
+# battery and time, and the prompt on the next.
+add_newline = true
+format = """
+$os$username$hostname$directory$git_branch$git_status$python$nodejs$rust$golang$lua$cmd_duration$fill$battery$time
+$character"""
+
+[fill]
+symbol = " "
+
+[os]
+disabled = false
+style = "bold cyan"
+format = "[$symbol ]($style)"
+
+[os.symbols]
+Arch = "󰣇"
+Linux = "󰣇"
+
+[username]
+show_always = true
+style_user = "bold green"
+style_root = "bold red"
+format = "[$user]($style)"
+
+[hostname]
+ssh_only = false
+style = "bold green"
+format = "[@$hostname]($style) "
+
+[directory]
+style = "bold blue"
+truncation_length = 4
+read_only = " 󰌾"
+format = "[󰉋 $path]($style)[$read_only]($read_only_style) "
+
+[git_branch]
+symbol = "󰘬 "
+style = "bold purple"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "bold yellow"
+format = "([\\[$all_status$ahead_behind\\]]($style) )"
+
+[python]
+symbol = "󰌠 "
+style = "yellow"
+format = "[$symbol$version]($style) "
+
+[nodejs]
+symbol = "󰎙 "
+style = "green"
+format = "[$symbol$version]($style) "
+
+[rust]
+symbol = "󱘗 "
+style = "red"
+format = "[$symbol$version]($style) "
+
+[golang]
+symbol = "󰟓 "
+style = "cyan"
+format = "[$symbol$version]($style) "
+
+[lua]
+symbol = "󰢱 "
+style = "blue"
+format = "[$symbol$version]($style) "
+
+[cmd_duration]
+min_time = 2000
+style = "bold yellow"
+format = "[󱎫 $duration]($style) "
+
+[battery]
+full_symbol = "󰁹 "
+charging_symbol = "󰂄 "
+discharging_symbol = "󰁹 "
+format = "[$symbol$percentage]($style) "
+
+[[battery.display]]
+threshold = 20
+style = "bold red"
+
+[[battery.display]]
+threshold = 100
+style = "bright-black"
+
+[time]
+disabled = false
+time_format = "%H:%M"
+style = "bright-black"
+format = "[󰥔 $time]($style)"
+
+[character]
+success_symbol = "[└─▶](bold green)"
+error_symbol = "[└─▶](bold red)"
+vimcmd_symbol = "[└─◀](bold green)"

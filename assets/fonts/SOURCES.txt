@@ -1,5 +1,5 @@
 Fonts bundled with auchlinux: the ones Arch's repositories don't carry (the rest
-come from pacman, install-packages.sh). Installed by scripts/install-fonts.sh into
+come from pacman, install-pac-nsetup.sh). Installed by scripts/install/install-fonts.sh into
 ~/.local/share/fonts/auch/, each family with its licence beside it. Fetched once
 (2026-11-25) from the sources below, every file checked against the SHA-256 the
 installer had pinned; to update one, fetch the new release, check it, replace it here.
@@ -28,11 +28,7 @@ space-grotesk | OFL.txt | 564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d
 geist | Geist.ttf | 73894e0448cae90a92b6c2f8732b7bb9acb7b94c418bff559dad4a18e1de9659 | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/geist/Geist%5Bwght%5D.ttf
 geist | Geist-Italic.ttf | a464348abe41a6392f18d04c0ac2ad3c26619357ff5fdd76aff3059116f45e62 | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/geist/Geist-Italic%5Bwght%5D.ttf
 geist | OFL.txt | 1781d2806a07d91c4edf4740b88449fab7d0eadad53f7c351b94cd4d4eb8c00f | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/geist/OFL.txt
-rajdhani | Rajdhani-Medium.ttf | 12ff7dcfe4c206e3875ac53b1762eab57de6a2fa7f5a86c26b97b88d6591eac2 | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/rajdhani/Rajdhani-Medium.ttf
-rajdhani | Rajdhani-SemiBold.ttf | 94bbd25a18ca665999feb05a537de9fd2b860dcfb78bbe9ca00270825bf235da | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/rajdhani/Rajdhani-SemiBold.ttf
-rajdhani | Rajdhani-Bold.ttf | 691470dd3286a14e9677940d0bf75796179841ba5215cbda1a2c8910a3226afd | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/rajdhani/Rajdhani-Bold.ttf
-rajdhani | OFL.txt | f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/rajdhani/OFL.txt
+oxanium | Oxanium-Variable.ttf | 2ce01d946e1e1ffc8d7eecfffbda8623bedd63eaf811a20488c4b69af45babb0 | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/oxanium/Oxanium%5Bwght%5D.ttf (saved as Oxanium-Variable.ttf; fetched 2026-12-13)
+oxanium | OFL.txt | fe17c0f2581d71b4e1ea7e636e7f4877c29223e11bb1dd1a871e8c3f2a86336b | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/oxanium/OFL.txt
 share-tech-mono | ShareTechMono-Regular.ttf | 9ceab1f87414829af259c0f537573ae03ef7dd3147c0b27a36a1a0beb6732677 | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/sharetechmono/ShareTechMono-Regular.ttf
 share-tech-mono | OFL.txt | 9d96f445b6e9c701428811d0177f894874f8d6f07ecc30d568c506542368f3ff | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/sharetechmono/OFL.txt
-caveat | Caveat.ttf | 0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988 | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/caveat/Caveat%5Bwght%5D.ttf
-caveat | OFL.txt | 1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/caveat/OFL.txt

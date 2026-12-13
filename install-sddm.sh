@@ -2,7 +2,7 @@
 # =============================================================================
 #  The login screen: SDDM, a theme to fall back on, then the auch theme on top.
 #  ./install-sddm.sh (as yourself; asks for sudo)
-#  Later, for the auch theme: sudo ./scripts/update-sddm-theme.sh update
+#  Later, for the auch theme: sudo ./scripts/extras/update-sddm-theme.sh update
 # =============================================================================
 set -euo pipefail
 
@@ -50,9 +50,9 @@ theme="" src=""
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 case "${choice:-1}" in
-    1) theme=Corners; src=$("$REPO/scripts/install-themes.sh" fetch Sddm_Corners) || src="" ;;
-    2) theme=Candy;   src=$("$REPO/scripts/install-themes.sh" fetch Sddm_Candy) || src="" ;;
-    3) theme=winter;  src=$("$REPO/scripts/install-themes.sh" fetch-dir Sddm_Winter) || src="" ;;
+    1) theme=Corners; src=$("$REPO/scripts/install/install-themes.sh" fetch Sddm_Corners) || src="" ;;
+    2) theme=Candy;   src=$("$REPO/scripts/install/install-themes.sh" fetch Sddm_Candy) || src="" ;;
+    3) theme=winter;  src=$("$REPO/scripts/install/install-themes.sh" fetch-dir Sddm_Winter) || src="" ;;
     4) theme=simple_sddm_2
        git clone --depth=1 https://github.com/JaKooLit/simple-sddm-2.git "$tmp/$theme" && src="$tmp/$theme" ;;
     *) echo "  none: SDDM's own theme is the fallback" ;;
@@ -82,10 +82,10 @@ else
     echo "  no ~/.face.icon: skipped"
 fi
 
-step "5/5  The auch theme on top (scripts/update-sddm-theme.sh install)"
-if ! sudo "$REPO/scripts/update-sddm-theme.sh" install; then
+step "5/5  The auch theme on top (scripts/extras/update-sddm-theme.sh install)"
+if ! sudo "$REPO/scripts/extras/update-sddm-theme.sh" install; then
     echo "The auch theme didn't go on; SDDM works with the fallback theme." >&2
-    echo "Try it again with: sudo ./scripts/update-sddm-theme.sh install" >&2
+    echo "Try it again with: sudo ./scripts/extras/update-sddm-theme.sh install" >&2
     exit 1
 fi
 

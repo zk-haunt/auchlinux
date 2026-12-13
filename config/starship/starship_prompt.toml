@@ -1,0 +1,44 @@
+# zen ("Minimal"): one line, no boxes. The folder, the branch, what changed,
+# the prompt; how long a slow command took and the time go to the far right.
+add_newline = true
+format = "$directory$git_branch$git_status$character"
+right_format = "$cmd_duration$time"
+
+[directory]
+style = "bold blue"
+truncation_length = 2
+truncate_to_repo = true
+read_only = " 󰌾"
+format = "[$path]($style)[$read_only]($read_only_style) "
+
+[git_branch]
+symbol = ""
+style = "purple"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "yellow"
+modified = "*"
+staged = "+"
+untracked = "?"
+deleted = "-"
+ahead = "⇡"
+behind = "⇣"
+diverged = "⇕"
+format = "([$all_status$ahead_behind]($style) )"
+
+[cmd_duration]
+min_time = 2000
+style = "bright-black"
+format = "[$duration]($style) "
+
+[time]
+disabled = false
+time_format = "%H:%M"
+style = "bright-black"
+format = "[$time]($style)"
+
+[character]
+success_symbol = "[❯](green)"
+error_symbol = "[❯](red)"
+vimcmd_symbol = "[❮](green)"

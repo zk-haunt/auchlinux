@@ -1,0 +1,23 @@
+{
+    "workbench.colorTheme": "Dark Modern",
+    "window.menuBarVisibility": "toggle",
+    "editor.fontSize": 12,
+    "editor.scrollbar.vertical": "hidden",
+    "editor.scrollbar.verticalScrollbarSize": 0,
+    "security.workspace.trust.untrustedFiles": "newWindow",
+    "security.workspace.trust.startupPrompt": "never",
+    "security.workspace.trust.enabled": false,
+    "editor.minimap.side": "left",
+    "git.decorations.enabled": false,
+    "chat.fontFamily": "'Noto Sans', 'JetBrainsMono Nerd Font', sans-serif",
+    "editor.fontFamily": "'JetBrainsMono Nerd Font', monospace",
+    "extensions.autoUpdate": "off",
+    "workbench.statusBar.visible": false,
+    "terminal.external.linuxExec": "kitty",
+    "terminal.explorerKind": "both",
+    "terminal.sourceControlRepositoriesKind": "both",
+    "telemetry.telemetryLevel": "off",
+    "workbench.activityBar.location": "top",
+    "window.customTitleBarVisibility": "auto",
+    "workbench.sideBar.location": "right"
+}
