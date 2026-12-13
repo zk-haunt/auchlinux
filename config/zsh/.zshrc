@@ -10,6 +10,7 @@
 # Override aliases here in '$ZDOTDIR/.zshrc' (already set in .zshenv)
 alias resetportal="~/.config/hypr/scripts/reset-portal.sh"
 alias secscan="$HOME/.config/hypr/scripts/malware-scanner.sh"
+alias hyprbars="$HOME/.config/hypr/scripts/hyprbars.sh"
 alias changecursor="~/.config/hypr/scripts/gtk-theme-picker.sh cursor"
 alias changetheme="~/.config/hypr/scripts/gtk-theme-picker.sh"
 # run something you don't trust yet in a throwaway box (sandbox --help)

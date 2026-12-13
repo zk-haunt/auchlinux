@@ -10,7 +10,7 @@ set_wallpaper = false
 input_path = "~/.config/matugen/templates/colors-hyprland.lua"
 output_path = "~/.config/hypr/hyprland/colors.lua"
 
-# the shell recolours itself when this changes (kept out of ~/.config/quickshell/onmeds,
+# the shell recolours itself when this changes (kept out of ~/.config/quickshell/auch,
 # which apply-config syncs with --delete)
 [templates.quickshell]
 input_path = "~/.config/matugen/templates/colors-quickshell.json"

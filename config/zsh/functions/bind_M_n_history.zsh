@@ -1,3 +1,4 @@
+# Alt+1 … Alt+9: the command from that many back onto the line
 _insert_history_n_ago() {
   local command
 

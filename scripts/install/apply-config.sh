@@ -107,7 +107,7 @@ FOLDERS=(
   "startpage"                           # the browsers' start page (hypr/scripts/startpage.sh)
   "menus"
   "matugen"
-  "quickshell"                          # onmeds/ (ours) and eclipse/ (the Eclipse style's shell)
+  "quickshell"                          # auch/ (ours) and eclipse/ (the Eclipse style's shell)
   "Kvantum"
   "uwsm"
   "xsettingsd"
@@ -510,9 +510,9 @@ elif pgrep -x "Hyprland" > /dev/null; then
   echo "[Reload] Reloading Hyprland configuration..."
   hyprctl reload || true
   
-  # Quickshell needs no restart: it reloads itself when ~/.config/quickshell/onmeds
+  # Quickshell needs no restart: it reloads itself when ~/.config/quickshell/auch
   # changes. A new quickshell.service takes effect at the next login or
-  # `bar.sh restart`.
+  # `auch-shell.sh restart`.
 fi
 
 # Cursor, icon and GTK theme setup: full sync only (see FULL_SYNC at the top).

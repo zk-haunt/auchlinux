@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""qs-dmenu: `rofi -dmenu`, drawn by the shell.
+
+Takes rofi's dmenu arguments and rows on stdin, has the shell show them (over
+the socket below), and prints the pick as rofi would: the index with
+`-format i`, else the text. Exit 0 on a pick, 1 on Esc. Scripts reach it
+through menu-shim.sh.
+
+Understood: -p -mesg -format -i -no-custom -markup-rows -matching
+-selected-row -password -filter -show-icons -display-columns
+-display-column-separator, and rofi's row options (icon, display, meta,
+nonselectable). rofi's look and window flags are ignored. Without the shell,
+real rofi runs if installed, else a notification says why. -multi-select
+answers one row.
+"""
+
+import html
+import json
+import os
+import socket
+import subprocess
+import sys
+
+SOCK = os.path.join(os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"), "auch-menu.sock")
+
+# Flags that take a value, so their value isn't read as the next flag.
+WITH_VALUE = {
+    "-p", "-mesg", "-format", "-matching", "-selected-row", "-filter", "-theme",
+    "-theme-str", "-l", "-lines", "-me-select-entry", "-me-accept-entry", "-sep",
+    "-a", "-u", "-w", "-width", "-eh", "-display-columns", "-display-column-separator",
+    "-window-title", "-location", "-xoffset", "-yoffset", "-font", "-config",
+}
+
+
+def parse_args(argv):
+    opts = {"prompt": "", "mesg": "", "format": "s", "caseInsensitive": False,
+            "noCustom": False, "markup": False, "matching": "normal", "selected": 0,
+            "password": False, "filter": "", "icons": False, "multi": False,
+            "columns": [], "columnSep": "\t"}
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        v = argv[i + 1] if i + 1 < len(argv) else ""
+        if a == "-p":
+            opts["prompt"] = v
+        elif a == "-mesg":
+            opts["mesg"] = v
+        elif a == "-format":
+            opts["format"] = v
+        elif a == "-matching":
+            opts["matching"] = v
+        elif a == "-selected-row":
+            opts["selected"] = int(v) if v.lstrip("-").isdigit() else 0
+        elif a == "-filter":
+            opts["filter"] = v
+        elif a == "-i":
+            opts["caseInsensitive"] = True
+        elif a == "-no-custom":
+            opts["noCustom"] = True
+        elif a == "-markup-rows":
+            opts["markup"] = True
+        elif a == "-password":
+            opts["password"] = True
+        elif a == "-show-icons":
+            opts["icons"] = True
+        elif a == "-multi-select":
+            opts["multi"] = True
+        elif a == "-display-columns":
+            opts["columns"] = [int(c) for c in v.split(",") if c.strip().isdigit()]
+        elif a == "-display-column-separator":
+            opts["columnSep"] = v
+        # -kb-*, -me-*, -ml-*: key and mouse bindings, each with a value.
+        if a in WITH_VALUE or a.startswith(("-kb-", "-me-", "-ml-")):
+            i += 1
+        i += 1
+    return opts
+
+
+def parse_rows(data, columns=(), sep="\t"):
+    """Rows as the shell wants them. With -display-columns, a row without its
+    own `display` shows only those columns (1-based), as rofi does; the pick
+    still answers with the whole line."""
+    rows = []
+    lines = data.split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    for line in lines:
+        text, _, extra = line.partition("\0")
+        row = {"text": text}
+        if extra:
+            parts = extra.split("\x1f")
+            for k in range(0, len(parts) - 1, 2):
+                key, val = parts[k], parts[k + 1]
+                if key in ("icon", "display", "meta", "info"):
+                    row[key] = val
+                elif key == "nonselectable":
+                    row[key] = val == "true"
+        if columns and "display" not in row and sep:
+            cols = text.split(sep)
+            # The shell reads `display` as markup: escape what was plain text.
+            row["display"] = html.escape(" ".join(cols[c - 1].strip() for c in columns if 0 < c <= len(cols)), quote=False)
+        rows.append(row)
+    return rows
+
+
+def fallback(argv, raw):
+    """Real rofi, same arguments and rows: the shell isn't there to ask."""
+    try:
+        proc = subprocess.run(["rofi", *argv], input=raw)
+    except FileNotFoundError:
+        msg = "The shell isn't running, so the menu can't open (rofi isn't installed). Start it: auch-shell.sh start"
+        print(f"qs-dmenu: {msg}", file=sys.stderr)
+        # Hyprland's own notice first: the shell that is down is also the
+        # notification server, so notify-send alone would show nothing.
+        for cmd in (["hyprctl", "notify", "3", "8000", "0", msg],
+                    ["notify-send", "-u", "critical", "Menu", msg]):
+            try:
+                subprocess.run(cmd, timeout=3, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            except (OSError, subprocess.TimeoutExpired):
+                pass
+        sys.exit(1)
+    sys.exit(proc.returncode)
+
+
+def main():
+    argv = sys.argv[1:]
+    raw = b"" if sys.stdin.isatty() else sys.stdin.buffer.read()
+    opts = parse_args(argv)
+    rows = parse_rows(raw.decode("utf-8", "replace"), opts["columns"], opts["columnSep"])
+    request = dict(opts, rows=rows, input=len(rows) == 0)
+
+    try:
+        conn = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        conn.connect(SOCK)
+    except OSError:
+        fallback(argv, raw)
+
+    with conn:
+        conn.sendall((json.dumps(request) + "\n").encode())
+        reply = b""
+        while not reply.endswith(b"\n"):
+            chunk = conn.recv(65536)
+            if not chunk:
+                break                      # the shell went away: same as Esc
+            reply += chunk
+
+    try:
+        answer = json.loads(reply.decode() or "{}")
+    except ValueError:
+        answer = {}
+    if not answer.get("ok"):
+        sys.exit(1)
+
+    fmt = opts["format"]
+    picked = answer.get("indices")
+    if picked is None:
+        picked = [answer.get("index", -1)]
+    # Only rows that were offered: the answer comes from whatever listens on
+    # the socket, and a stray number (or -1, which Python would read as the
+    # last row) must not pick one.
+    if not isinstance(picked, list):
+        picked = []
+    picked = [i for i in picked if type(i) is int and 0 <= i < len(rows)]
+    # -no-custom: as with rofi, nothing but a row comes back, never typed text.
+    if not picked and opts["noCustom"]:
+        sys.exit(1)
+    out = []
+    if picked:
+        for i in picked:
+            row = rows[i]
+            if fmt == "i":
+                out.append(str(i))
+            elif fmt == "d":
+                out.append(str(i + 1))
+            elif fmt == "f":
+                out.append(answer.get("typed", ""))
+            else:
+                out.append(row["text"])
+    else:
+        typed = answer.get("typed", "")
+        out.append("-1" if fmt == "i" else typed)
+    print("\n".join(out))
+
+
+if __name__ == "__main__":
+    main()

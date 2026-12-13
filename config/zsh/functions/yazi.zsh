@@ -1,6 +1,4 @@
-# y: open yazi, and when you quit, the shell ends up in the folder you were in.
-# (Yazi's own recommended wrapper: it writes its last cwd to a temp file.)
-# `Q` quits without changing directory.
+# y: yazi, and the shell ends up where you quit it (Q quits without moving)
 function y() {
     local tmp cwd
     tmp="$(mktemp -t "yazi-cwd.XXXXXX")" || return

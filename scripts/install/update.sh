@@ -50,12 +50,12 @@ migrate() {
 restart_shell() {
     systemctl --user is-active --quiet quickshell.service || return 0
     local st
-    st=$(qs ipc call lock status 2> /dev/null)
+    st=$(qs -c auch ipc call lock status 2> /dev/null)
     if [[ $st == locked ]] || pgrep -x hyprlock > /dev/null || [[ $(cat "${XDG_RUNTIME_DIR:-/tmp}/auch-lock.state" 2> /dev/null) == locked ]]; then
-        echo "update: the screen is locked: restart the shell later (bar.sh restart)."
+        echo "update: the screen is locked: restart the shell later (auch-shell.sh restart)."
         return 0
     fi
-    "$HOME/.config/hypr/scripts/bar.sh" restart || true
+    "$HOME/.config/hypr/scripts/auch-shell.sh" restart || true
     echo "update: shell restarted."
 }
 

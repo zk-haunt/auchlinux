@@ -1,6 +1,6 @@
 [Unit]
-# The desktop shell (~/.config/quickshell/onmeds). No [Install]: it belongs to the
-# Hyprland session, which starts it (bar.sh, from autostart).
+# The desktop shell (~/.config/quickshell/auch). No [Install]: it belongs to the
+# Hyprland session, which starts it (auch-shell.sh, from autostart).
 Description=Quickshell desktop shell (bar, notifications, launcher)
 Documentation=https://quickshell.org/docs/
 PartOf=graphical-session.target
@@ -12,7 +12,7 @@ After=auch-sni-watcher.service
 [Service]
 Type=exec
 # a second start (a manual `qs`) exits instead of stacking a second bar
-ExecStart=/usr/bin/qs -c onmeds --no-duplicate
+ExecStart=/usr/bin/qs -c auch --no-duplicate
 Restart=on-failure
 RestartSec=2
 Slice=app-graphical.slice

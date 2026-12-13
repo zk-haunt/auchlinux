@@ -1,4 +1,5 @@
-# best fzf aliases ever
+# fuzzy finding: ffcd (a folder), ffe / ffec (a file by name / content, to
+# edit), ffch (a past command)
 _fuzzy_change_directory() {
     local initial_query="$1"
     local selected_dir
@@ -10,7 +11,6 @@ _fuzzy_change_directory() {
         fzf_options+=("--query=$initial_query")
     fi
 
-    #type -d
     selected_dir=$(find . -maxdepth $max_depth \( -name .git -o -name node_modules -o -name .venv -o -name target -o -name .cache \) -prune -o -type d -print 2>/dev/null | fzf "${fzf_options[@]}")
 
     if [[ -n "$selected_dir" && -d "$selected_dir" ]]; then
@@ -21,7 +21,6 @@ _fuzzy_change_directory() {
 }
 
 _fuzzy_edit_search_file_content() {
-    # [f]uzzy [e]dit  [s]earch [f]ile [c]ontent
     local selected_file
     local fzf_options=()
     local preview_cmd
@@ -57,7 +56,6 @@ _fuzzy_edit_search_file() {
         fzf_options+=("--query=$initial_query")
     fi
 
-    # -type f: only find files
     selected_file=$(find . -maxdepth $max_depth -type f 2>/dev/null | fzf "${fzf_options[@]}")
 
     if [[ -n "$selected_file" && -f "$selected_file" ]]; then
