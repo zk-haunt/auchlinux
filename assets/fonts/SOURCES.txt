@@ -1,0 +1,38 @@
+Fonts bundled with auchlinux: the ones Arch's repositories don't carry (the rest
+come from pacman, install-packages.sh). Installed by scripts/install-fonts.sh into
+~/.local/share/fonts/auch/, each family with its licence beside it. Fetched once
+(2026-11-25) from the sources below, every file checked against the SHA-256 the
+installer had pinned; to update one, fetch the new release, check it, replace it here.
+
+folder | file | sha256 | from
+selawik | selawk.ttf | e9d98518d8ac2817782a9a382430463a2e0793ea68350b695bb727d9a830ee1c | https://github.com/microsoft/Selawik/releases/download/1.01/Selawik_Release.zip (*.ttf, zip sha256 3f62c51e05e3b5a1e6241cf92a371f0be2ea1183aa87b30718bbd40832a8d423)
+selawik | selawkb.ttf | f0db5e174a90e0956ad7d2844bdca1d5e6da92ec65b2c04e57ba9b180668c904 | https://github.com/microsoft/Selawik/releases/download/1.01/Selawik_Release.zip (*.ttf, zip sha256 3f62c51e05e3b5a1e6241cf92a371f0be2ea1183aa87b30718bbd40832a8d423)
+selawik | selawkl.ttf | 8e19d073091a1e869b5b0d48b925e605c0a4c6ece7df7b22a364fb065314c4c5 | https://github.com/microsoft/Selawik/releases/download/1.01/Selawik_Release.zip (*.ttf, zip sha256 3f62c51e05e3b5a1e6241cf92a371f0be2ea1183aa87b30718bbd40832a8d423)
+selawik | selawksb.ttf | 0a9e9d0549a10f24bef9b3a29e06fe6e0b5c21e7a784c503b048a307841a7783 | https://github.com/microsoft/Selawik/releases/download/1.01/Selawik_Release.zip (*.ttf, zip sha256 3f62c51e05e3b5a1e6241cf92a371f0be2ea1183aa87b30718bbd40832a8d423)
+selawik | selawksl.ttf | 8620960344f12093482cded984a1aafa5a57d24cbf7e9299da125ccf0e9d4102 | https://github.com/microsoft/Selawik/releases/download/1.01/Selawik_Release.zip (*.ttf, zip sha256 3f62c51e05e3b5a1e6241cf92a371f0be2ea1183aa87b30718bbd40832a8d423)
+selawik | LICENSE.txt | 77b7c2506d4efb22e09c8ccf10159f4956eab3ef7c007fef95de136bcf45300c | https://raw.githubusercontent.com/microsoft/Selawik/1.01/LICENSE.txt
+fluent-icons | FluentSystemIcons-Regular.ttf | 17e14e952734fa82431212cc16841571d35de9ad787091e099e505e72a42ea14 | https://raw.githubusercontent.com/microsoft/fluentui-system-icons/463d58b8186f874ab2f51cf0a08b4ff5097c912f/fonts/FluentSystemIcons-Regular.ttf
+fluent-icons | FluentSystemIcons-Filled.ttf | 060839acb81f5ad799efcf29cd5998262f15a4340b2470bf04a94f012bd30398 | https://raw.githubusercontent.com/microsoft/fluentui-system-icons/463d58b8186f874ab2f51cf0a08b4ff5097c912f/fonts/FluentSystemIcons-Filled.ttf
+fluent-icons | LICENSE.txt | 69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f | https://raw.githubusercontent.com/microsoft/fluentui-system-icons/463d58b8186f874ab2f51cf0a08b4ff5097c912f/LICENSE
+google-sans-flex | GoogleSansFlex.ttf | a9ac770798857d5e8ac593ced42b22e40a7c08cec98319f92b0eccc2783a77ba | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/googlesansflex/GoogleSansFlex%5BROND%2Copsz%2Cslnt%2Cwdth%2Cwght%5D.ttf
+google-sans-flex | OFL.txt | fc13d69f63e36d284b6e383d4d1463d8ad404f0aa065e57cf961252d51063137 | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/googlesansflex/OFL.txt
+readex-pro | ReadexPro.ttf | 268bba7e1e8f3b14d798b3fb0e40ebaa3fc39308c9ac0020e2faf6df181cc30e | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/readexpro/ReadexPro%5BHEXP%2Cwght%5D.ttf
+readex-pro | OFL.txt | b41267a3903a45955f77b44596e080480c577fb7221df59672d0bc8cd8cd4b6f | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/readexpro/OFL.txt
+phosphor | Phosphor.ttf | 06b91e022b7ee899a63efced879392a74f0bacbda54e4467e9f663220d173a10 | https://raw.githubusercontent.com/phosphor-icons/web/70854726d7bd82ae21f0dc81b5b5c35240a77066/src/regular/Phosphor.ttf
+phosphor | Phosphor-Fill.ttf | a53f5d2630cab5e3b7536ecb9d69d71519a2190298c22b1f8d770dd37bc2940a | https://raw.githubusercontent.com/phosphor-icons/web/70854726d7bd82ae21f0dc81b5b5c35240a77066/src/fill/Phosphor-Fill.ttf
+phosphor | LICENSE.txt | 687fbe52d0eb5c2353eca27a4037e889145ee0b584d3b1abf67581c4a4a4e47c | https://raw.githubusercontent.com/phosphor-icons/web/70854726d7bd82ae21f0dc81b5b5c35240a77066/LICENSE
+doto | Doto.ttf | 6f4fe7d37853b91df3698daa84cde2dbe1c9695d88c986e6510134910337d426 | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/doto/Doto%5BROND%2Cwght%5D.ttf
+doto | OFL.txt | 26a7b58bdba6cda8a78ca6e8b3791d8013b8abc6d5e6519f84193893aee02020 | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/doto/OFL.txt
+space-grotesk | SpaceGrotesk.ttf | acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72 | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf
+space-grotesk | OFL.txt | 564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72 | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/spacegrotesk/OFL.txt
+geist | Geist.ttf | 73894e0448cae90a92b6c2f8732b7bb9acb7b94c418bff559dad4a18e1de9659 | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/geist/Geist%5Bwght%5D.ttf
+geist | Geist-Italic.ttf | a464348abe41a6392f18d04c0ac2ad3c26619357ff5fdd76aff3059116f45e62 | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/geist/Geist-Italic%5Bwght%5D.ttf
+geist | OFL.txt | 1781d2806a07d91c4edf4740b88449fab7d0eadad53f7c351b94cd4d4eb8c00f | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/geist/OFL.txt
+rajdhani | Rajdhani-Medium.ttf | 12ff7dcfe4c206e3875ac53b1762eab57de6a2fa7f5a86c26b97b88d6591eac2 | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/rajdhani/Rajdhani-Medium.ttf
+rajdhani | Rajdhani-SemiBold.ttf | 94bbd25a18ca665999feb05a537de9fd2b860dcfb78bbe9ca00270825bf235da | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/rajdhani/Rajdhani-SemiBold.ttf
+rajdhani | Rajdhani-Bold.ttf | 691470dd3286a14e9677940d0bf75796179841ba5215cbda1a2c8910a3226afd | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/rajdhani/Rajdhani-Bold.ttf
+rajdhani | OFL.txt | f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/rajdhani/OFL.txt
+share-tech-mono | ShareTechMono-Regular.ttf | 9ceab1f87414829af259c0f537573ae03ef7dd3147c0b27a36a1a0beb6732677 | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/sharetechmono/ShareTechMono-Regular.ttf
+share-tech-mono | OFL.txt | 9d96f445b6e9c701428811d0177f894874f8d6f07ecc30d568c506542368f3ff | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/sharetechmono/OFL.txt
+caveat | Caveat.ttf | 0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988 | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/caveat/Caveat%5Bwght%5D.ttf
+caveat | OFL.txt | 1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b | https://raw.githubusercontent.com/google/fonts/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/caveat/OFL.txt

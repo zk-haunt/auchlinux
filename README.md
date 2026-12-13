@@ -8,13 +8,16 @@ Arch Linux with Hyprland and a desktop shell made in [Quickshell](https://quicks
 ```bash
 # 1. The base system, from the Arch ISO
 curl -fsSL https://raw.githubusercontent.com/zk-haunt/auchlinux/main/install.sh | bash
+```
 
+```bash
 # 2. After the reboot
 git clone https://github.com/zk-haunt/auchlinux.git ~/auchlinux && cd ~/auchlinux
-./scripts/dev-utils.sh       # Rust, Go, Node (before the packages)
+./install-dev-utils.sh       # Rust, Go, Node (before the packages)
 ./install-packages.sh        # the packages, then the configs
-./scripts/term-n-font.sh     # zsh, fonts, prompt
-./scripts/manage-sddm.sh     # login screen
+./install-term-n-font.sh     # zsh, fonts, prompt
+./install-sddm.sh            # login screen: SDDM, then its theme
+./install-aur-aka-paru.sh    # optional: paru, for the AUR
 ```
 
 Reboot into Hyprland. `Super + /` lists every keybind; wallpapers go in

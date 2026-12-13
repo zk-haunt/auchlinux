@@ -16,7 +16,7 @@ exec > >(tee -i /tmp/arch-install.log) 2>&1
 # ============================
 DEFAULT_HOSTNAME="arch"
 DEFAULT_USERNAME="user"
-DEFAULT_TIMEZONE="Asia/Kolkata"
+DEFAULT_TIMEZONE="Europe/Berlin"
 DEFAULT_LOCALE="en_US.UTF-8"
 DEFAULT_KEYMAP="us"
 
@@ -299,8 +299,24 @@ mount -o fmask=0077,dmask=0077 "$ESP" /mnt/boot
 # ============================
 # INSTALL SYSTEM
 # ============================
-info "Installing base system..."
-pacstrap -K /mnt "${PKGS[@]}"
+info "Installing base system (about 1 GB to download)..."
+# pacman draws its download bars only on a terminal, and everything here goes
+# through tee into the log, so they never show and the download looks frozen.
+# Instead, how much has come down so far, every 10 s: pacstrap downloads into
+# the new system's package cache.
+(
+  while sleep 10; do
+    printf '    downloaded so far: %s\n' "$(du -sh /mnt/var/cache/pacman/pkg 2>/dev/null | cut -f1)"
+  done
+) &
+DL_WATCH=$!
+# a background job here ignores Ctrl+C, so stop it on any way out too
+trap 'kill "$DL_WATCH" 2>/dev/null || true' EXIT
+if ! pacstrap -K /mnt "${PKGS[@]}"; then
+  die "pacstrap failed (the log is /tmp/arch-install.log)"
+fi
+kill "$DL_WATCH" 2>/dev/null || true
+trap - EXIT
 
 info "Generating fstab..."
 genfstab -U /mnt >> /mnt/etc/fstab
