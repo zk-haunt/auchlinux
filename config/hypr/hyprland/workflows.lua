@@ -30,8 +30,9 @@ local MATERIAL = {
         blur   = { enabled = true, xray = false, size = 8, passes = 3 },
     },
     animations = { enabled = true },
-    -- (stated so gaming's direct scanout is undone)
+    -- (stated so gaming's direct scanout and VRR are undone)
     render = { direct_scanout = 0 },
+    misc = { vrr = 0 },
 }
 
 M.styles_dir = HOME .. "/.config/hypr/styles"
@@ -149,8 +150,9 @@ M.presets = {
     gaming = {
         icon = "",
         description = "Performance: no blur, shadows, gaps or animations",
-        -- and fullscreen games straight to the screen (direct scanout)
-        over = merged(FLAT, { render = { direct_scanout = 2 } }),
+        -- and fullscreen games straight to the screen (direct scanout), with
+        -- adaptive sync where the screen has it
+        over = merged(FLAT, { render = { direct_scanout = 2 }, misc = { vrr = 2 } }),
         opaque = true,
         layer  = { namespace = LAYERS_GAMING, blur = false, no_anim = true },
     },

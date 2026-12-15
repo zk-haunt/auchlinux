@@ -8,7 +8,7 @@
 #   brightness.sh dim             the idle dim: 30 % of now, saved (no OSD;
 #                                 hypridle's brightnessctl -r brings it back)
 #   brightness.sh get             the level now, 0-100
-#   brightness.sh set PERCENT     1-100, no OSD (the sliders)
+#   brightness.sh set PERCENT     0-100, no OSD (the sliders)
 #   brightness.sh backend         brightnessctl, ddcutil or none
 #
 # BRIGHTNESS_BACKEND=brightnessctl|ddcutil forces one (as eclipse's helper did).
@@ -96,7 +96,7 @@ get() {
 
 set_to() {   # PERCENT, on the panel and every monitor
     local done=1
-    use_panel && brightnessctl -q set "$1%" && done=0
+    use_panel && brightnessctl -q -n2 set "$1%" && done=0   # -n2: 0 % keeps the backlight just on
     use_ddc && ddc_set "$1" && done=0
     return $done
 }
@@ -105,7 +105,7 @@ step_by() {   # +N or -N
     local now
     now=$(get) || return 1
     now=$((now $1))
-    ((now < 1)) && now=1
+    ((now < 0)) && now=0
     ((now > 100)) && now=100
     set_to "$now"
 }
@@ -131,7 +131,7 @@ case "${1:-get}" in
     dim)     use_panel && brightnessctl -q -s -n2 set "$(($(brightnessctl get) * 3 / 10))" ;;
     get)     get ;;
     set)     [[ ${2:-} =~ ^[0-9]+$ ]] || { echo "brightness.sh: set needs a number" >&2; exit 2; }
-             v=$2; ((v < 1)) && v=1; ((v > 100)) && v=100; set_to "$v" ;;
+             v=$2; ((v > 100)) && v=100; set_to "$v" ;;
     backend) if use_panel; then echo brightnessctl; elif use_ddc; then echo ddcutil; else echo none; fi ;;
     *)       echo "usage: ${0##*/} up|down|min|max|dim|get|set PERCENT|backend" >&2; exit 2 ;;
 esac

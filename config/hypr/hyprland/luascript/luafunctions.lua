@@ -31,7 +31,9 @@ function M.zoom_reset()
 end
 
 -- game mode (Super+G): the gaming workflow preset, and back
-function M.toggle_gamemode2()
+-- game mode on (true), off (false) or the other way (nil): Super+G, and
+-- game-mode.sh on|off|toggle (both shells)
+function M.set_gamemode(want)
     -- all in Lua: an os.execute without & blocks the compositor
     local home = os.getenv("HOME") or os.getenv("USERPROFILE") or "/root"
 
@@ -41,24 +43,31 @@ function M.toggle_gamemode2()
     local lock = workflows.gamemode_lock
 
     local f = io.open(lock, "r")
-    if f then
+    local is_on = f ~= nil
+    if f then f:close() end
+    if want == nil then want = not is_on end
+    if want == is_on then return end
+
+    if not want then
         -- off: back to the preset picked last
-        f:close()
         os.remove(lock)
         local back = workflows.saved()
         workflows.apply(back)
         os.execute(home .. "/.config/hypr/scripts/auch-shell.sh game off >/dev/null 2>&1 &")
-        os.execute(home .. "/.config/hypr/scripts/game-mode.sh off >/dev/null 2>&1 &")
+        os.execute(home .. "/.config/hypr/scripts/game-mode.sh power off >/dev/null 2>&1 &")
         os.execute("notify-send -a 'Game Mode' -i 'dialog-information' -u low 'Game Mode' 'Back to the " .. back .. " preset' &")
     else
-        -- on
         local w = io.open(lock, "w")
         if w then w:close() end
         workflows.apply("gaming")
         os.execute(home .. "/.config/hypr/scripts/auch-shell.sh game on >/dev/null 2>&1 &")
-        os.execute(home .. "/.config/hypr/scripts/game-mode.sh on >/dev/null 2>&1 &")
+        os.execute(home .. "/.config/hypr/scripts/game-mode.sh power on >/dev/null 2>&1 &")
         os.execute("notify-send -a 'Game Mode' -i 'dialog-information' -u low 'Game Mode' 'Performance Mode On (no effects, performance profile, do not disturb)' &")
     end
+end
+
+function M.toggle_gamemode2()
+    M.set_gamemode(nil)
 end
 
 -- mute the window in front (Super+Ctrl+M), the work in the background

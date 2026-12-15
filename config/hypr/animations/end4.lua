@@ -1,0 +1,30 @@
+-- End4: end-4's Material 3 set. Credit: https://github.com/end-4/dots-hyprland
+return {
+    title = "End4",
+    description = "end-4's current set: Material 3 curves, windows pop in from 80 % and ease out, menus pop in, workspaces slide.",
+    order = 65,
+    curves = {
+        emphasizedDecel = { type = "bezier", points = { {0.05, 0.7}, {0.1, 1} } },
+        emphasizedAccel = { type = "bezier", points = { {0.3, 0}, {0.8, 0.15} } },
+        standardDecel   = { type = "bezier", points = { {0, 0}, {0, 1} } },
+        menuDecel       = { type = "bezier", points = { {0.1, 1}, {0, 1} } },
+        menuAccel       = { type = "bezier", points = { {0.52, 0.03}, {0.72, 0.08} } },
+        stall           = { type = "bezier", points = { {1, -0.1}, {0.7, 0.85} } },
+    },
+    animations = {
+        { leaf = "windowsIn",           speed = 3,   bezier = "emphasizedDecel", style = "popin 80%" },
+        { leaf = "fadeIn",              speed = 3,   bezier = "emphasizedDecel" },
+        { leaf = "windowsOut",          speed = 2,   bezier = "emphasizedDecel", style = "popin 90%" },
+        { leaf = "fadeOut",             speed = 2,   bezier = "emphasizedDecel" },
+        { leaf = "windowsMove",         speed = 3,   bezier = "emphasizedDecel", style = "slide" },
+        { leaf = "border",              speed = 10,  bezier = "emphasizedDecel" },
+        { leaf = "layersIn",            speed = 2.7, bezier = "emphasizedDecel", style = "popin 93%" },
+        { leaf = "layersOut",           speed = 2.4, bezier = "menuAccel", style = "popin 94%" },
+        { leaf = "fadeLayersIn",        speed = 0.5, bezier = "menuDecel" },
+        { leaf = "fadeLayersOut",       speed = 2.7, bezier = "stall" },
+        { leaf = "workspaces",          speed = 7,   bezier = "menuDecel", style = "slide" },
+        { leaf = "specialWorkspaceIn",  speed = 2.8, bezier = "emphasizedDecel", style = "slidevert" },
+        { leaf = "specialWorkspaceOut", speed = 1.2, bezier = "emphasizedAccel", style = "slidevert" },
+        { leaf = "zoomFactor",          speed = 3,   bezier = "standardDecel" },
+    },
+}
