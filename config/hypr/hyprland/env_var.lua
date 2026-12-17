@@ -1,10 +1,17 @@
 -- Environment for everything Hyprland starts.
 
--- cursor
+-- cursor: Bibata, or the one picked in gtk-theme-picker.sh (~/.config/hypr/user/cursor)
+local cursor = "Bibata-Modern-Ice"
+do
+    local f = io.open((os.getenv("HOME") or "") .. "/.config/hypr/user/cursor", "r")
+    local name = f and f:read("l")
+    if f then f:close() end
+    if name and name:match("^[%w%._%- ]+$") then cursor = name end
+end
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
-hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Ice")
+hl.env("XCURSOR_THEME", cursor)
+hl.env("HYPRCURSOR_THEME", cursor)
 
 -- toolkits on Wayland first
 hl.env("GDK_BACKEND", "wayland,x11,*")

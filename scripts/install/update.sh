@@ -55,7 +55,7 @@ restart_shell() {
         echo "update: the screen is locked: restart the shell later (auch-shell.sh restart)."
         return 0
     fi
-    "$HOME/.config/hypr/scripts/auch-shell.sh" restart || true
+    "$HOME/.config/hypr/scripts/shell/auch-shell.sh" restart || true
     echo "update: shell restarted."
 }
 

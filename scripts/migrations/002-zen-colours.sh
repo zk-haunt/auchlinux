@@ -4,6 +4,6 @@
 # wallpaper change.
 set -uo pipefail
 [[ -f ${XDG_STATE_HOME:-$HOME/.local/state}/auch/zen-colors.css ]] && exit 0
-wm="$HOME/.config/hypr/scripts/wall-menu.sh"
+wm="$HOME/.config/hypr/scripts/wallpaper/wall-menu.sh"
 [[ -x $wm ]] || exit 0
 "$wm" mode "$("$wm" mode 2> /dev/null || echo dark)" > /dev/null 2>&1 || true

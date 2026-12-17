@@ -5,7 +5,7 @@
 #   /usr/local/bin/auch-cpu-boost   from scripts/system/: root-owned, writes sysfs
 #   /etc/polkit-1/rules.d/50-auchlinux-cpu-boost.rules   from assets/etc/: the
 #                                   local, active wheel user runs it via pkexec
-# The user side is config/hypr/scripts/cpu-boost.sh. Safe to re-run.
+# The user side is config/hypr/scripts/system/cpu-boost.sh. Safe to re-run.
 #
 #   ./scripts/install/cpu-boost-setup.sh            install (as you; asks for sudo)
 #   ./scripts/install/cpu-boost-setup.sh --remove   take both out

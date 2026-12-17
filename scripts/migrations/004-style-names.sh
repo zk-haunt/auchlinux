@@ -86,7 +86,7 @@ for f in "$CF/gtk-3.0/settings.ini" "$CF/gtk-4.0/settings.ini" "$CF/kdeglobals" 
     [[ -f $f ]] && sed -i 's/AuchNothing/AuchPacman/g' "$f"
 done
 
-# Cypher's drawn wallpapers (hypr/scripts/cypher-wall.py)
+# Cypher's drawn wallpapers (hypr/scripts/wallpaper/cypher-wall.py)
 W="$HOME/Pictures/wallpapers"
 if [[ -d $W/cyber && ! -e $W/cypher ]]; then
     mv "$W/cyber" "$W/cypher"

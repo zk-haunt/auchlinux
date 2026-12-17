@@ -44,7 +44,7 @@ hl.gesture({
 hl.gesture({
     fingers = 4,
     direction = "left",
-    action = function() hl.exec_cmd("~/.config/hypr/scripts/auch-shell.sh region search") end
+    action = function() hl.dispatch(hl.dsp.global("quickshell:region-search")) end
 })
 
 -- yours (loadfile: saving it reloads nothing, the shell applies it live)

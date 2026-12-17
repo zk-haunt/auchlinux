@@ -16,7 +16,7 @@ set -uo pipefail
 
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 SRC="$HERE/../../assets/themes/onmedsddm"
-SYNC="$HERE/../../config/hypr/scripts/login-screen-sync.sh"
+SYNC="$HERE/../../config/hypr/scripts/look/login-screen-sync.sh"
 THEME=/usr/share/sddm/themes/onmeds
 DATA=/var/lib/onmeds-sddm
 CONF=/etc/sddm.conf.d/zz-onmeds-theme.conf

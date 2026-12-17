@@ -83,7 +83,7 @@ local function desktop_look(d)
     cfg:close()
     -- the dots look's picture drawn from the wallpaper first
     if look == "dots" then
-        os.execute("python3 '" .. home .. "/.config/hypr/scripts/braille-art.py' --look >/dev/null 2>&1")
+        os.execute("python3 '" .. home .. "/.config/hypr/scripts/look/braille-art.py' --look >/dev/null 2>&1")
     end
     os.execute("ln -sf '" .. fastfetch_dir .. "/config_" .. look .. ".jsonc' '" .. fastfetch_dir .. "/config.jsonc' 2>/dev/null")
 end

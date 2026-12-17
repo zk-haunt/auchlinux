@@ -8,15 +8,15 @@
 
 #  Aliases 
 # Override aliases here in '$ZDOTDIR/.zshrc' (already set in .zshenv)
-alias resetportal="~/.config/hypr/scripts/reset-portal.sh"
-alias secscan="$HOME/.config/hypr/scripts/malware-scanner.sh"
-alias hyprbars="$HOME/.config/hypr/scripts/hyprbars.sh"
-alias changecursor="~/.config/hypr/scripts/gtk-theme-picker.sh cursor"
-alias changetheme="~/.config/hypr/scripts/gtk-theme-picker.sh"
+alias resetportal="~/.config/hypr/scripts/system/reset-portal.sh"
+alias secscan="$HOME/.config/hypr/scripts/security/malware-scanner.sh"
+alias hyprbars="$HOME/.config/hypr/scripts/look/hyprbars.sh"
+alias changecursor="~/.config/hypr/scripts/look/gtk-theme-picker.sh cursor"
+alias changetheme="~/.config/hypr/scripts/look/gtk-theme-picker.sh"
 # run something you don't trust yet in a throwaway box (sandbox --help)
-alias sandbox="$HOME/.config/hypr/scripts/sandbox.sh"
+alias sandbox="$HOME/.config/hypr/scripts/security/sandbox.sh"
 # talk and it's typed (Super+Alt+V); `dictate setup` once
-alias dictate="$HOME/.config/hypr/scripts/dictate.sh"
+alias dictate="$HOME/.config/hypr/scripts/audio/dictate.sh"
 
 #  everyday command defaults, interactive shells only. scripts get the plain
 # commands. \cmd or `command cmd` skips an alias once.
@@ -38,7 +38,7 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#888888,underline"
 #        zsh-theme <name>  (switch to specific theme)
 #        zsh-theme status  (show current theme)
 zsh-theme() {
-    lua ~/.config/hypr/scripts/zsh-theme.lua "$@"
+    lua ~/.config/hypr/scripts/look/zsh-theme.lua "$@"
 }
 
 #  This is your file 

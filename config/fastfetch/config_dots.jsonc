@@ -2,7 +2,7 @@
 // wallpaper is too dark or too flat to draw), then you, a line, and six short
 // lines with an icon each, and the colours. After 1amSimp1e's dotted neofetch
 // (1amSimp1e/dots, GPL-3.0), our own config. The picture is a text file, so
-// it shows in any terminal: hypr/scripts/braille-art.py --look writes it when
+// it shows in any terminal: hypr/scripts/look/braille-art.py --look writes it when
 // this look is picked and again at each new wallpaper.
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",

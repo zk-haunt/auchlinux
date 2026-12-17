@@ -27,7 +27,7 @@ DEFAULT_GAMMA="${NIGHTLIGHT_GAMMA:-80}"
 STATE_FILE="$HOME/.cache/nightlight_state"
 TEMP_FILE="$HOME/.cache/nightlight_temp"
 GAMMA_FILE="$HOME/.cache/nightlight_gamma"
-SCRIPTS="${BASH_SOURCE[0]%/*}"
+SCRIPTS="${BASH_SOURCE[0]%/*}/.."
 
 saved_temp() {
     local t
@@ -60,7 +60,7 @@ daemon() {
     return 1
 }
 
-refresh_bar() { "$SCRIPTS/auch-shell.sh" refresh nightlight > /dev/null 2>&1 || true; }
+refresh_bar() { "$SCRIPTS/shell/auch-shell.sh" refresh nightlight > /dev/null 2>&1 || true; }
 
 # the shell's OSD; value = how warm, 0 (6500 K) to 100
 osd() {

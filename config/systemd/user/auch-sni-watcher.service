@@ -10,7 +10,7 @@ After=graphical-session.target
 # ready once it holds the name, or is queued behind the shell's own watcher
 Type=notify
 NotifyAccess=main
-ExecStart=/usr/bin/python3 -I %h/.config/hypr/scripts/sni-watcher.py
+ExecStart=/usr/bin/python3 -I %h/.config/hypr/scripts/shell/sni-watcher.py
 Restart=on-failure
 RestartSec=2
 Slice=app-graphical.slice

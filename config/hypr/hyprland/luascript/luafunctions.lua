@@ -34,8 +34,7 @@ end
 -- game mode on (true), off (false) or the other way (nil): Super+G, and
 -- game-mode.sh on|off|toggle (both shells)
 function M.set_gamemode(want)
-    -- all in Lua: an os.execute without & blocks the compositor
-    local home = os.getenv("HOME") or os.getenv("USERPROFILE") or "/root"
+    local scripts = (os.getenv("HOME") or "") .. "/.config/hypr/scripts/"
 
     package.loaded["hyprland/workflows"] = nil
     local workflows = require("hyprland/workflows")
@@ -48,22 +47,24 @@ function M.set_gamemode(want)
     if want == nil then want = not is_on end
     if want == is_on then return end
 
-    if not want then
-        -- off: back to the preset picked last
-        os.remove(lock)
-        local back = workflows.saved()
-        workflows.apply(back)
-        os.execute(home .. "/.config/hypr/scripts/auch-shell.sh game off >/dev/null 2>&1 &")
-        os.execute(home .. "/.config/hypr/scripts/game-mode.sh power off >/dev/null 2>&1 &")
-        os.execute("notify-send -a 'Game Mode' -i 'dialog-information' -u low 'Game Mode' 'Back to the " .. back .. " preset' &")
-    else
+    local ok, err, text
+    if want then
+        -- the look first: if that fails, nothing has changed
+        workflows.apply("gaming")
         local w = io.open(lock, "w")
         if w then w:close() end
-        workflows.apply("gaming")
-        os.execute(home .. "/.config/hypr/scripts/auch-shell.sh game on >/dev/null 2>&1 &")
-        os.execute(home .. "/.config/hypr/scripts/game-mode.sh power on >/dev/null 2>&1 &")
-        os.execute("notify-send -a 'Game Mode' -i 'dialog-information' -u low 'Game Mode' 'Performance Mode On (no effects, performance profile, do not disturb)' &")
+        text = "Performance Mode On (no effects, performance profile, do not disturb)"
+    else
+        -- off: back to the preset picked last; the rest goes back even if that fails
+        os.remove(lock)
+        local back = workflows.saved()
+        ok, err = pcall(workflows.apply, back)
+        text = "Back to the " .. back .. " preset"
     end
+    -- the power profile and the shell's game bar go by the lock file
+    hl.exec_cmd(scripts .. "system/game-mode.sh sync")
+    hl.exec_cmd("notify-send -a 'Game Mode' -i 'dialog-information' -u low 'Game Mode' '" .. text .. "'")
+    if ok == false then error(err, 0) end
 end
 
 function M.toggle_gamemode2()
@@ -76,16 +77,15 @@ function M.mute_active_window()
     local function q(v) return "'" .. tostring(v or ""):gsub("'", "'\\''") .. "'" end
     local home = os.getenv("HOME") or ""
     if not w then
-        hl.exec_cmd(home .. "/.config/hypr/scripts/mute-window.sh")
+        hl.exec_cmd(home .. "/.config/hypr/scripts/audio/mute-window.sh")
         return
     end
-    hl.exec_cmd(home .. "/.config/hypr/scripts/mute-window.sh " .. q(w.pid) .. " " .. q(w.class) .. " " .. q(w.title))
+    hl.exec_cmd(home .. "/.config/hypr/scripts/audio/mute-window.sh " .. q(w.pid) .. " " .. q(w.class) .. " " .. q(w.title))
 end
 
 -- the next prompt style (Super+Alt+T)
 function M.toggle_zsh_theme()
-    local home = os.getenv("HOME") or os.getenv("USERPROFILE") or "/root"
-    os.execute("lua " .. home .. "/.config/hypr/scripts/zsh-theme.lua cycle &>/dev/null &")
+    hl.exec_cmd("lua " .. (os.getenv("HOME") or "") .. "/.config/hypr/scripts/look/zsh-theme.lua cycle")
 end
 
 -- move the window (Super+Shift+Ctrl+arrows): floating nudges 30 px, tiled

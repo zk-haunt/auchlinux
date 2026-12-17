@@ -21,8 +21,8 @@ set -uo pipefail
 
 DIR="${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch"
 ASSETS="$DIR/assets"
-SCRIPTS="$(cd -- "$(dirname -- "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
-LOOK="$SCRIPTS/fastfetch-look.sh"
+SCRIPTS="$(cd -- "$(dirname -- "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+LOOK="$SCRIPTS/look/fastfetch-look.sh"
 
 for t in fastfetch python3; do
     command -v "$t" >/dev/null || { echo "{\"ok\": false, \"error\": \"needs $t\"}"; exit 1; }
@@ -98,7 +98,7 @@ if op == "logo":                      # logo KIND [VALUE]: image FILE | distro N
         dots = os.path.expanduser(logo["source"])
         if not os.path.isfile(dots):
             import subprocess
-            subprocess.run(["python3", os.path.expanduser("~/.config/hypr/scripts/braille-art.py"), "--look"], capture_output=True)
+            subprocess.run(["python3", os.path.expanduser("~/.config/hypr/scripts/look/braille-art.py"), "--look"], capture_output=True)
     elif kind in ("small", "none"):
         logo["type"] = kind
         logo.pop("height", None); logo.pop("width", None)

@@ -12,7 +12,7 @@
 
 # no -e: bound to keys (see menu-shim.sh)
 set -uo pipefail
-source "$(dirname -- "${BASH_SOURCE[0]}")/menu-shim.sh"
+source "$(dirname -- "${BASH_SOURCE[0]}")/../lib/menu-shim.sh"
 
 STATE="${XDG_STATE_HOME:-$HOME/.local/state}/auch/style"
 
@@ -181,7 +181,7 @@ for s in "${READY[@]}"; do [[ -f $SHOTS/$s-bars.png ]] || pictures=false; done
 
 # the style that's on gets a red dot; each row is its plain label plus the
 # markup shown (printf writes the \0)
-esc() { local t=${1//&/&amp;}; t=${t//</&lt;}; printf '%s' "${t//>/&gt;}"; }
+esc() { local t=${1//&/"&amp;"}; t=${t//</"&lt;"}; printf '%s' "${t//>/"&gt;"}"; }
 DOT='  <span foreground="#f23f43">●</span>'
 plain=() shown=()
 for s in "${READY[@]}"; do

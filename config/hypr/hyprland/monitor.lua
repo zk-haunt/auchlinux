@@ -51,5 +51,5 @@ do
 end
 
 -- a screen plugged in or out: the arrangement used last with these screens
-hl.on("monitor.added", function() hl.exec_cmd("~/.config/hypr/scripts/display.sh auto") end)
-hl.on("monitor.removed", function() hl.exec_cmd("~/.config/hypr/scripts/display.sh auto") end)
+hl.on("monitor.added", function() hl.exec_cmd("~/.config/hypr/scripts/system/display.sh auto") end)
+hl.on("monitor.removed", function() hl.exec_cmd("~/.config/hypr/scripts/system/display.sh auto") end)

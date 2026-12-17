@@ -1,5 +1,5 @@
 # A picture in kitty's bottom-right corner, under the text: Settings →
-# Terminal → Background (hypr/scripts/term-bg.sh corner). Drawn with kitty's
+# Terminal → Background (hypr/scripts/look/term-bg.sh corner). Drawn with kitty's
 # image protocol at every prompt: output that scrolls carries it up for a
 # moment, and the next prompt puts it back. A new choice shows at the next
 # prompt in every open terminal.

@@ -69,7 +69,7 @@ RUNTIME_EXCLUDES=(
   --exclude=config_*.jsonc.bak
   --exclude=/assets/                  # fastfetch/assets/, pictures added there
   # Your own Hyprland input settings and window rules (Settings → Keyboard &
-  # mouse; hypr/scripts/user-config.py)
+  # mouse; hypr/scripts/shell/user-config.py)
   --exclude=/user/                    # hypr/user/
   # Your own changes to Hyprland's modules, loaded after each (hyprland.lua)
   --exclude=/custom/                  # hypr/custom/
@@ -77,7 +77,7 @@ RUNTIME_EXCLUDES=(
   --exclude=auch-colors.css           # startpage/
   --exclude=auch-weather.js
   --exclude=auch-links.js
-  # The screen-share picker's switch (hypr/scripts/share-picker.sh install):
+  # The screen-share picker's switch (hypr/scripts/capture/screen-share.sh install):
   # it holds this machine's path to the picker
   --exclude=/xdph.conf                # hypr/xdph.conf
   --exclude=color.conf
@@ -104,7 +104,7 @@ FOLDERS=(
   "cliphist"                            # the clipboard history's size (max-items)
   "hypr"
   "kitty"
-  "startpage"                           # the browsers' start page (hypr/scripts/startpage.sh)
+  "startpage"                           # the browsers' start page (hypr/scripts/apps/startpage.sh)
   "menus"
   "matugen"
   "quickshell"                          # auch/ (ours) and eclipse/ (the Eclipse style's shell)
@@ -486,10 +486,10 @@ if $FULL_SYNC; then
   fi
 fi
 
-# The apps' side of the desktop style (hypr/scripts/app-style.sh): the syncs
+# The apps' side of the desktop style (hypr/scripts/look/app-style.sh): the syncs
 # above put the repo's dolphinrc and kvantum.kvconfig back, which drops
 # Dolphin's Nothing OS look while that style is on, so it is set again.
-[[ -x "$TARGET_DIR/hypr/scripts/app-style.sh" ]] && "$TARGET_DIR/hypr/scripts/app-style.sh" || true
+[[ -x "$TARGET_DIR/hypr/scripts/look/app-style.sh" ]] && "$TARGET_DIR/hypr/scripts/look/app-style.sh" || true
 
 # KDE's app cache (ksycoca), so Dolphin opens files with the right apps; it needs
 # menus/hyprland-applications.menu (uwsm's XDG_MENU_PREFIX)

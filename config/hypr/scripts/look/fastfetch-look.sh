@@ -17,7 +17,7 @@
 
 # no -e: bound to clicks (menu-shim.sh draws the menus with Quickshell)
 set -uo pipefail
-source "$(dirname -- "${BASH_SOURCE[0]}")/menu-shim.sh"
+source "$(dirname -- "${BASH_SOURCE[0]}")/../lib/menu-shim.sh"
 
 DIR="$HOME/.config/fastfetch"
 LINK="$DIR/config.jsonc"
