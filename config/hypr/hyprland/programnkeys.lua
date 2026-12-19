@@ -12,8 +12,8 @@ local mainMod = "SUPER"
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + SHIFT + q", hl.dsp.window.close())
 -- hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || (command -v uwsm >/dev/null 2>&1 && uwsm check is-active && uwsm stop || hyprctl dispatch 'hl.dsp.exit()')"))
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("qs -c auch ipc call dock minimize")) -- tahoe: the window into the dock
-hl.bind(mainMod .. " + CTRL + Escape", hl.dsp.exec_cmd("test \"$(qs -c auch ipc call lock status 2>/dev/null)\" = locked || ~/.config/hypr/scripts/shell/auch-shell.sh restart"))   -- restart the shell (never while locked)
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("qs ipc call dock minimize")) -- tahoe: the window into the dock
+hl.bind(mainMod .. " + CTRL + Escape", hl.dsp.exec_cmd("test \"$(qs ipc call lock status 2>/dev/null)\" = locked || ~/.config/hypr/scripts/shell/auch-shell.sh restart"))   -- restart the shell (never while locked)
 hl.bind("CTRL + Escape", hl.dsp.global("quickshell:toggle"))
 hl.bind(mainMod .. " + Backspace", hl.dsp.global("quickshell:card-power"))   -- the shell's power menu
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
@@ -124,7 +124,7 @@ hl.bind(mainMod .. " + SHIFT + I", hl.dsp.global("quickshell:snippet"))   -- the
 hl.bind(mainMod .. " + CTRL + I", hl.dsp.global("quickshell:card-windowinfo"))
 -- file finder
 hl.bind(mainMod .. " + SHIFT + E", hl.dsp.global("quickshell:card-files"))
-hl.bind(mainMod .. " + ALT + D", hl.dsp.exec_cmd("~/.config/hypr/scripts/apps/rofi-web-search.sh"))
+hl.bind(mainMod .. " + ALT + D", hl.dsp.exec_cmd("~/.config/hypr/scripts/apps/web-search.sh"))
 -- game mode
 hl.bind(mainMod .. " + G", luafunctions.toggle_gamemode2)
 hl.bind(mainMod .. " + comma", hl.dsp.exec_cmd("~/.config/hypr/scripts/clipboard/glyph-picker.sh"))
@@ -232,6 +232,6 @@ hl.bind(mainMod .. " + CTRL + W",      hl.dsp.exec_cmd("~/.config/hypr/scripts/l
 -- desktop style
 hl.bind("CTRL + ALT + W",              hl.dsp.exec_cmd("~/.config/hypr/scripts/look/change-style.sh"))
 -- Steam games
-hl.bind(mainMod .. " + CTRL + G",      hl.dsp.exec_cmd("~/.config/hypr/scripts/apps/rofi-steam-launcher.sh"))
+hl.bind(mainMod .. " + CTRL + G",      hl.dsp.exec_cmd("~/.config/hypr/scripts/apps/steam-games.sh"))
 
 

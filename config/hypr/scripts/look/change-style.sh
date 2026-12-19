@@ -7,8 +7,10 @@
 #   change-style.sh next       the next one
 #
 # Hyprland takes the style first, then ~/.local/state/auch/style is written
-# (the shell watches it). Switching to or from eclipse restarts the shell, so
-# that switch runs in its own unit (started from the shell, it'd be killed).
+# (the shell watches it). Switching to or from eclipse restarts the shell (only
+# one notification server can hold the name, and the shell keeps it until it
+# exits), so that switch runs in its own unit (started from the shell, it'd be
+# killed).
 
 # no -e: bound to keys (see menu-shim.sh)
 set -uo pipefail
@@ -32,16 +34,15 @@ declare -A LABEL=(
 
 # the styles the shell says are ready (an error comes back on stdout, exit 0,
 # so the reply must be lower-case names only)
-reply=$(timeout 3 qs -c auch ipc call style list 2>/dev/null)
+reply=$(timeout 3 qs ipc call style list 2>/dev/null)
 if ! [[ $reply =~ ^[a-z]+( [a-z]+)*$ ]]; then
     notify "The shell isn't answering, so there's nothing to switch." critical
     exit 1
 fi
 read -ra READY <<<"$reply"
 
-# eclipse only once its shell is deployed
-ECLIPSE_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/eclipse"
-if [[ ! -f $ECLIPSE_DIR/shell.qml ]]; then
+# eclipse only once its files are deployed
+if [[ ! -f ${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/styles/eclipse/Chrome.qml ]]; then
     for i in "${!READY[@]}"; do [[ ${READY[i]} == eclipse ]] && unset 'READY[i]'; done
     READY=("${READY[@]}")
 fi
@@ -84,8 +85,7 @@ in_own_unit() {
 
 # locked_now: a lock screen is up, so no shell restarts
 locked_now() {
-    [[ $(timeout 2 qs -c auch ipc call lock status 2>/dev/null) == locked ]] ||
-        [[ $(timeout 2 qs -p "$ECLIPSE_DIR" ipc call lockScreen status 2>/dev/null) == locked ]]
+    [[ $(timeout 2 qs ipc call lock status 2>/dev/null) == locked ]]
 }
 
 apply() {   # NAME
@@ -114,8 +114,6 @@ apply() {   # NAME
         notify "Couldn't apply $name: ${out:-hyprctl eval failed}" critical
         return 1
     fi
-    # leaving eclipse: its shell goes first
-    [[ $swap == true && $name != eclipse ]] && systemctl --user stop eclipse.service 2>/dev/null
     # written whole (the shell watches it)
     mkdir -p "${STATE%/*}"
     tmp=$(mktemp "$STATE.XXXXXX") || return 1
@@ -143,15 +141,10 @@ apply() {   # NAME
     style_motion "$name"
     # the terminal prompt and fastfetch look that go with it
     lua "$(dirname -- "${BASH_SOURCE[0]}")/zsh-theme.lua" --for-style "$name" >/dev/null 2>&1 &
-    # to or from eclipse: this shell restarts, then eclipse's starts
+    # to or from eclipse: the shell restarts
     if $swap; then
         systemctl --user reset-failed quickshell.service 2>/dev/null
         systemctl --user restart quickshell.service
-        if [[ $name == eclipse ]]; then
-            systemctl --user reset-failed eclipse.service 2>/dev/null
-            systemctl --user start eclipse.service ||
-                notify "Eclipse's shell didn't start: journalctl --user -u eclipse" critical
-        fi
     fi
 }
 

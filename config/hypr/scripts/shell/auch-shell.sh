@@ -3,8 +3,7 @@
 # other scripts. Most keys skip it: hl.dsp.global("quickshell:card-launcher")
 # runs the same IPC call inside the shell (shell.qml), with no process.
 #
-#   auch-shell.sh start          start it (Hyprland autostart); with the eclipse
-#                         style, eclipse's shell too (eclipse.service)
+#   auch-shell.sh start          start it (Hyprland autostart)
 #   auch-shell.sh restart        restart it
 #   auch-shell.sh toggle         hide / show the bar (Ctrl+Escape)
 #   auch-shell.sh card NAME      open or close a card: launcher hub system media
@@ -42,12 +41,7 @@
 set -uo pipefail
 
 running() { systemctl --user is-active --quiet quickshell.service; }
-ipc()     { qs -c auch ipc call bar "$@" > /dev/null 2>&1; }
-# the eclipse style runs eclipse's own shell beside this one
-eclipse_wanted() {
-    [[ $(cat "${XDG_STATE_HOME:-$HOME/.local/state}/auch/style" 2>/dev/null) == eclipse &&
-        -f ${XDG_CONFIG_HOME:-$HOME/.config}/eclipse/shell.qml ]]
-}
+ipc()     { qs ipc call bar "$@" > /dev/null 2>&1; }
 
 others_off() {
     local p
@@ -66,13 +60,11 @@ case ${1:-} in
         fi
         others_off
         systemctl --user start quickshell.service
-        eclipse_wanted && systemctl --user start eclipse.service
         ;;
     restart)
         others_off
         systemctl --user reset-failed quickshell.service 2> /dev/null
         systemctl --user restart quickshell.service
-        eclipse_wanted && systemctl --user start eclipse.service
         ;;
     toggle)
         ipc toggle

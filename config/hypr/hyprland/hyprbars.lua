@@ -60,7 +60,7 @@ bars.add_button({
     fg_color = "rgb(995700)",
     size = 12,
     icon = "−",
-    action = "qs -c auch ipc call dock minimize",
+    action = "qs ipc call dock minimize",
 })
 bars.add_button({
     bg_color = "rgb(28c840)",

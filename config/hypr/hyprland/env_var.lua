@@ -1,15 +1,20 @@
 -- Environment for everything Hyprland starts.
 
--- cursor: Bibata, or the one picked in gtk-theme-picker.sh (~/.config/hypr/user/cursor)
-local cursor = "Bibata-Modern-Ice"
-do
-    local f = io.open((os.getenv("HOME") or "") .. "/.config/hypr/user/cursor", "r")
-    local name = f and f:read("l")
+-- cursor: Bibata at 24 px, or the theme and size picked in gtk-theme-picker.sh
+-- (~/.config/hypr/user/cursor and cursor-size)
+local function user_file(name)
+    local f = io.open((os.getenv("HOME") or "") .. "/.config/hypr/user/" .. name, "r")
+    local line = f and f:read("l")
     if f then f:close() end
-    if name and name:match("^[%w%._%- ]+$") then cursor = name end
+    return line
 end
-hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_SIZE", "24")
+local cursor = "Bibata-Modern-Ice"
+local name = user_file("cursor")
+if name and name:match("^[%w%._%- ]+$") then cursor = name end
+local size = tonumber(user_file("cursor-size") or "")
+size = (size and size >= 8 and size <= 128) and tostring(math.floor(size)) or "24"
+hl.env("XCURSOR_SIZE", size)
+hl.env("HYPRCURSOR_SIZE", size)
 hl.env("XCURSOR_THEME", cursor)
 hl.env("HYPRCURSOR_THEME", cursor)
 

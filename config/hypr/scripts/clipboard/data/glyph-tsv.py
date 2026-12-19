@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build glyph.tsv, the glyph picker's list (config/quickshell/auch/clipboard/SymbolView.qml).
+"""Build glyph.tsv, the glyph picker's list (config/quickshell/clipboard/SymbolView.qml).
 
     python3 glyph-tsv.py "$(fc-match -f '%{file}' 'JetBrainsMono Nerd Font Mono')" > glyph.tsv
 

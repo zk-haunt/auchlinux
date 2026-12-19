@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Phone files: the Files tab of the Tools card's Phone page
-# (config/quickshell/auch/tools/PhoneFiles.qml). Browse the phone's shared storage
+# (config/quickshell/tools/PhoneFiles.qml). Browse the phone's shared storage
 # and a folder of this laptop, copy between them, rename, delete, make a
 # folder, open a phone file here, and fetch the new camera photos.
 #

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # change-lockscreen.sh: the look of the shell's lock screen (Super+Shift+L,
-# config/quickshell/auch/lock/), or "auto", the desktop style's own. Under the
+# config/quickshell/lock/), or "auto", the desktop style's own. Under the
 # Eclipse style, auto and eclipse lock with Eclipse's own lock (lock.sh).
 # Picking one shows it at once as a 5 s test lock (the password unlocks it).
 #
@@ -39,7 +39,7 @@ set_style() {   # STYLE
 
 try_it() {
     sleep 0.4   # let the menu close first
-    qs -c auch ipc call lock test >/dev/null
+    qs ipc call lock test >/dev/null
 }
 
 if [[ -n ${1:-} ]]; then

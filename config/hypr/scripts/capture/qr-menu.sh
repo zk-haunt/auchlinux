@@ -2,7 +2,7 @@
 # QR codes (Super+Q): two ways.
 #   Scan   pick the code on the screen; what it says goes to the clipboard
 #          (screenshot.sh sq)
-#   Make   the tools card's QR code page (config/quickshell/auch/tools/QrPage.qml):
+#   Make   the tools card's QR code page (config/quickshell/tools/QrPage.qml):
 #          a code from text, a link or the Wi-Fi you're on
 # no -e: bound to keys (see menu-shim.sh)
 set -uo pipefail
@@ -19,5 +19,5 @@ case "$opt" in
         sleep 0.2
         exec "$S/capture/screenshot.sh" sq ;;
     *"Make a QR code"*)
-        exec qs -c auch ipc call bar tool qr ;;
+        exec qs ipc call bar tool qr ;;
 esac

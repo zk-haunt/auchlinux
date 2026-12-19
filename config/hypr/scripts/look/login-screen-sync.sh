@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# login-screen-sync.sh [DIR]: the wallpaper and colours for the onmeds login
-# theme, which can't read your home folder, copied to DIR (/var/lib/onmeds-sddm):
+# login-screen-sync.sh [DIR]: the wallpaper and colours for the login screen
+# (config/greeter, install-greeter.sh), which can't read your home folder,
+# copied to DIR (/var/lib/auch-greeter):
 #   background.jpg   the wallpaper (a video's first frame), at most 2560x1440
 #   palette.png      the shell's colours, a pixel each (a picture, never code)
 # wall-menu.sh runs it after each wallpaper or colour change; it does nothing
-# while the theme isn't installed.
+# while the login screen isn't installed.
 set -uo pipefail
 
-dir=${1:-/var/lib/onmeds-sddm}
+dir=${1:-/var/lib/auch-greeter}
 [[ -d $dir && -w $dir ]] || exit 0
 # one at a time (a new wallpaper and its colours come close together)
 exec 9>"$dir/.lock" && flock 9 || exit 0
@@ -32,7 +33,7 @@ fi
 
 # ── the colours, a strip of pixels ──
 # A marker pixel (97, 117, 1: version 1), then one per name below, in the
-# order of paletteNames in onmedsddm/Main.qml (change both together); a
+# order of paletteNames in config/greeter/LoginScreen.qml (change both together); a
 # missing colour is a clear pixel, the theme's default.
 if [[ -f $colors ]]; then
     tmp="$dir/.palette.tmp.png"

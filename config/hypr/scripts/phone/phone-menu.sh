@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Phone menu: the "Phone" tile of the bar's tool hub
-# (config/quickshell/auch/cards/ToolHub.qml) and of sec-picker.sh's dropdown. A click opens a
+# (config/quickshell/cards/ToolHub.qml) and of sec-picker.sh's dropdown. A click opens a
 # dropdown under the button: mirror the screen, use the phone as a webcam, or
 # watch it in a device monitor (battery + live top): mirror.sh and
 # phone-camera.sh do that work. It also has device info, apps (disable /
@@ -838,7 +838,7 @@ dropdown() {
 }
 
 # ── the Tools card's Phone page ─────────────────────────────────────────────
-# Quickshell's Phone page (config/quickshell/auch/tools/PhonePage.qml) asks for
+# Quickshell's Phone page (config/quickshell/tools/PhonePage.qml) asks for
 # everything it shows as one JSON object (--json) and runs its buttons through
 # the subcommands below. None of them draws a menu or opens a prompt: each
 # prints ONE JSON line, {"ok": bool, "msg": "..."} plus whatever the page needs

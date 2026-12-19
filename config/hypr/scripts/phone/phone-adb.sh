@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The ADB tab of the Tools card's Phone page (config/quickshell/auch/tools/PhoneAdb.qml):
+# The ADB tab of the Tools card's Phone page (config/quickshell/tools/PhoneAdb.qml):
 # handy adb tools for the connected phone. Called as
 #
 #   phone-adb.sh SERIAL ACTION [ARGS...]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build emoji.tsv, the emoji picker's list (config/quickshell/auch/clipboard/SymbolView.qml).
+"""Build emoji.tsv, the emoji picker's list (config/quickshell/clipboard/SymbolView.qml).
 
     curl -fsSLO https://unicode.org/Public/17.0.0/emoji/emoji-test.txt
     python3 emoji-tsv.py emoji-test.txt > emoji.tsv

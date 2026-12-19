@@ -5,7 +5,7 @@
 # no -e: bound to keys (see menu-shim.sh)
 set -uo pipefail
 
-qs -c auch ipc call bar card emoji >/dev/null 2>&1 && exit 0
+qs ipc call bar card emoji >/dev/null 2>&1 && exit 0
 
 source "$(dirname -- "${BASH_SOURCE[0]}")/../lib/menu-shim.sh"
 

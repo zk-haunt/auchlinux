@@ -5,7 +5,7 @@
 -- Only fields onmeds' look states may be set (workflows.lua loads it fresh each time).
 local HOME = os.getenv("HOME") or ""
 local STATE = (os.getenv("XDG_STATE_HOME") or (HOME .. "/.local/state")) .. "/auch/eclipse"
-local DEFAULTS = HOME .. "/.config/quickshell/eclipse/Core/Services/scripts/userprefs.default.lua"
+local DEFAULTS = HOME .. "/.config/quickshell/styles/eclipse/Core/Services/scripts/userprefs.default.lua"
 
 -- a data file run in an empty environment, or nil
 local function run(path, env)

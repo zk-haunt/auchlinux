@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Phone monitor: a live look at the connected phone. The Phone page's Monitor
-# tab (config/quickshell/auch/tools/PhoneMonitor.qml) runs `sample` every two
+# tab (config/quickshell/tools/PhoneMonitor.qml) runs `sample` every two
 # seconds and `procs` every few while its list shows, and draws what they
 # print; `term` is the same view in a terminal window.
 #

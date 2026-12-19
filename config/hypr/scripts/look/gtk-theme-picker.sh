@@ -3,6 +3,9 @@
 # in gtk-font-picker.sh), written where GTK 3 and 4 and GSettings read them.
 #
 #   gtk-theme-picker.sh [gtk|icon|cursor|font]   that menu, else the four
+#   gtk-theme-picker.sh cursor NAME [SIZE]       that cursor theme (and size in
+#                                                px), no menu (Eclipse's
+#                                                Settings → Mouse uses it)
 
 # no -e: bound to keys (see menu-shim.sh)
 set -uo pipefail
@@ -82,29 +85,48 @@ select_icon() {
 }
 
 # 3. Cursor Theme selection
-select_cursor() {
-    local current=$(get_current "cursor")
-    local list=$(find "$HOME/.icons" "$HOME/.local/share/icons" /usr/share/icons -mindepth 2 -maxdepth 2 -type d -name "cursors" 2>/dev/null | awk -F'/' '{print $(NF-1)}' | sort -u)
-    local selected=$(echo "$list" | rofi -dmenu -i -no-custom -p "Cursor Theme (Current: ${current:-default})")
-    
-    if [ -n "$selected" ]; then
-        gsettings set org.gnome.desktop.interface cursor-theme "$selected"
-        # apps that ask for the default theme
-        mkdir -p "$HOME/.icons/default"
-        printf '[Icon Theme]\nInherits=%s\n' "$selected" > "$HOME/.icons/default/index.theme"
-        # Hyprland's cursor env at the next login (env_var.lua reads this), and
-        # now for this session
-        mkdir -p "$HOME/.config/hypr/user"
-        printf '%s\n' "$selected" > "$HOME/.config/hypr/user/cursor"
-        set_ini "$GTK3" gtk-cursor-theme-name "$selected"
-        set_ini "$GTK4" gtk-cursor-theme-name "$selected"
-        hyprctl setcursor "$selected" "${XCURSOR_SIZE:-24}" >/dev/null
+cursor_themes() {
+    find "$HOME/.icons" "$HOME/.local/share/icons" /usr/share/icons -mindepth 2 -maxdepth 2 -type d -name "cursors" 2>/dev/null | awk -F'/' '{print $(NF-1)}' | sort -u
+}
 
+# apply_cursor NAME [SIZE]: everywhere it's read, now and at the next login
+apply_cursor() {
+    local name=$1 size=${2:-}
+    [[ $size =~ ^[0-9]+$ ]] && ((size >= 8 && size <= 128)) || size=$(cat "$HOME/.config/hypr/user/cursor-size" 2>/dev/null)
+    [[ $size =~ ^[0-9]+$ ]] || size=${XCURSOR_SIZE:-24}
+    gsettings set org.gnome.desktop.interface cursor-theme "$name"
+    gsettings set org.gnome.desktop.interface cursor-size "$size"
+    # apps that ask for the default theme
+    mkdir -p "$HOME/.icons/default"
+    printf '[Icon Theme]\nInherits=%s\n' "$name" > "$HOME/.icons/default/index.theme"
+    # Hyprland's cursor env at the next login (env_var.lua reads these), and
+    # now for this session
+    mkdir -p "$HOME/.config/hypr/user"
+    printf '%s\n' "$name" > "$HOME/.config/hypr/user/cursor"
+    printf '%s\n' "$size" > "$HOME/.config/hypr/user/cursor-size"
+    set_ini "$GTK3" gtk-cursor-theme-name "$name"
+    set_ini "$GTK4" gtk-cursor-theme-name "$name"
+    set_ini "$GTK3" gtk-cursor-theme-size "$size"
+    set_ini "$GTK4" gtk-cursor-theme-size "$size"
+    hyprctl setcursor "$name" "$size" >/dev/null
+}
+
+select_cursor() {
+    local current selected
+    current=$(get_current "cursor")
+    selected=$(cursor_themes | rofi -dmenu -i -no-custom -p "Cursor Theme (Current: ${current:-default})")
+    if [ -n "$selected" ]; then
+        apply_cursor "$selected"
         notify-send -u low "Cursor Theme" "Changed to $selected (Restart apps to fully apply)"
     fi
 }
 
-if [ "${1:-}" == "cursor" ]; then
+if [ "${1:-}" == "cursor" ] && [ -n "${2:-}" ]; then
+    # only an installed theme (the name goes into files and hyprctl)
+    cursor_themes | grep -qxF -- "$2" || { echo "gtk-theme-picker.sh: no cursor theme '$2'" >&2; exit 1; }
+    apply_cursor "$2" "${3:-}"
+    exit 0
+elif [ "${1:-}" == "cursor" ]; then
     select_cursor
     exit 0
 elif [ "${1:-}" == "gtk" ]; then

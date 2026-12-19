@@ -1,5 +1,5 @@
 [Unit]
-# The desktop shell (~/.config/quickshell/auch). No [Install]: it belongs to the
+# The desktop shell (~/.config/quickshell). No [Install]: it belongs to the
 # Hyprland session, which starts it (auch-shell.sh, from autostart).
 Description=Quickshell desktop shell (bar, notifications, launcher)
 Documentation=https://quickshell.org/docs/
@@ -12,7 +12,7 @@ After=auch-sni-watcher.service
 [Service]
 Type=exec
 # a second start (a manual `qs`) exits instead of stacking a second bar
-ExecStart=/usr/bin/qs -c auch --no-duplicate
+ExecStart=/usr/bin/qs --no-duplicate
 Restart=on-failure
 RestartSec=2
 Slice=app-graphical.slice

@@ -58,6 +58,13 @@ if ! grep -q 'ZDOTDIR' "$HOME/.zshenv" 2>/dev/null; then
 else
     ok "ZDOTDIR already configured in ~/.zshenv"
 fi
+# zsh reads only one .zshenv: when it starts without ZDOTDIR (a session from
+# greetd, a text login) it reads this one, so this one loads $ZDOTDIR's too
+# (the env, the prompt, the history settings)
+if ! grep -q 'ZDOTDIR/.zshenv' "$HOME/.zshenv" 2>/dev/null; then
+    echo '[[ -r $ZDOTDIR/.zshenv ]] && . "$ZDOTDIR/.zshenv"' >> "$HOME/.zshenv"
+    ok "~/.zshenv now loads \$ZDOTDIR/.zshenv too"
+fi
 
 # ─── 4. Deploy dotfiles from repo ────────────────────────────────────────────
 section "Deploying config files from repo"

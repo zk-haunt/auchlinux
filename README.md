@@ -16,7 +16,7 @@ git clone https://github.com/zk-haunt/auchlinux.git ~/auchlinux && cd ~/auchlinu
 ./install-dev-utils.sh       # Rust, Go, Node (before the packages)
 ./install-pac-nsetup.sh        # the packages, then the configs
 ./install-term-n-font.sh     # zsh, fonts, prompt
-./install-sddm.sh            # login screen: SDDM, then its theme
+./install-greeter.sh         # login screen: greetd and the auch greeter
 ./install-aur-aka-paru.sh    # optional: paru, for the AUR
 ```
 

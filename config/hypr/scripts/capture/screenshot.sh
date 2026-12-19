@@ -66,7 +66,7 @@ snip() {   # PNG
     local keep="${XDG_RUNTIME_DIR:-/tmp}/auch-snips" kept
     mkdir -p -m 700 "$keep" && find "$keep" -maxdepth 1 -name 'snip-*.png' -mmin +30 -delete 2>/dev/null
     kept="$keep/snip-$(date +%s%N).png"
-    if mv -f -- "$1" "$kept" 2>/dev/null && qs -c auch ipc call bar snip "$kept" >/dev/null 2>&1; then
+    if mv -f -- "$1" "$kept" 2>/dev/null && qs ipc call bar snip "$kept" >/dev/null 2>&1; then
         return 0
     fi
     rm -f -- "$1" "$kept"

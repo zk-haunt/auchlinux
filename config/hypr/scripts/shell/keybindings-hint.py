@@ -99,7 +99,7 @@ NAMES = {
     SCRIPTS + "network/localsend.sh": ("LocalSend (share files over Wi-Fi)", "Apps"),
     SCRIPTS + "capture/camera-menu.sh": ("Camera", "Apps"),
     SCRIPTS + "phone/mirror.sh": ("Mirror the phone's screen", "Apps"),
-    SCRIPTS + "apps/rofi-steam-launcher.sh": ("Steam games", "Apps"),
+    SCRIPTS + "apps/steam-games.sh": ("Steam games", "Apps"),
     SCRIPTS + "apps/workflow-manager.sh": ("App groups (workflow manager)", "Apps"),
     # Window
     "hl.dsp.window.close()": ("Close", "Window"),
@@ -128,7 +128,7 @@ NAMES = {
     shell_key("card-snippets"): ("Snippets: texts and links to copy or paste", "Utilities"),
     shell_key("snippet"): ("The selected text as a new snippet", "Utilities"),
     shell_key("card-files"): ("Find files", "Utilities"),
-    SCRIPTS + "apps/rofi-web-search.sh": ("Search the web", "Utilities"),
+    SCRIPTS + "apps/web-search.sh": ("Search the web", "Utilities"),
     SCRIPTS + "clipboard/emoji-picker.sh": ("Emoji, copied", "Utilities"),
     SCRIPTS + "clipboard/glyph-picker.sh": ("Nerd Font icons, copied", "Utilities"),
     "hyprpicker -a -f hex": ("Pick a colour, hex copied", "Utilities"),
