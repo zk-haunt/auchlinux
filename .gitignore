@@ -6,3 +6,7 @@ __pycache__/
 /hardening.md
 /keyring.md
 /manual.md
+
+# The shell's compiled shaders, built from the .frag/.vert beside them
+# (scripts/extras/build-shaders.sh, run by apply-config.sh)
+*.qsb

@@ -162,11 +162,8 @@ Singleton {
             root.fail("Wrong password");
         }
         function onReadyToLaunch() {
-            // through your login shell, as SDDM did: its profile (PATH with
-            // ~/.local/bin, the XDG folders, ZDOTDIR's env) reaches Hyprland
-            // and everything started from it
-            const quoted = root.session.argv.map(a => "'" + a.replace(/'/g, "'\\''") + "'").join(" ");
-            const argv = [root.user.shell || "/bin/sh", "-l", "-c", "exec " + quoted];
+            // through your login shell (start-session.sh), as SDDM did
+            const argv = [Quickshell.shellDir + "/start-session.sh"].concat(root.session.argv);
             console.log("greeter: ready, launching", JSON.stringify(argv));
             root.said("Welcome", false);
             Greetd.launch(argv, ["XDG_SESSION_TYPE=wayland"], true);

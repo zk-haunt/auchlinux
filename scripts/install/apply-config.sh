@@ -204,6 +204,13 @@ if ! $DRY_RUN && ! $NO_BACKUP; then
   fi
 fi
 
+# The shell's shaders, compiled beside their sources before it's copied
+# (they aren't in git)
+if contains_folder quickshell && [[ -d $REPO_CONFIG_DIR/quickshell ]]; then
+  "$REPO_CONFIG_DIR/../scripts/extras/build-shaders.sh" "$REPO_CONFIG_DIR/quickshell" \
+    || echo "[WARN] Some shaders didn't build (scripts/extras/build-shaders.sh); their effects stay off"
+fi
+
 # Sync each standard folder
 for folder in "${FOLDERS[@]}"; do
   contains_folder "$folder" || continue

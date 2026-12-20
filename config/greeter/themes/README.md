@@ -11,7 +11,7 @@ power buttons, Caps Lock and their `theme.conf`. Pick one with
 | candy | HyDE's `Sddm_Candy.tar.gz` (same commit) | GPL-3.0 |
 | winter | qylock's `themes/winter` (Darkkal44/qylock at c2933f27) | GPL-3.0; its font Orbitron OFL-1.1 (`font/OFL.txt`) |
 
-Changed for the greeter, in every file:
+Changed for the auch greeter, December 2026, in every file:
 
 - `sddm.X`, `userModel`, `sessionModel`, `keyboard.X`, `config.X` and
   `textConstants.X` became `ThemeBridge.X`, `ThemeBridge.userModel`, `ThemeBridge.sessionModel`,

@@ -32,4 +32,4 @@ auchlinux isn't affiliated with any of them.
 
 Last tested on Hyprland 0.57.2, Quickshell 0.3.2 and linux-zen 7.3. Arch moves fast: expect breakage.
 
-[GPL-3.0](LICENSE) · [Credits](CREDITS.md)
+[GPL-3.0-or-later](LICENSE) · [Credits](CREDITS.md)

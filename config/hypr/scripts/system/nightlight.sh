@@ -48,7 +48,7 @@ ipc()     { hyprctl hyprsunset "$@" > /dev/null 2>&1; }
 # hyprsunset up, neutral, and answering on its socket.
 daemon() {
     if ! running; then
-        pkill -x hyprsunset 2> /dev/null   # one started by hand, or by the old script
+        pkill -x hyprsunset 2> /dev/null   # one started by hand
         systemd-run --user --quiet --collect --unit="$UNIT" -p Restart=on-failure \
             /usr/bin/hyprsunset --identity > /dev/null 2>&1 || return 1
     fi
@@ -113,7 +113,7 @@ case "${1:-}" in
         off
         ;;
     set)
-        [[ ${2:-} =~ ^[0-9]+$ ]] || { printf 'Usage: %s set <K> [gamma %%]\n' "$0" >&2; exit 2; }
+        [[ ${2:-} =~ ^[0-9]+$ && ${3:-0} =~ ^[0-9]+$ ]] || { printf 'Usage: %s set <K> [gamma %%]\n' "$0" >&2; exit 2; }
         apply "$2" "${3:-$(saved_gamma)}"
         ;;
     warmer)

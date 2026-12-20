@@ -95,6 +95,7 @@ OFFICIAL_PKGS=(
     # Compositor & Shell Environment
     hyprland
     quickshell      # the desktop shell (config/quickshell)
+    qt6-shadertools # qsb: builds the shell's shaders (scripts/extras/build-shaders.sh)
     hypridle
     hyprshutdown    # session.sh: apps close before logout or power off
     hyprpicker
