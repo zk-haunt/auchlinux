@@ -4,26 +4,16 @@ import Quickshell.Wayland
 import qs.common
 import qs.services
 
-// The bar, one per monitor, at Theme.barEdge (Settings → Appearance: top unless
-// moved). Its look comes from Settings → Appearance too, after end-4's:
-//   corners  "float": islands 8 px off the edge (the window itself is
-//            transparent, only the islands draw); "rect": one rectangle with
-//            square corners round them, floating off the edge as they do;
-//            "frame": a strip against the edge going on as a thin border round
-//            the screen (desktop/Frame.qml); "tabs": after eclipse's Convex
-//            bar (the Eclipse style's), the frame with the strip only a thin
-//            band and a tab hanging under each group, flared where it joins
-//            (ConvexStrip.qml); the middle tab carries the dynamic island, so
-//            the volume and the rest open out of it
-//   groups   "pills": each group an island; "lines": one surface, thin lines
-//            between the groups (Theme.barStrip)
-// It keeps its strip free of windows (the zone is its thickness, and for
-// floating islands Hyprland adds the margin). With auto-hide it keeps
-// nothing: it slides off its edge and comes back while the pointer touches
-// that edge (a 2 px window there), rests on it, or one of its cards is open.
-//
-// Layer namespace "auch-bar": hyprland/workflows.lua blurs it (the islands are
-// slightly see-through).
+// The bar, one per monitor, at Theme.barEdge. Its look (Settings →
+// Appearance, after end-4's):
+//   corners  "float" (islands off the edge), "rect" (one floating square
+//            rectangle), "frame" (a strip that carries on round the screen),
+//            "tabs" (after eclipse's Convex: a thin band with a tab under
+//            each group, the middle one the dynamic island)
+//   groups   "pills" (each group an island) or "lines" (one surface)
+// It reserves its room, except with auto-hide: then it slides away and comes
+// back while the pointer touches the edge or one of its cards is open.
+// Layer "auch-bar" is blurred by hyprland/workflows.lua.
 Scope {
     id: root
 
@@ -34,17 +24,14 @@ Scope {
     readonly property bool flush: Theme.barFlush
     readonly property int thickness: Theme.barThickness
 
-    // Rect (shown as Boxer) squares the windows too, with a thinner border;
-    // the others keep them round (hypr/scripts/look/window-shape.sh;
-    // hyprland/workflows.lua reads it). Run from the first screen's bar only.
+    // Rect squares the windows too (look/window-shape.sh); run from the first
+    // screen's bar only
     readonly property string windowShape: Theme.barSquare ? "square" : "round"
     onWindowShapeChanged: if (root.modelData === Quickshell.screens[0])
         Quickshell.execDetached([Paths.script("look/window-shape.sh"), windowShape])
 
-    // Quickshell sends a layer window's margins only when it is shown, never
-    // a change after: a bar made before the settings were read kept the
-    // floating look's 8 px and 10 px off the edges in Rect, Frame and Tabs.
-    // So the window is put away and shown again whenever its margins change.
+    // Quickshell applies a layer window's margins only when it is shown, so
+    // the window is re-shown whenever they change
     readonly property string marginKey: [flush, edge, Theme.barMarginTop, Theme.barMarginSide].join()
     property bool remapping: false
     onMarginKeyChanged: {
@@ -75,7 +62,7 @@ Scope {
 
     Timer {
         id: hideLater
-        interval: 700
+        interval: Prefs.autoHideAfter || 700
         onTriggered: root.revealed = false
     }
 
@@ -89,8 +76,7 @@ Scope {
             left: root.edge !== "right"
             right: root.edge !== "left"
         }
-        // floating: 8 px off its edge, 10 px in from the two beside it;
-        // a strip sits right against the edges
+        // floating: 8 px off its edge, 10 px from the sides; a strip sits flush
         margins {
             top: root.flush ? 0 : root.edge === "top" ? Theme.barMarginTop : Theme.barMarginSide
             bottom: root.flush ? 0 : root.edge === "bottom" ? Theme.barMarginTop : Theme.barMarginSide
@@ -99,8 +85,7 @@ Scope {
         }
         implicitHeight: root.vertical ? 0 : root.thickness
         implicitWidth: root.vertical ? root.thickness : 0
-        // a mode given at creation may not take (see styles/pacman/Dock.qml):
-        // Normal first, Ignore a moment later when it hides
+        // Normal first, Ignore a moment later (a mode set at creation may not take)
         property bool surfaced: false
         Timer {
             interval: 150
@@ -116,11 +101,6 @@ Scope {
             item: strip
         }
         WlrLayershell.namespace: "auch-bar"
-
-        // fades when idle (Settings → Appearance → Fade when idle)
-        IdleFader {
-            target: bar.contentItem
-        }
         WlrLayershell.layer: WlrLayer.Top
 
         Item {
@@ -150,8 +130,7 @@ Scope {
                 onHoveredChanged: Bus.barHovered = hovered
             }
 
-            // one surface behind it all: against the edge, or the islands
-            // made one with lines between them
+            // one surface behind it all (strip or lines look)
             Rectangle {
                 anchors.fill: parent
                 visible: Theme.barStrip && !Theme.barTabs
@@ -161,9 +140,7 @@ Scope {
                 border.width: 1
             }
 
-            // the tabs look: the band and a tab under each group, the start
-            // and end tabs easing as their groups change width (the middle
-            // one follows the island, which has its own spring)
+            // the tabs look: the band and a tab under each group
             ConvexStrip {
                 id: convex
 
@@ -171,10 +148,8 @@ Scope {
                 readonly property real pad: 10
                 property real startTo: m + content.startTo + pad + flare
                 property real endFrom: m + content.endFrom - pad - flare
-                // a card dropping from the bar (Bus.frameSpan): a tab as wide
-                // as it and its fillets, with room for the tab's own feet, so
-                // the card hangs from a flat edge; it opens out from the
-                // card's middle and folds back there
+                // under an open card: a tab as wide as the card, so it hangs from a flat
+                // edge
                 readonly property var span: Bus.frameSpan && Bus.frameSpan.screen === root.modelData.name ? Bus.frameSpan : null
                 property real spanMid: length / 2
                 onSpanChanged: if (span) spanMid = (span.from + span.to) / 2
@@ -212,7 +187,7 @@ Scope {
                 anchors.fill: parent
                 anchors.margins: (root.thickness - Theme.barHeight) / 2
                 monitorName: root.modelData.name
-                // OLED care: a pixel's shift now and then (services/Bedtime.qml)
+                // OLED care: a pixel's shift now and then
                 transform: Translate {
                     x: Bedtime.shift.x
                     y: Bedtime.shift.y

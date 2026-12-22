@@ -6,31 +6,20 @@ import Quickshell.Hyprland
 import qs.common
 import qs.widgets
 
-// Workspaces: the first Prefs.workspaces (4 by default, set in Settings →
-// Appearance) always, plus every other workspace that exists on this monitor,
-// in number order. Four styles (Prefs.workspaceStyle), none stretching the
-// active one:
-//   pills    "Numbers" in Settings: numbered discs, the active one a filled
-//            accent disc, ones with windows a tinted disc, empty ones just
-//            their number (an old "numbers" setting gets these too)
-//   dots     no numbers: a big accent dot, smaller tinted ones with windows,
-//            rings for empty ones
-//   stars    (after elifouts' Space look) a workspace is a star: a faint
-//            outline when empty, a filled one with windows, the active one
-//            big and glowing; each window past the first a small moon
-//            circling it (only the active one's turn)
-//   minimo   the dots, with Minimo (the desktop's little character) standing
-//            on the active one, hopping over to the next as you change
-// With Prefs.workspaceIcons a workspace with windows shows its first app's
-// icon instead of its number (tinted to the disc's colours with
-// Prefs.workspaceIconTint); empty ones keep their number.
-// Click to go there; scroll over the island to step through them.
+// Workspaces: the first Prefs.workspaces always, plus any others that exist
+// on this monitor. Styles (Prefs.workspaceStyle):
+//   pills    numbered discs ("Numbers" in Settings)
+//   dots     a big accent dot, tinted dots with windows, rings when empty
+//   stars    (after elifouts' Space look) stars, with a moon per extra window
+//   bubbles  the dots, with Bubbles hopping to the active one
+// Prefs.workspaceIcons shows a workspace's first app icon instead of its
+// number. Click to go there; scroll to step through.
 Island {
     id: root
 
     required property string monitorName
-    readonly property string style: ["dots", "stars", "minimo"].includes(Prefs.workspaceStyle) ? Prefs.workspaceStyle : "pills"
-    // where the active one sits along the row, for Minimo's hop
+    readonly property string style: ["dots", "stars", "bubbles"].includes(Prefs.workspaceStyle) ? Prefs.workspaceStyle : "pills"
+    // where the active one sits along the row, for Bubbles' hop
     property real lastX: -1
 
     readonly property var ids: {
@@ -46,8 +35,7 @@ Island {
     readonly property int activeId: Hyprland.workspaces.values.find(w => w.active && w.monitor?.name === root.monitorName)?.id ?? -1
 
     function switchTo(id) {
-        // Not the active one: with workspace_back_and_forth on (hyprland.lua)
-        // that would jump back to the previous workspace.
+        // not the active one: workspace_back_and_forth would jump back
         if (id === root.activeId)
             return;
         Hyprland.dispatch(Hyprland.usingLua ? `hl.dsp.focus({ workspace = ${id} })` : `workspace ${id}`);
@@ -80,7 +68,7 @@ Island {
             }
             readonly property bool showIcon: Prefs.workspaceIcons && root.style === "pills" && appId !== ""
             readonly property int windows: ws?.toplevels.values.length ?? 0
-            readonly property bool small: root.style === "dots" || root.style === "minimo"
+            readonly property bool small: root.style === "dots" || root.style === "bubbles"
             readonly property color ink: pill.urgent ? Theme.errorContainerContent
                 : pill.active ? Theme.primaryContent
                 : pill.occupied ? Theme.secondaryContainerContent : Theme.withAlpha(Theme.textMuted, 0.6)
@@ -88,8 +76,8 @@ Island {
             width: pill.small ? 16 : root.style === "stars" ? 22 : Theme.itemHeight
             height: Theme.itemHeight
 
-            // Minimo's hop: from where the last active one was to here
-            onActiveChanged: if (active && root.style === "minimo") {
+            // Bubbles' hop: from the last active one to here
+            onActiveChanged: if (active && root.style === "bubbles") {
                 if (root.lastX >= 0 && root.lastX !== pill.x) {
                     hop.from = root.lastX - pill.x;
                     hop.restart();
@@ -125,7 +113,7 @@ Island {
                 }
             }
 
-            // stars: a four-pointed star, its glow, and moons for the windows
+            // stars: a four-pointed star, its glow, and moons
             Item {
                 anchors.centerIn: parent
                 visible: root.style === "stars"
@@ -188,8 +176,7 @@ Island {
                     width: 20
                     height: 20
 
-                    // only with the stars on: hidden, it still redrew the
-                    // bar every frame while a workspace had two windows
+                    // only with stars on (hidden, it still redrew every frame)
                     RotationAnimation on rotation {
                         running: root.style === "stars" && pill.active && pill.windows > 1 && root.visible
                         loops: Animation.Infinite
@@ -215,18 +202,17 @@ Island {
                 }
             }
 
-            // Minimo on the active one: a small ball with two eyes, hopping
-            // in from the last one (the arc: across, up and down)
+            // Bubbles on the active one, hopping in on an arc
             Item {
-                id: minimo
+                id: bubbles
 
                 property real dx: 0
                 property real lift: 0
 
-                visible: root.style === "minimo" && pill.active
+                visible: root.style === "bubbles" && pill.active
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.horizontalCenterOffset: dx
-                // standing on the dot (8 to 12 px round, in the middle)
+                // standing on the dot
                 y: Math.round(parent.height / 2 - 6 - height + 2) - lift
                 width: 12
                 height: 11
@@ -258,7 +244,7 @@ Island {
                     id: blink
                     property bool on: false
                     interval: on ? 140 : 3200 + Math.random() * 2500
-                    running: minimo.visible
+                    running: bubbles.visible
                     repeat: true
                     onTriggered: on = !on
                 }
@@ -269,10 +255,10 @@ Island {
 
                 property real from: 0
 
-                NumberAnimation { target: minimo; property: "dx"; from: hop.from; to: 0; duration: 420; easing.type: Easing.InOutQuad }
+                NumberAnimation { target: bubbles; property: "dx"; from: hop.from; to: 0; duration: 420; easing.type: Easing.InOutQuad }
                 SequentialAnimation {
-                    NumberAnimation { target: minimo; property: "lift"; from: 0; to: 6; duration: 210; easing.type: Easing.OutQuad }
-                    NumberAnimation { target: minimo; property: "lift"; to: 0; duration: 210; easing.type: Easing.InQuad }
+                    NumberAnimation { target: bubbles; property: "lift"; from: 0; to: 6; duration: 210; easing.type: Easing.OutQuad }
+                    NumberAnimation { target: bubbles; property: "lift"; to: 0; duration: 210; easing.type: Easing.InQuad }
                 }
             }
 
@@ -294,7 +280,7 @@ Island {
                 color: pill.ink
             }
 
-            // the app's icon, in its own colours or tinted to the disc's
+            // the app's icon, own colours or tinted
             IconImage {
                 id: appIcon
                 anchors.centerIn: parent
