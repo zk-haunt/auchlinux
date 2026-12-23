@@ -4,22 +4,16 @@ import Quickshell
 import Quickshell.Io
 import qs.common
 
-// The clipboard history behind Super+V (clipboard/): what cliphist keeps:
-// the texts and images clip-watch.sh stores, password-manager copies
-// left out, the newest 7 images, and the pinned texts in
-// ~/.cache/cliphist_favorites. Read each time
-// the card opens; the actions run hypr/scripts/clipboard/clip.sh.
+// The clipboard history (Super+V): cliphist entries and the pins
+// (~/.cache/cliphist_favorites); actions through clipboard/clip.sh.
 Singleton {
     id: root
 
-    // [{ id, text, image: { size, format, width, height } | null, thumb }],
-    // newest first. `text` is cliphist's one-line preview (100 characters).
+    // [{ id, text, image, thumb }], newest first
     property var entries: []
-    // [{ line, text }]: `line` counts from 1 in the pins file.
     property var pins: []
     property bool loading: false
 
-    // Settings → General → Work safety can keep pictures out of it
     readonly property var images: Prefs.clipHideImages ? [] : entries.filter(e => e.image)
     readonly property var visibleEntries: Prefs.clipHideImages ? entries.filter(e => !e.image) : entries
 
@@ -34,7 +28,7 @@ Singleton {
         return !entry.image && pins.some(p => p.text.replace(/\s+/g, " ").trim().startsWith(entry.text.replace(/…$/, "").trim()));
     }
 
-    // Copy, and paste into the window the card came from unless `copyOnly`.
+    // copy, and paste unless `copyOnly`
     function use(entry, copyOnly) {
         clip(["copy", String(entry.id)].concat(copyOnly ? [] : ["--paste"]));
     }
@@ -57,14 +51,12 @@ Singleton {
         clip(["delete", String(entry.id)], refresh);
     }
 
-    // Several at once (the card's marked entries).
     function removeMany(list) {
         const ids = list.map(e => e.id);
         entries = entries.filter(e => !ids.includes(e.id));
         clip(["delete"].concat(ids.map(String)), refresh);
     }
 
-    // Every picture, the texts kept (the Images view's Delete images).
     function removeImages() {
         removeMany(entries.filter(e => e.image));
     }
@@ -73,8 +65,7 @@ Singleton {
         clip(["unpin"].concat(list.map(p => String(p.line))), () => pinsFile.reload());
     }
 
-    // The texts of several entries as one, a line each, in the order given;
-    // pasted too unless `copyOnly`.
+    // several texts as one
     function useMany(list, copyOnly) {
         clip(["copy-many"].concat(list.filter(e => !e.image && !e.binary).map(e => String(e.id))).concat(copyOnly ? [] : ["--paste"]));
     }
@@ -83,7 +74,6 @@ Singleton {
         clip(["copy-pins"].concat(list.map(p => String(p.line))).concat(copyOnly ? [] : ["--paste"]));
     }
 
-    // An entry's whole text, for the preview pane: done(text) once read.
     function fullText(entry, done) {
         const p = reader.createObject(root, { command: [Paths.script("clipboard/clip.sh"), "text", String(entry.id)], done: done });
         p.running = true;
@@ -102,7 +92,6 @@ Singleton {
         clip(["qr", String(entry.id)]);
     }
 
-    // clip.sh with `args`; `then` runs once it is done (pin, delete).
     function clip(args, then) {
         const p = runner.createObject(root, { command: [Paths.script("clipboard/clip.sh")].concat(args) });
         p.exited.connect(() => {
@@ -113,7 +102,7 @@ Singleton {
         p.running = true;
     }
 
-    // A pin's line → its text: base64 → bytes → UTF-8.
+    // a pin line → text (base64, UTF-8)
     function decode(b64) {
         const abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
         const bytes = [];
@@ -144,8 +133,7 @@ Singleton {
             else if (c < 0xf0)
                 out += String.fromCharCode((c & 0x0f) << 12 | more() << 6 | more());
             else {
-                // Not UTF-8 (a Latin-1 pin, say): "�", never a throw that
-                // would leave the whole pin list unread.
+                // not UTF-8: "�", never a throw
                 const cp = (c & 0x07) << 18 | more() << 12 | more() << 6 | more();
                 out += c < 0xf5 && cp <= 0x10ffff ? String.fromCodePoint(cp) : "\ufffd";
             }
@@ -173,7 +161,6 @@ Singleton {
         }
     }
 
-    // "465\t[[ binary data 709 KiB png 932x555 ]]" or "466\tsome text".
     Process {
         id: list
         command: ["cliphist", "list"]
@@ -203,8 +190,7 @@ Singleton {
         }
     }
 
-    // The images, decoded once into $XDG_RUNTIME_DIR/cliphist for the
-    // thumbnails ("ID<TAB>PATH" lines; copies no longer listed are cleared).
+    // images decoded once into $XDG_RUNTIME_DIR/cliphist for thumbnails
     Process {
         id: decoder
         command: [Paths.script("clipboard/clip.sh"), "thumbs"]
