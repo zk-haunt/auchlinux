@@ -272,7 +272,7 @@ ShellRoot {
 
     // bedtime nudge
     Variants {
-        model: Bedtime.on ? Quickshell.screens : []
+        model: Wellbeing.bedtimeOn ? Quickshell.screens : []
 
         BedtimeView {}
     }
@@ -1032,7 +1032,7 @@ ShellRoot {
         BatterySaver.enabled;
         TimerState.anyRunning;
         NightSchedule.mode;
-        ScreenTime.todayKey;
+        Wellbeing.todayKey;
         Auth.active;
         DataUsage.today;
         BtAgent.ready;

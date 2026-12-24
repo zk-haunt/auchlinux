@@ -1,7 +1,7 @@
 import QtQuick
 
-// One typed character as a shape (a copy of the lock screen's
-// quickshell/lock/PasswordShape.qml, after end-4's): clover, rounded triangle,
+// One typed character as a shape (a copy of PasswordShape in the lock's
+// quickshell/lock/LockSurface.qml, after end-4's): clover, rounded triangle,
 // circle, burst, diamond, pill, pentagon (`kind`, 0-6), drawn at any size.
 Canvas {
     id: root

@@ -26,10 +26,10 @@ Item {
         return clamped ? Math.max(lo, Math.min(v, hi - size)) : v;
     }
 
-    // drag on the desktop (Settings > Display > Widgets, unless locked); saved
+    // drag on the desktop (unless locked in the editor); saved
     // on release. Self-placing widgets (`place`) glide instead.
     readonly property bool auto: (config?.place ?? "free") !== "free"
-    readonly property bool draggable: Prefs.widgetsDraggable && (config?.drag ?? true) && !auto
+    readonly property bool draggable: (config?.drag ?? true) && !auto
     property real dx: 0
     property real dy: 0
 

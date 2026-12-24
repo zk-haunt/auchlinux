@@ -16,7 +16,7 @@ Singleton {
         .concat(Bus.dictation === "listening" ? [{ kind: "dictation", icon: "\u{F036C}", text: "Listening… let go to type it", urgent: true }]
             : Bus.dictation === "writing" ? [{ kind: "dictation", icon: "\u{F036C}", text: "Writing…", urgent: true }] : [])
         .concat(Reminders.activities)
-        .concat(ScreenTime.eyeActivity)
+        .concat(Wellbeing.eyeActivity)
         .concat(found)
     readonly property var urgent: list.filter(a => a.urgent)
     readonly property var quiet: list.filter(a => !a.urgent)
@@ -76,7 +76,7 @@ Singleton {
         else if (a.kind === "packages")
             Bus.show("updates");
         else if (a.kind === "eyes")
-            ScreenTime.eyeUntil = 0;   // a click ends the rest early
+            Wellbeing.eyeUntil = 0;   // a click ends the rest early
         else if (a.kind === "reminder") {
             Bus.cardPage = "timeworld";
             Bus.show("calendar");

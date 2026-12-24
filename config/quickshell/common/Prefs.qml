@@ -171,8 +171,6 @@ Singleton {
     property alias wallRandomNsfw: adapter.wallRandomNsfw
     // no NSFW switch for the random wallpaper at all
     property alias noNsfwWallpapers: adapter.noNsfwWallpapers
-    // desktop widgets move by dragging
-    property alias widgetsDraggable: adapter.widgetsDraggable
     // the onmeds lock screen's clock: "digital" (the big time) or "cookie"
     property alias lockClock: adapter.lockClock
     // the lock screen over a blurred snapshot of your windows
@@ -547,7 +545,6 @@ Singleton {
             property string wallRandomSite: "konachan"
             property bool wallRandomNsfw: false
             property bool noNsfwWallpapers: true
-            property bool widgetsDraggable: true
             property string lockClock: "digital"
             property bool lockSnapshot: false
             property bool lockClockMiddle: false

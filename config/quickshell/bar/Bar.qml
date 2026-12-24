@@ -189,8 +189,8 @@ Scope {
                 monitorName: root.modelData.name
                 // OLED care: a pixel's shift now and then
                 transform: Translate {
-                    x: Bedtime.shift.x
-                    y: Bedtime.shift.y
+                    x: Wellbeing.shift.x
+                    y: Wellbeing.shift.y
                 }
             }
         }
