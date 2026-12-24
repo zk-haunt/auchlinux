@@ -11,14 +11,14 @@
 //   polkit/ admin prompt    cards/ centre drop-downs
 //   launcher/               apps/ quick apps (Super+R)
 //   calc/ Super+C           clipboard/ Super+V, emoji, glyphs
-//   windows/ Alt+Tab        power/ Super+Backspace
+//   power/ Super+Backspace  windows/ Alt+Tab, Super+Tab, pins, kill mode
 //   battery/ saver          timer/ timer, stopwatch, pomodoro
 //   draw/ canvas            drawers/ edge drawers
-//   overview/ Super+Tab     files/ Super+Shift+E
-//   lock/ lock screen       menu/ scripts' menus
-//   wallpaper/ picker       notifications/ popups
-//   osd/                    services/ data
-//   widgets/ parts          common/ theme, paths, state
+//   files/ Super+Shift+E    lock/ lock screen
+//   menu/ scripts' menus    wallpaper/ picker
+//   notifications/ popups   osd/
+//   services/ data          widgets/ parts
+//   common/ theme, paths, state
 //   styles/ other styles (Ctrl+Alt+W)
 //
 // Eclipse (styles/eclipse, minflair's desktop): while up this shell draws
@@ -52,7 +52,6 @@ import qs.network
 import qs.notifications
 import qs.osd
 import qs.themes
-import qs.overview
 import qs.pie
 import qs.polkit
 import qs.power
