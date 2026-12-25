@@ -366,8 +366,6 @@ Singleton {
     property alias crosshairColor: adapter.crosshairColor
     property alias crosshairSize: adapter.crosshairSize
     property alias crosshairAlways: adapter.crosshairAlways
-    // a Valorant crosshair code (style "code")
-    property alias crosshairCode: adapter.crosshairCode
     // the pinned picture { path, screen, x, y, w, alpha, through, shown }
     property alias pinnedPicture: adapter.pinnedPicture
     // tahoe's glass: "liquid", "frosted" or "clear"
@@ -662,7 +660,6 @@ Singleton {
             property string crosshairColor: "#3cff7a"
             property int crosshairSize: 24
             property bool crosshairAlways: false
-            property string crosshairCode: ""
             property var pinnedPicture: ({})
             property string macGlass: "liquid"
             property bool desktopMenu: true

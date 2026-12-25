@@ -999,4 +999,111 @@ Column {
         font.weight: Font.Normal
         color: Theme.textMuted
     }
+
+    // A list row (results, playlists, songs, recent): icon, title and note,
+    // round buttons (`act`); a click is `clicked`; `active` = playing now.
+    component MusicRow: Rectangle {
+        id: root
+
+        property string icon: "\u{F0388}"
+        property string title: ""
+        property string note: ""
+        property bool active: false
+        // [{ icon, act, danger }]
+        property var buttons: []
+
+        signal clicked
+
+        width: parent ? parent.width : 0
+        height: 42
+        radius: 14
+        color: rowMouse.containsMouse ? Theme.tileFillHigh : Theme.tileFill
+
+        Icon {
+            id: lead
+
+            x: 14
+            anchors.verticalCenter: parent.verticalCenter
+            text: root.icon
+            font.pixelSize: 16
+            color: root.active ? Theme.primary : Theme.textMuted
+        }
+
+        Column {
+            anchors.left: lead.right
+            anchors.leftMargin: 12
+            anchors.right: tools.left
+            anchors.rightMargin: 8
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 1
+
+            Label {
+                width: parent.width
+                text: root.title
+                elide: Text.ElideRight
+                font.pixelSize: 12
+                font.weight: root.active ? Font.Bold : Font.Medium
+                color: root.active ? Theme.primary : Theme.text
+            }
+
+            Label {
+                width: parent.width
+                visible: root.note !== ""
+                text: root.note
+                elide: Text.ElideRight
+                font.pixelSize: 10
+                font.weight: Font.Normal
+                color: Theme.textMuted
+            }
+        }
+
+        MouseArea {
+            id: rowMouse
+
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: root.clicked()
+        }
+
+        Row {
+            id: tools
+
+            anchors.right: parent.right
+            anchors.rightMargin: 8
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 4
+
+            Repeater {
+                model: root.buttons
+
+                Rectangle {
+                    id: btn
+
+                    required property var modelData
+
+                    width: 28
+                    height: 28
+                    radius: 14
+                    color: btnMouse.containsMouse ? Theme.withAlpha(modelData.danger ? Theme.error : Theme.primary, 0.18) : "transparent"
+
+                    Icon {
+                        anchors.centerIn: parent
+                        text: btn.modelData.icon
+                        font.pixelSize: 14
+                        color: btn.modelData.danger ? Theme.error : Theme.text
+                    }
+
+                    MouseArea {
+                        id: btnMouse
+
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: btn.modelData.act()
+                    }
+                }
+            }
+        }
+    }
 }
