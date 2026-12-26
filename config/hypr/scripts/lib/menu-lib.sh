@@ -26,6 +26,9 @@ emit() {
         '{text: $text, class: $class, alt: $class, tooltip: $tooltip, summary: $summary}'
 }
 
+# reply OK MESSAGE: the one JSON line a Tools card button's script prints.
+reply() { jq -cn --argjson ok "$1" --arg msg "$2" '{ok: $ok, msg: $msg}'; }
+
 # pick PROMPT MESSAGE: rows on stdin; prints the chosen row's index, or
 # nothing (and fails) on Esc. pick_markup: the same, rows are Pango markup.
 pick() {
