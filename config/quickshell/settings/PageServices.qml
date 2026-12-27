@@ -10,7 +10,8 @@ import QtQuick.Dialogs
 
 // Settings → Services: launcher, quick apps (Super+R) order, AI chat, screen
 // share, music recognition, web search, screen picker, magic pen, weather,
-// Timeworld, Booru, Bluetooth, stats and save folders.
+// Timeworld, Booru, keypress display, USB drives, security alerts, Bluetooth,
+// stats and save folders.
 SettingsPage {
     id: page
 
@@ -440,6 +441,23 @@ SettingsPage {
         command: [Paths.script("capture/screen-share.sh"), "--status"]
         stdout: StdioCollector {
             onStreamFinished: page.sharePicker = text.trim() === "on"
+        }
+    }
+
+    // the keypress display (services/KeyCast.qml, apps/KeyCastView.qml)
+    Section {
+        title: "Keypress display"
+        note: "Wayland keeps each app's keys from the others, so showmethekey's helper reads them (sudo pacman -S showmethekey); it asks for your password when it starts. It stops while the screen is locked, and it's hidden again at the next login."
+
+        SettingRow {
+            icon: "\u{F030C}"
+            title: "Show the keys you press (Super+Alt+K)"
+            text: "On: Super+Alt+K shows every key you press, low in the middle of the screen, and hides it again. Off: the key does nothing."
+
+            Toggle {
+                checked: Prefs.keyDisplay
+                onToggled: Prefs.keyDisplay = !Prefs.keyDisplay
+            }
         }
     }
 

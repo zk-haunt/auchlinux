@@ -142,7 +142,7 @@ NAMES = {
     shell_key("settings"): ("Settings", "Desktop"),
     shell_key("widgets"): ("Desktop widgets", "Desktop"),
     shell_key("card-ai"): ("AI chat and anime (left sidebar)", "Desktop"),
-    shell_key("card-pie"): ("Pie menu round the pointer", "Desktop"),
+    # shell_key("card-pie"): ("Pie menu round the pointer", "Desktop"),   (pie menu off for now)
     shell_key("card-shelf"): ("Drop shelf: files kept for a moment", "Desktop"),
     # Screen
     SCRIPTS + "capture/screenshot.sh s": ("Screenshot an area or a window", "Screen"),

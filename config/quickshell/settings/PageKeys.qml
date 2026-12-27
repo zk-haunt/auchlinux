@@ -398,29 +398,6 @@ SettingsPage {
         Keys.onShortcutOverride: event => event.accepted = true
     }
 
-    // ── The keys you press, on screen (services/KeyCast.qml) ─────────────
-    Section {
-        title: "Keypress display"
-        note: "Wayland keeps each app's keys from the others, so showmethekey's helper reads them (sudo pacman -S showmethekey; it asks for your password the first time, as its own app does). It stops while the screen is locked, and it's off again at the next login."
-
-        SettingRow {
-            icon: "\u{F030C}"
-            title: "Show the keys you press"
-            text: "Low in the middle of the screen, for a recording or showing someone a shortcut. Super+Alt+K turns it on and off."
-
-            Toggle {
-                checked: Bus.keyCast
-                onToggled: Bus.keyCast = !Bus.keyCast
-            }
-
-            below: Chips {
-                options: [{ label: "Shortcuts only", value: "shortcuts" }, { label: "Every key", value: "all" }]
-                value: Prefs.keyDisplayMode === "all" ? "all" : "shortcuts"
-                onPicked: v => Prefs.keyDisplayMode = v
-            }
-        }
-    }
-
     Section {
         title: "All keys"
         note: "Click a bind's keys, then press the new ones (Esc stops). The round buttons beside them put a bind back on its first keys, or switch it off. The arrows, the workspace numbers and the mouse binds stay as they are."

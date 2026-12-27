@@ -82,8 +82,8 @@ hl.bind(mainMod .. " + ALT + SHIFT + M", hl.dsp.exec_cmd("~/.config/hypr/scripts
 
 -- quick apps
 hl.bind(mainMod .. " + R", hl.dsp.global("quickshell:card-apps"))
--- pie menu (your rings in ~/.config/auch/pie.json)
-hl.bind(mainMod .. " + mouse:274", hl.dsp.global("quickshell:card-pie"))
+-- pie menu (your rings in ~/.config/auch/pie.json): off for now, see shell.qml
+-- hl.bind(mainMod .. " + mouse:274", hl.dsp.global("quickshell:card-pie"))
 
 hl.bind(mainMod .. " + grave", hl.dsp.global("quickshell:card-gamebar")) -- game bar via "super `"
 

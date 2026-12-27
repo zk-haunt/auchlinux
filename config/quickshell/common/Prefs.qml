@@ -107,8 +107,8 @@ Singleton {
     property alias pluginsOff: adapter.pluginsOff
     // frame looks: resting on a bar button opens its card
     property alias frameHoverCards: adapter.frameHoverCards
-    // keypress display: "shortcuts" or "all"
-    property alias keyDisplayMode: adapter.keyDisplayMode
+    // Settings → Services → Keypress display: Super+Alt+K may show the keys
+    property alias keyDisplay: adapter.keyDisplay
     // bedtime nudge { on, at } and the OLED pixel shift
     property alias bedtime: adapter.bedtime
     property alias oledShift: adapter.oledShift
@@ -503,7 +503,7 @@ Singleton {
             property bool layoutPerWindow: true
             property var pluginsOff: []
             property bool frameHoverCards: true
-            property string keyDisplayMode: "shortcuts"
+            property bool keyDisplay: false
             property var bedtime: ({ on: false, at: "23:30" })
             property bool oledShift: false
             property var notifRules: ({})

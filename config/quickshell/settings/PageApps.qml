@@ -680,7 +680,7 @@ SettingsPage {
             icon: "\u{F0431}"
             title: Plugins.all.length ? Plugins.all.length + (Plugins.all.length === 1 ? " plugin" : " plugins") : "No plugins yet"
             text: Plugins.all.length ? "Changed a plugin.json? Reload reads them all again (a folder added or taken away is noticed by itself)."
-                : "Add the examples copies four in to start from: the free disk space on the bar, a Trash tile, how much of the day has gone, and the uptime."
+                : "Add the examples copies three in to start from: a Trash tile, how much of the day has gone, and the uptime."
 
             Row {
                 spacing: 8

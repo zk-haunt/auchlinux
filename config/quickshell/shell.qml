@@ -52,7 +52,7 @@ import qs.network
 import qs.notifications
 import qs.osd
 import qs.themes
-import qs.pie
+// import qs.pie   (pie menu off for now; see the block below)
 import qs.polkit
 import qs.power
 import qs.services
@@ -505,16 +505,19 @@ ShellRoot {
         }
     }
 
-    // pie menu (Super + middle click; ~/.config/auch/pie.json)
-    Variants {
-        model: Style.headless ? [] : Quickshell.screens
-
-        OnDemand {
-            when: Bus.card === "pie"
-
-            PieMenu {}
-        }
-    }
+    // pie menu (Super + middle click; ~/.config/auch/pie.json): off for now.
+    // To bring it back: pie/PieMenu.qml from ~/auch/kept-out/pie, the import
+    // above, "card pie" in the shortcut list below, and its bind in
+    // programnkeys.lua.
+    // Variants {
+    //     model: Style.headless ? [] : Quickshell.screens
+    //
+    //     OnDemand {
+    //         when: Bus.card === "pie"
+    //
+    //         PieMenu {}
+    //     }
+    // }
 
     // undo toast
     Variants {
@@ -766,7 +769,7 @@ ShellRoot {
     // other keys the same way: "quickshell:card-launcher" = `auch-shell.sh card launcher`
     Variants {
         model: ["card launcher", "card power", "card calc", "card games", "card clipboard", "card wallpaper", "card kill",
-            "card media", "card apps", "card pie", "card gamebar", "card shelf", "card themes", "card screens",
+            "card media", "card apps", "card gamebar", "card shelf", "card themes", "card screens",
             "card snippets", "card windowinfo", "card files", "card notifications", "card controls", "card ai",
             "region search", "region translate", "toggle", "todo", "osk", "keys toggle", "pinPicture toggle",
             "pinPicture through", "bottom", "widgets", "settings", "snippet"]
@@ -897,6 +900,9 @@ ShellRoot {
 
         // key display: toggle, on, off
         function keys(what: string): void {
+            // only while Settings → Services → Keypress display allows it
+            if (!Prefs.keyDisplay)
+                return;
             Bus.keyCast = what === "on" ? true : what === "off" ? false : !Bus.keyCast;
         }
 
