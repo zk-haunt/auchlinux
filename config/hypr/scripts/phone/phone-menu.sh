@@ -13,7 +13,7 @@
 #   phone-menu.sh monitor    the device monitor (runs inside kitty)
 #   phone-menu.sh --json     the Tools card's Phone page: state, and below the
 #                            "Phone page" heading, its list and action subcommands
-#   phone-menu.sh hub-json   aluminium's Phone Hub (styles/aluminium/PhoneHub.qml):
+#   phone-menu.sh hub-json   aluminium's Phone Hub (styles/aluminium/CardHost.qml):
 #                            name, battery, silent or not, and the apps with
 #                            notifications waiting, in one round trip
 #   phone-menu.sh hub-do ACTION   silence | sound | lock | ring | photo: the
