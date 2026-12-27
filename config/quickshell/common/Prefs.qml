@@ -263,8 +263,6 @@ Singleton {
     property alias favourites: adapter.favourites
     // shown as "tiles" or a "ring"
     property alias quickAppsLook: adapter.quickAppsLook
-    // quick links [{ name, url }]
-    property alias quickLinks: adapter.quickLinks
     // apps pinned to a taskbar or dock (spyms, aluminium, tahoe)
     property alias pinned: adapter.pinned
     // the dock (tahoe, pacman): hiding and magnifying
@@ -585,7 +583,6 @@ Singleton {
 
             // a fresh install's quick apps (install-pac-nsetup.sh installs them)
             property string quickAppsLook: "tiles"
-            property var quickLinks: []
             property var favourites: ["app.zen_browser.zen", "code-oss", "discord", "org.telegram.desktop", "com.spotify.Client"]
             property var pinned: ["org.kde.dolphin", "app.zen_browser.zen", "kitty", "code-oss", "spotify", "discord"]
             property bool dockAutoHide: false

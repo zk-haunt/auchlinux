@@ -73,10 +73,6 @@ RUNTIME_EXCLUDES=(
   --exclude=/user/                    # hypr/user/
   # Your own changes to Hyprland's modules, loaded after each (hyprland.lua)
   --exclude=/custom/                  # hypr/custom/
-  # The start page's data, written by matugen, weather.sh and the shell
-  --exclude=auch-colors.css           # startpage/
-  --exclude=auch-weather.js
-  --exclude=auch-links.js
   # The screen-share picker's switch (hypr/scripts/capture/screen-share.sh install):
   # it holds this machine's path to the picker
   --exclude=/xdph.conf                # hypr/xdph.conf
@@ -104,7 +100,6 @@ FOLDERS=(
   "cliphist"                            # the clipboard history's size (max-items)
   "hypr"
   "kitty"
-  "startpage"                           # the browsers' start page (hypr/scripts/apps/startpage.sh)
   "menus"
   "matugen"
   "quickshell"                          # the desktop shell, every style (styles/eclipse too)

@@ -133,7 +133,7 @@ Singleton {
         action("gamebar", "Game bar", "Performance, sound, capture and music panels (Super+`)", "applications-games", () => card("gamebar"), ["fps", "overlay"]),
         action("vpn", "VPN…", "Your VPN profiles: >vpn, then Enter connects or disconnects one", "network-vpn", () => script("network/vpn.sh", ["toggle"]), ["wireguard", "tunnel"]),
         action("qr", "QR code…", "Type the text after it: >qr https://example.org", "view-barcode-qr", () => qr(""), ["qrcode", "barcode", "share"]),
-        action("link", "Quick links…", "Your sites: >link, then Enter opens one (Tools → Quick links edits them)", "web-browser", () => { Bus.show("hub"); Bus.cardPage = "links"; }, ["links", "bookmarks", "sites"]),
+        action("link", "Links…", "Your links: >link, then Enter opens one (Super+I keeps them)", "web-browser", () => Bus.show("snippets"), ["links", "bookmarks", "sites"]),
         action("pin", "Pin the clipboard's picture", "Over everything, games too (Super+Alt+I shows or hides it)", "image-x-generic", () => PinnedPicture.fromClipboard(), ["picture", "image", "float", "overlay"]),
         action("pinfile", "Pin a picture file…", "Over everything, games too", "image-x-generic", () => PinnedPicture.choose(), ["picture", "image", "float", "overlay"]),
         action("unpin", "Take the pinned picture down", "Or let clicks pass through it: Super+Alt+Shift+I", "image-x-generic", () => PinnedPicture.remove(), ["picture", "image", "remove"])
@@ -194,8 +194,8 @@ Singleton {
                     v.active ? "network-vpn" : "network-vpn-disconnected", () => script("network/vpn.sh", [v.active ? "down" : "up", v.name]), []));
         }
         if ((verb === "link" || verb === "links") && (words.length > 1 || text.endsWith(" "))) {
-            return (Prefs.quickLinks ?? []).filter(l => (l.name + " " + l.url).toLowerCase().includes(rest))
-                .map(l => action("link:" + l.url, l.name, l.url, "web-browser", () => open(l.url), []));
+            return Snippets.items.filter(s => Snippets.isLink(s) && (s.title + " " + s.text).toLowerCase().includes(rest))
+                .map(s => action("link:" + s.id, Snippets.plainTitle(s) || Snippets.autoTitle(s.text), s.text.trim(), "web-browser", () => Snippets.open(s), []));
         }
         if (verb === "qr" && (words.length > 1 || text.endsWith(" "))) {
             const said = text.trim().replace(/^qr\s*/i, "");

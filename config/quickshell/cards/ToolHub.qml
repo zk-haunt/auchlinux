@@ -33,7 +33,6 @@ Column {
             firewall: "FirewallPage",
             equalizer: "EqualizerPage",
             qr: "QrPage",
-            links: "LinksPage",
             servers: "ServersPage"
         })
     readonly property var pages: Object.keys(pageFiles)

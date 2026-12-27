@@ -29,9 +29,10 @@ DropWindow {
         open: root.open
     }
 
-    // Snippets view (Super+I; data in services/Snippets.qml): titled texts and
-    // links, pinned then most used. Typing searches titles; Tab adds texts.
-    //   Enter       copy               Shift+Enter  paste into the previous window
+    // Snippets view (Super+I; data in services/Snippets.qml): your links (a
+    // snippet that is one address) with their site icons, then the texts;
+    // pinned then most used in each. Typing searches titles; Tab adds texts.
+    //   Enter       copy (a link: open)  Shift+Enter  paste into the previous window
     //   Alt+Enter   edit once, copy    Ctrl+O       open a link
     //   Ctrl+N      new (from clipboard) Ctrl+P     pin
     //   Ctrl+E      edit               Delete       delete (twice)
@@ -79,6 +80,33 @@ DropWindow {
             Bus.card = "";
         }
 
+        // the links' site icons: address → file (apps-config.py link-icons, cached)
+        property var icons: ({})
+
+        function fetchIcons() {
+            const urls = Snippets.items.filter(x => Snippets.isLink(x)).map(x => x.text.trim());
+            if (urls.length === 0 || iconsProc.running)
+                return;
+            iconsProc.command = [Paths.script("apps/apps-config.py"), "link-icons"].concat(urls);
+            iconsProc.running = true;
+        }
+
+        function host(url) {
+            const m = /^(?:[a-z]+:\/\/)?(?:www\.)?([^\/?#\s]+)/i.exec(url.trim());
+            return m ? m[1] : url;
+        }
+
+        Process {
+            id: iconsProc
+            stdout: StdioCollector {
+                onStreamFinished: {
+                    try {
+                        view.icons = JSON.parse(text);
+                    } catch (e) {}
+                }
+            }
+        }
+
         function move(by) {
             deleteArmed = "";
             if (shown.length > 0)
@@ -94,7 +122,9 @@ DropWindow {
         // ── Using one ──
         // ({?...} blanks ask first: Snippets.request)
         function copy(s) {
-            if (s && Snippets.deliver(s, null, "copy"))
+            if (s && Snippets.isLink(s))
+                Snippets.open(s);
+            else if (s && Snippets.deliver(s, null, "copy"))
                 close();
         }
 
@@ -332,6 +362,7 @@ DropWindow {
                 current = 0;
                 search.forceActiveFocus();
                 Qt.callLater(takeRequest);
+                fetchIcons();
             }
         }
 
@@ -658,7 +689,7 @@ DropWindow {
                         cursorShape: Qt.PointingHandCursor
                         acceptedButtons: Qt.LeftButton | Qt.MiddleButton
                         onEntered: view.current = row.index
-                        // click copies, middle click pastes
+                        // click copies (a link opens), middle click pastes
                         onClicked: m => m.button === Qt.MiddleButton ? view.paste(row.modelData) : view.copy(row.modelData)
                     }
 
@@ -671,11 +702,26 @@ DropWindow {
                         radius: Theme.r(12)
                         color: row.arming ? Theme.withAlpha(Theme.error, 0.18) : Theme.tileFill
 
+                        Image {
+                            id: favicon
+                            anchors.centerIn: parent
+                            width: 24
+                            height: 24
+                            visible: row.link && !row.arming && status === Image.Ready
+                            source: row.link && view.icons[row.modelData.text.trim()] ? "file://" + view.icons[row.modelData.text.trim()] : ""
+                            sourceSize.width: 48
+                            sourceSize.height: 48
+                            fillMode: Image.PreserveAspectFit
+                            asynchronous: true
+                            smooth: true
+                        }
+
                         Icon {
                             anchors.centerIn: parent
-                            text: row.arming ? "\u{F09E7}" : row.link ? "\u{F0339}" : row.code ? "\u{F0169}" : "\u{F09A8}"
+                            visible: !favicon.visible
+                            text: row.arming ? "\u{F09E7}" : row.link ? "\u{F059F}" : row.code ? "\u{F0169}" : "\u{F09A8}"
                             font.pixelSize: 19
-                            color: row.arming ? Theme.error : row.isCurrent ? Theme.primary : Theme.textMuted
+                            color: row.arming ? Theme.error : row.isCurrent || row.link ? Theme.primary : Theme.textMuted
                         }
                     }
 
@@ -739,7 +785,7 @@ DropWindow {
 
                         Label {
                             width: parent.width
-                            text: row.lines.map(l => l.trim()).filter(l => l !== "").join("  ·  ")
+                            text: row.link ? view.host(row.modelData.text) : row.lines.map(l => l.trim()).filter(l => l !== "").join("  ·  ")
                             elide: Text.ElideRight
                             font.family: row.code ? Theme.monoFont : Theme.font
                             font.pixelSize: Theme.smallSize
@@ -769,7 +815,7 @@ DropWindow {
 
                         Repeater {
                             model: [
-                                { id: "open", icon: "\u{F03CC}", tip: "Open the link (Ctrl+O)", show: row.link },
+                                { id: "copy", icon: "\u{F018F}", tip: "Copy the address", show: row.link },
                                 { id: "pin", icon: "\u{F0403}", tip: row.modelData.pinned ? "Unpin (Ctrl+P)" : "Pin to the top (Ctrl+P)", show: true },
                                 { id: "once", icon: "\u{F018F}", tip: "Change a copy, just this once (Alt+Enter)", show: true },
                                 { id: "edit", icon: "\u{F03EB}", tip: "Edit (Ctrl+E)", show: true },
@@ -802,7 +848,10 @@ DropWindow {
                                     onClicked: {
                                         const s = row.modelData;
                                         view.current = row.index;
-                                        if (action.modelData.id === "open")
+                                        if (action.modelData.id === "copy") {
+                                            Snippets.copy(s);
+                                            view.close();
+                                        } else if (action.modelData.id === "open")
                                             Snippets.open(s);
                                         else if (action.modelData.id === "pin")
                                             Snippets.togglePin(s.id);
@@ -1253,7 +1302,7 @@ DropWindow {
                     model: view.editing === "fill" ? [["esc", "back"], ["tab", "next"], ["⇧↵", "paste"], ["↵", "next blank, then copy"]]
                         : view.editing === "once" ? [["esc", "back"], ["tab", "next"], ["⇧^↵", "paste"], ["^↵", "copy"]]
                         : view.editing !== "" ? [["esc", "back"], ["tab", "next"], ["^↵", "save"]]
-                        : [["del", "delete"], ["^P", "pin"], ["^E", "edit"], ["^N", "new"], ["alt ↵", "change & copy"], ["⇧↵", "paste"], ["↵", "copy"]].concat(view.selected && Snippets.isLink(view.selected) ? [["^O", "open"]] : [])
+                        : [["del", "delete"], ["^P", "pin"], ["^E", "edit"], ["^N", "new"], ["alt ↵", "change & copy"], ["⇧↵", "paste"], ["↵", view.selected && Snippets.isLink(view.selected) ? "open" : "copy"]]
 
                     Row {
                         required property var modelData

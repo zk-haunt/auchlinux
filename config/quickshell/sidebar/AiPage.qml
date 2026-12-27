@@ -186,6 +186,7 @@ Item {
             required property string author
             required property string call
             required property string callState
+            required property string context
             required property int index
 
             readonly property var parts: role === "assistant" && !error ? root.segments(text) : []
@@ -248,6 +249,15 @@ Item {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: message.role === "user" ? "You" : message.role === "tool" ? "Command output" : (message.author || "Model")
                                 font.pixelSize: 15
+                            }
+
+                            // sent with What I'm on
+                            Label {
+                                visible: message.context !== ""
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: "with what you're on"
+                                font.pixelSize: Theme.smallSize
+                                color: Theme.textMuted
                             }
                         }
 
@@ -676,7 +686,7 @@ Item {
 
             Label {
                 visible: input.text === ""
-                text: "Message the model… \"/\" for commands"
+                text: AiChat.withContext ? "Message the model… what you're on goes with it" : "Message the model… \"/\" for commands"
                 color: Theme.textMuted
             }
         }
@@ -747,6 +757,7 @@ Item {
             FooterChip {
                 glyph: "\u{F0322}"
                 text: "What I'm on"
+                tip: (AiChat.withContext ? "Goes with your next message, then off: " : "Send with your next message: ") + Machine.line(true) + ", and the date and time"
                 lit: AiChat.withContext
                 onClicked: {
                     AiChat.withContext = !AiChat.withContext;
@@ -843,6 +854,7 @@ Item {
         property string glyph
         property string text
         property bool lit: false
+        property string tip: ""
         signal clicked
 
         width: chipRow.implicitWidth + 20
@@ -877,6 +889,13 @@ Item {
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: chip.clicked()
+        }
+
+        Tooltip {
+            target: chip
+            text: chip.tip
+            hovered: chipArea.containsMouse && chip.tip !== ""
+            up: true
         }
     }
 }

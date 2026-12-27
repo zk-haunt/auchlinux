@@ -4,9 +4,9 @@ import Quickshell
 import Quickshell.Io
 import qs.common
 
-// Snippets (Super+I) in ~/.local/state/auch/snippets.json: pinned, then most
-// used; #tags in titles; deliver() fills {date} {time} {clipboard} {setup}
-// and asks for {?name}.
+// Snippets (Super+I) in ~/.local/state/auch/snippets.json: links (one
+// address) first, then texts; pinned, then most used; #tags in titles;
+// deliver() fills {date} {time} {clipboard} {setup} and asks for {?name}.
 Singleton {
     id: root
 
@@ -85,7 +85,7 @@ Singleton {
             }
             scored.push({ s: s, score: score });
         }
-        return scored.sort((a, b) => (b.s.pinned ? 1 : 0) - (a.s.pinned ? 1 : 0) || b.score - a.score
+        return scored.sort((a, b) => (isLink(b.s) ? 1 : 0) - (isLink(a.s) ? 1 : 0) || (b.s.pinned ? 1 : 0) - (a.s.pinned ? 1 : 0) || b.score - a.score
             || (b.s.uses || 0) - (a.s.uses || 0) || (b.s.made || 0) - (a.s.made || 0)).map(x => x.s);
     }
 

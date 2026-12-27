@@ -117,15 +117,3 @@ if [ ! -e "$offline" ] && [ "${air_on:-yes}" != no ] && [ -f "$cache" ] && { [ !
         fi
     fi
 fi
-
-# The browser's start page (config/startpage) reads the weather as a script,
-# auch-weather.js beside it, made again whenever the cache is newer, or it
-# still has another unit than °C (from when °F could be picked).
-page="${XDG_CONFIG_HOME:-$HOME/.config}/startpage"
-if [ -d "$page" ] && [ -f "$cache" ] && { [ "$cache" -nt "$page/auch-weather.js" ] || ! grep -qF '"unit":"°C"' "$page/auch-weather.js" 2>/dev/null; }; then
-    jq -c '{temp: (.current_condition[0].temp_C | tonumber),
-        unit: "°C", code: (.current_condition[0].weatherCode | tonumber),
-        desc: (.current_condition[0].weatherDesc[0].value | gsub("^\\s+|\\s+$"; "")), place: (.nearest_area[0].areaName[0].value // "")}' "$cache" 2>/dev/null \
-        | sed 's/^/window.AUCH_WEATHER = /; s/$/;/' > "$page/auch-weather.js.tmp" \
-        && [ -s "$page/auch-weather.js.tmp" ] && mv -f "$page/auch-weather.js.tmp" "$page/auch-weather.js"
-fi

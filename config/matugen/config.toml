@@ -84,11 +84,6 @@ input_path = "~/.config/matugen/templates/qt/kdeglobals-light"
 output_path = "~/.local/state/auch/qt/light/kdeglobals"
 
 # ── Other apps ───────────────────────────────────────────────────────────
-# the start page (config/startpage)
-[templates.startpage]
-input_path = "~/.config/matugen/templates/startpage-colors.css"
-output_path = "~/.config/startpage/auch-colors.css"
-
 # Zen Browser (zen-theme.sh copies it into the profiles it themes)
 [templates.zen]
 input_path = "~/.config/matugen/templates/zen-colors.css"

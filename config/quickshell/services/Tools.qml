@@ -34,7 +34,6 @@ Singleton {
         { name: "Quick Share", glyph: "\u{F0497}", status: ["network/quick-share.sh", "--status"], open: ["network/quick-share.sh"] },
         { name: "File shares", glyph: "\u{F024B}", status: ["network/smb-shares.sh", "--status"], open: ["network/smb-shares.sh"], page: "shares" },
         { name: "Wallpaper", glyph: "\u{F0E09}", status: ["wallpaper/wall-menu.sh", "--status"], open: ["wallpaper/wall-menu.sh"] },
-        { name: "Quick links", glyph: "\u{F0339}", icon: "\u{F0339}", page: "links", summary: "Your sites, a click away" },
         { name: "Servers", glyph: "\u{F048B}", status: ["apps/dev-servers.py", "--status"], page: "servers" },
         { name: "Games", glyph: "\u{F0297}", card: "games", icon: "\u{F0297}", summary: "Eleven little games · Super+Y" }
     ]

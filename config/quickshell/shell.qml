@@ -77,8 +77,6 @@ ShellRoot {
     // current style and its chrome file ("" for onmeds); switched a tick late so
     // no card is torn down while its bar holds it
     property string chromeStyle: Style.initial
-    // start page follows the desktop
-    readonly property string startPage: StartPage.dir
     property string chromeUrl: Style.initialChrome
 
     // bars failed to load: back to onmeds via the script
