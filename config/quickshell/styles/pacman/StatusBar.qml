@@ -201,7 +201,7 @@ PanelWindow {
 
             // the icons kept off the bar (Ctrl+click moves one back)
             Item {
-                visible: TrayPins.hidden > 0
+                visible: BarItems.trayHidden > 0
                 width: 24
                 height: 24
                 anchors.verticalCenter: parent.verticalCenter
@@ -234,9 +234,9 @@ PanelWindow {
 
                 TrayIcon {
                     anchors.verticalCenter: parent.verticalCenter
-                    shown: TrayPins.pinned(modelData.id)
+                    shown: BarItems.trayPinned(modelData.id)
                     tint: Prefs.trayTint ? root.c.text : "transparent"
-                    onPinToggled: TrayPins.toggle(modelData.id)
+                    onPinToggled: BarItems.trayToggle(modelData.id)
                 }
             }
         }

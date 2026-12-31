@@ -1,4 +1,4 @@
-/* Zen Browser's colours; zen-theme.sh puts them before data/zen-chrome.css
+/* Zen Browser's colours; zen-theme.sh puts them before its rules (chrome_rules)
    in each profile it themes. */
 --auch-accent: {{colors.primary.default.hex}};
 --auch-on-accent: {{colors.on_primary.default.hex}};

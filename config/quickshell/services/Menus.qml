@@ -14,6 +14,9 @@ Singleton {
     property var request: null
     property var client: null
     readonly property bool open: request !== null
+    // a style draws the menu itself (eclipse's Convex bar, from Bus.card
+    // "menu"): MenuWindow stays down
+    property bool hosted: false
 
     function accept(answer) {
         send(Object.assign({ ok: true }, answer));

@@ -757,7 +757,7 @@ Item {
             FooterChip {
                 glyph: "\u{F0322}"
                 text: "What I'm on"
-                tip: (AiChat.withContext ? "Goes with your next message, then off: " : "Send with your next message: ") + Machine.line(true) + ", and the date and time"
+                tip: (AiChat.withContext ? "Goes with your next message, then off: " : "Send with your next message: ") + AiChat.machine(true) + ", and the date and time"
                 lit: AiChat.withContext
                 onClicked: {
                     AiChat.withContext = !AiChat.withContext;

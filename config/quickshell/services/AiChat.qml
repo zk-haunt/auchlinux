@@ -1,6 +1,7 @@
 pragma Singleton
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Io
 import qs.common
 
@@ -79,11 +80,50 @@ Singleton {
     }
 
     // "What I'm on": the next message carries your distro, desktop, time and
-    // last app (Machine.qml), then it's off again
+    // last app (machine()), then it's off again
     property bool withContext: false
 
     function contextText() {
-        return "About my computer, for this question: " + Machine.line(true) + ". It's " + Qt.formatDateTime(new Date(), "dddd d MMMM yyyy, HH:mm") + ".";
+        return "About my computer, for this question: " + machine(true) + ". It's " + Qt.formatDateTime(new Date(), "dddd d MMMM yyyy, HH:mm") + ".";
+    }
+
+    // this computer, also for the {setup} snippet: read once, stays local
+    property string distro: ""
+    property string hyprland: ""
+    property string lastClass: ""
+    readonly property string lastApp: lastClass ? (AppInfo.name(lastClass) || lastClass) : ""
+
+    function machine(app) {
+        return (distro || "Linux") + ", Hyprland" + (hyprland ? " " + hyprland : "") + " with the auchlinux desktop (" + (Style.info?.name ?? Style.current) + " style)"
+            + (app && lastApp ? ", in " + lastApp : "");
+    }
+
+    function noteApp() {
+        const t = Hyprland.activeToplevel;
+        const cls = t?.wayland?.appId || t?.lastIpcObject?.class || "";
+        if (cls && cls !== "org.quickshell")
+            lastClass = cls;
+    }
+
+    Connections {
+        target: Hyprland
+        function onActiveToplevelChanged() {
+            root.noteApp();
+        }
+    }
+
+    Component.onCompleted: noteApp()
+
+    Process {
+        running: true
+        command: ["sh", "-c", '. /etc/os-release 2>/dev/null; printf "%s\\n" "${PRETTY_NAME:-$NAME}"; hyprctl version -j 2>/dev/null | jq -r ".tag // empty" | sed "s/^v//"']
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const l = text.split("\n");
+                root.distro = (l[0] ?? "").trim();
+                root.hyprland = (l[1] ?? "").trim();
+            }
+        }
     }
 
     function note(text, error) {
@@ -122,7 +162,7 @@ Singleton {
         }
         if (withContext) {
             withContext = false;
-            note("Sent with it: " + Machine.line(true) + ", " + Qt.formatDateTime(new Date(), "d MMM, HH:mm"));
+            note("Sent with it: " + machine(true) + ", " + Qt.formatDateTime(new Date(), "d MMM, HH:mm"));
             add("user", t, { context: contextText() });
         } else {
             add("user", t);

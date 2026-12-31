@@ -171,9 +171,9 @@ Scope {
                     model: SystemTray.items.values
 
                     TrayIcon {
-                        shown: !TrayPins.pinned(modelData.id)
+                        shown: !BarItems.trayPinned(modelData.id)
                         tint: Prefs.trayTint ? C.text : "transparent"
-                        onPinToggled: TrayPins.toggle(modelData.id)
+                        onPinToggled: BarItems.trayToggle(modelData.id)
                     }
                 }
             }

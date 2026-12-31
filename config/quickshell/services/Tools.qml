@@ -31,7 +31,7 @@ Singleton {
         { name: "Report IP/URL", glyph: "\u{F0026}", status: ["security/report-menu.sh", "--status"], open: ["security/report-menu.sh"], page: "report" },
         { name: "Phone", glyph: "\u{F011C}", status: ["phone/phone-menu.sh", "--status"], open: ["phone/phone-menu.sh"], page: "phone" },
         { name: "USB drives", glyph: "\u{F0553}", status: ["system/usb-drives.sh", "--status"], open: ["system/usb-drives.sh"] },
-        { name: "Quick Share", glyph: "\u{F0497}", status: ["network/quick-share.sh", "--status"], open: ["network/quick-share.sh"] },
+        { name: "Quick Share", glyph: "\u{F0497}", status: ["network/localsend.sh", "--status"], open: ["network/localsend.sh"] },
         { name: "File shares", glyph: "\u{F024B}", status: ["network/smb-shares.sh", "--status"], open: ["network/smb-shares.sh"], page: "shares" },
         { name: "Wallpaper", glyph: "\u{F0E09}", status: ["wallpaper/wall-menu.sh", "--status"], open: ["wallpaper/wall-menu.sh"] },
         { name: "Servers", glyph: "\u{F048B}", status: ["apps/dev-servers.py", "--status"], page: "servers" },

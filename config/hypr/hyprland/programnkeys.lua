@@ -127,8 +127,8 @@ hl.bind(mainMod .. " + SHIFT + E", hl.dsp.global("quickshell:card-files"))
 hl.bind(mainMod .. " + ALT + D", hl.dsp.exec_cmd("~/.config/hypr/scripts/apps/web-search.sh"))
 -- game mode
 hl.bind(mainMod .. " + G", luafunctions.toggle_gamemode2)
-hl.bind(mainMod .. " + comma", hl.dsp.exec_cmd("~/.config/hypr/scripts/clipboard/glyph-picker.sh"))
-hl.bind(mainMod .. " + period", hl.dsp.exec_cmd("~/.config/hypr/scripts/clipboard/emoji-picker.sh"))
+hl.bind(mainMod .. " + comma", hl.dsp.exec_cmd("~/.config/hypr/scripts/clipboard/symbol-picker.sh glyph"))
+hl.bind(mainMod .. " + period", hl.dsp.exec_cmd("~/.config/hypr/scripts/clipboard/symbol-picker.sh emoji"))
 -- notifications and controls
 hl.bind(mainMod .. " + Z", hl.dsp.global("quickshell:card-notifications"))
 hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.global("quickshell:card-controls"))

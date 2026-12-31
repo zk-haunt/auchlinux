@@ -5,7 +5,7 @@
 
 Reads the Nerd Font itself, so the list is exactly what the installed font
 draws: every private-use glyph with a set-name ("md-github") gets a line.
-glyph.db (beside this file, also read by glyph-picker.sh's fallback menu)
+glyph.db (beside this file, also read by symbol-picker.sh's fallback menu)
 adds the other names a glyph goes by. One line per glyph, tab-separated:
 
     glyph  set  name  other-names

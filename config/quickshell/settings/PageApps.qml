@@ -7,7 +7,7 @@ import qs.services
 import qs.widgets
 
 // Settings → Apps: default apps per type, login apps and printers, via
-// apps-config.py (xdg-mime, autostart folders) and printers.py (CUPS).
+// apps-config.py (xdg-mime, autostart folders, CUPS).
 SettingsPage {
     id: page
 
@@ -15,7 +15,7 @@ SettingsPage {
     property var cats: []
     property var starts: []
     property string addFilter: ""
-    // printers.py: { installed, running, default, printers: [{ name, state }], jobs: [{ id, printer, user, size }], tool }
+    // apps-config.py printers: { installed, running, default, printers: [{ name, state }], jobs: [{ id, printer, user, size }], tool }
     property var printing: ({})
     // apps-config.py webapps: { apps: [{ id, name, url, browser }], browsers: [{ id, label }] }
     property var web: ({})
@@ -121,13 +121,13 @@ SettingsPage {
     }
 
     function printer(args) {
-        doPrint.command = [Paths.script("system/printers.py")].concat(args);
+        doPrint.command = [page.tool, "printers"].concat(args);
         doPrint.running = true;
     }
 
     Process {
         id: readPrinters
-        command: [Paths.script("system/printers.py")]
+        command: [page.tool, "printers"]
         stdout: StdioCollector {
             onStreamFinished: {
                 try {

@@ -28,7 +28,9 @@ SRC="$REPO/config/greeter"
 DEST=/etc/greetd/auch
 DATA=/var/lib/auch-greeter
 SYNC="$REPO/config/hypr/scripts/look/login-screen-sync.sh"
-FILES=(shell.qml Login.qml LoginScreen.qml PasswordShape.qml ThemeBridge.qml ThemeUsers.qml ThemeSessions.qml hyprland.lua start-session.sh)
+FILES=(shell.qml Login.qml LoginScreen.qml PasswordShape.qml ThemeBridge.qml hyprland.lua start-session.sh)
+# shipped before, now inside ThemeBridge.qml: taken out of $DEST on update
+GONE=(ThemeUsers.qml ThemeSessions.qml)
 LOOKS=(onmeds corners candy winter)
 
 say() { printf '%s\n' "$*"; }
@@ -51,6 +53,7 @@ install_files() {
         [[ $f == *.sh ]] && mode=755 || mode=644
         sudo install -m "$mode" -o root -g root "$SRC/$f" "$DEST/$f"
     done
+    for f in "${GONE[@]}"; do sudo rm -f -- "$DEST/$f"; done
     # the SDDM looks (themes/), whole; the look picked stays as it was
     sudo rsync -rlt --delete --chown=root:root --chmod=D755,F644 "$SRC/themes/" "$DEST/themes/"
     # greetd's own config: the one it came with is kept once, beside it

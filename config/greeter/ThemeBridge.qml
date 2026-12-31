@@ -48,8 +48,20 @@ Singleton {
     }
 
     // ── userModel, sessionModel ──
-    property ThemeUsers userModel: ThemeUsers {}
-    property ThemeSessions sessionModel: ThemeSessions {}
+    // SDDM's userModel: a row per person (name, realName, icon, homeDir,
+    // needsPassword) and the one to show first
+    component UserList: ListModel {
+        property int lastIndex: 0
+        property string lastUser: ""
+        property bool containsAllUsers: true
+    }
+    // SDDM's sessionModel: a row per session (name, file, type, comment,
+    // exec) and the one to show first
+    component SessionList: ListModel {
+        property int lastIndex: 0
+    }
+    property UserList userModel: UserList {}
+    property SessionList sessionModel: SessionList {}
 
     function fillUsers() {
         userModel.clear();

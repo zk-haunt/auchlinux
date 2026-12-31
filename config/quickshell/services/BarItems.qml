@@ -2,6 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Quickshell.Services.SystemTray
 import qs.common
 
 // Your own bar items (Settings → Appearance → Your own items), shown in
@@ -15,6 +16,26 @@ import qs.common
 // alert, hide }. Each command runs once for all bars.
 Singleton {
     id: root
+
+    // tray icons on the bar or in the overflow (every style; Ctrl+click picks):
+    // network/Bluetooth applets on the bar by default, the rest per Prefs.trayPinNew
+    readonly property int trayHidden: SystemTray.items.values.filter(i => i.status !== Status.Passive && !trayPinned(i.id)).length
+
+    function trayPinned(id) {
+        if ((Prefs.trayPinned ?? []).includes(id))
+            return true;
+        if ((Prefs.trayUnpinned ?? []).includes(id))
+            return false;
+        return /nm-applet|network|blueman|bluetooth|^auch-readers$/i.test(id) || Prefs.trayPinNew;
+    }
+
+    function trayToggle(id) {
+        const on = !trayPinned(id);
+        const pins = (Prefs.trayPinned ?? []).filter(i => i !== id);
+        const unpins = (Prefs.trayUnpinned ?? []).filter(i => i !== id);
+        Prefs.trayPinned = on ? pins.concat([id]) : pins;
+        Prefs.trayUnpinned = on ? unpins : unpins.concat([id]);
+    }
 
     readonly property var items: (Prefs.barItems ?? []).filter(i => i && i.on !== false && (i.command ?? "").trim() !== "").concat(Plugins.barItems)
     // id → { text, icon, colour, tooltip, level, alert, hide, error }

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# gtk-font-picker.sh: a font family and size (Super+Shift+F), applied live to
-# GTK 3 and 4, GSettings, and XWayland apps (xsettingsd).
+# gtk-font-picker.sh: a font family and size, applied live to GTK 3 and 4,
+# GSettings, and XWayland apps (xsettingsd). The GTK theme picker's Font menu.
 #
 #   gtk-font-picker.sh                 the menus
 #   gtk-font-picker.sh FAMILY [SIZE]   that font, no menu (Eclipse's Settings →

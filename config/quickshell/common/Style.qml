@@ -532,20 +532,25 @@ Singleton {
             // Eclipse widgets our panels replace, in Eclipse's colours: widget id →
             // panel, or { card, page }
             taken: {
-                launcher: "launcher",
                 clipboard: "clipboard",
                 powerMenu: "power",
                 screenshot: "capture",
                 eclipse_keybinds: "keybinds",
                 pomodoro: { card: "timer", page: "pomodoro" },
-                controlCenter: "controls",
                 music: "media",
-                systemUsage: "system"
+                systemUsage: "system",
+                // the clock: onmeds' clock card on its Calendar tab
+                calendar: { card: "calendar", page: "calendar" }
             },
             forward: {
+                // the launcher and the file finder grow out of the Convex bar's
+                // centre, the controls from its right edge (else they are ours:
+                // AppState.takenBy)
+                launcher: "launcher",
+                files: "files",
+                controls: "controlCenter",
                 wallpaper: "wallpaper",
                 notifications: "notificationsCenter",
-                calendar: "calendar",
                 settings: "eclipse_settings",
                 bottom: "dashboard"
             },

@@ -172,7 +172,7 @@ Singleton {
             if (k === "clipboard")
                 return clip ?? "";
             if (k === "setup")
-                return Machine.line(false);
+                return AiChat.machine(false);
             const a = answers?.[q.trim()];
             return a === undefined ? all : a;
         });

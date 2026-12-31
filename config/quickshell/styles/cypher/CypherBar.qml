@@ -511,9 +511,9 @@ PanelWindow {
                 model: SystemTray.items.values
 
                 TrayIcon {
-                    shown: TrayPins.pinned(modelData.id)
+                    shown: BarItems.trayPinned(modelData.id)
                     tint: Prefs.trayTint ? C.text : "transparent"
-                    onPinToggled: TrayPins.toggle(modelData.id)
+                    onPinToggled: BarItems.trayToggle(modelData.id)
                 }
             }
         }
@@ -522,7 +522,7 @@ PanelWindow {
         // there are any (CardHost's "tray")
         Glyph {
             anchors.verticalCenter: parent.verticalCenter
-            visible: SystemTray.items.values.some(i => !TrayPins.pinned(i.id))
+            visible: SystemTray.items.values.some(i => !BarItems.trayPinned(i.id))
             glyph: root.showing("tray") ? "\u{F0143}" : "\u{F0140}"
             ink: C.a(C.cyan, 0.85)
             lit: root.showing("tray")

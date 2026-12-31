@@ -17,7 +17,6 @@ git clone https://github.com/zk-haunt/auchlinux.git ~/auchlinux && cd ~/auchlinu
 ./install-pac-nsetup.sh        # the packages, then the configs
 ./install-term-n-font.sh     # zsh, fonts, prompt
 ./install-greeter.sh         # login screen: greetd and the auch greeter
-./install-aur-aka-paru.sh    # optional: paru, for the AUR
 ```
 
 Reboot into Hyprland. `Super + /` lists every keybind; wallpapers go in

@@ -8,7 +8,8 @@
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 // Ported from impasto (andreumassanet/impasto, GPL-3.0) as it is: only the
-// imports changed, to the games' own theme (games/kit/Theme.qml).
+// imports changed, to the games' own theme (games/kit/Theme.qml), and its two
+// labels are plain words (impasto ran them through a translation hook).
 import QtQuick
 
 import Quickshell
@@ -481,8 +482,8 @@ FocusScope {
                 }
             }
 
-            Reading { caption: Tr.t("level"); value: String(root.level) }
-            Reading { caption: Tr.t("lines"); value: String(root.lines) }
+            Reading { caption: "level"; value: String(root.level) }
+            Reading { caption: "lines"; value: String(root.lines) }
         }
     }
 }

@@ -37,10 +37,24 @@ DropWindow {
         property bool open: false
         // hanging from the strip: the frame draws the surface
         property bool bare: false
+        // in another shell's panel (Eclipse's Convex centre): closing asks it
+        property bool hosted: false
+        signal closeRequested
+
+        function close() {
+            if (hosted)
+                closeRequested();
+            else
+                Bus.card = "";
+        }
         property var results: []
         property int current: 0
-        readonly property int rowHeight: 56
-        readonly property int visibleRows: 7
+        // Eclipse: minflair's own launcher look (one line a row, the name lit
+        // in the accent, the search in a soft pill, no key hints)
+        readonly property bool eclipse: Style.current === "eclipse"
+        readonly property int rowHeight: eclipse ? 44 : 56
+        readonly property int rowGap: eclipse ? 8 : 0
+        readonly property int visibleRows: eclipse ? 8 : 7
 
         // right-click menu: open, or add to/remove from Quick apps
         function openAppMenu(entry, item, m) {
@@ -75,7 +89,7 @@ DropWindow {
         function launch(entry) {
             if (!entry)
                 return;
-            Bus.card = "";
+            view.close();
             Apps.launch(entry);
         }
 
@@ -97,7 +111,7 @@ DropWindow {
         readonly property bool webSearch: Prefs.launcherWeb && results.length === 0 && search.text.trim() !== ""
 
         function searchWeb() {
-            Bus.card = "";
+            view.close();
             Quickshell.execDetached(["xdg-open", Engines.url(Prefs.searchEngine, search.text.trim())]);
         }
 
@@ -106,6 +120,19 @@ DropWindow {
                 search.text = Bus.launcherText;
                 Bus.launcherText = "";
                 refresh();
+                search.forceActiveFocus();
+            }
+        }
+
+        // hosted and already open: a prefix sent in (Bus.show with launcherText)
+        Connections {
+            target: Bus
+            enabled: view.hosted && view.open
+            function onLauncherTextChanged() {
+                if (Bus.launcherText === "")
+                    return;
+                search.text = Bus.launcherText;
+                Bus.launcherText = "";
                 search.forceActiveFocus();
             }
         }
@@ -119,8 +146,10 @@ DropWindow {
             }
         }
 
-        width: 620
-        height: column.implicitHeight + 28
+        implicitWidth: eclipse ? 700 : 620
+        implicitHeight: column.implicitHeight + 28
+        width: implicitWidth
+        height: implicitHeight
         radius: Theme.box(30)
         color: bare ? "transparent" : Theme.cardFill
         border.color: Theme.islandBorder
@@ -142,24 +171,24 @@ DropWindow {
             x: 14
             y: 14
             width: parent.width - 28
-            spacing: 10
+            spacing: view.eclipse ? 12 : 10
 
             // ── Search ──
             Search.Box {
                 id: searchBox
 
                 width: parent.width
-                height: 52
-                radius: Theme.box(height / 2)
-                focused: search.activeFocus
+                height: view.eclipse ? 40 : 52
+                radius: view.eclipse ? 14 : Theme.box(height / 2)
+                focused: search.activeFocus && !view.eclipse
 
                 Icon {
                     id: glass
-                    x: searchBox.plain ? Math.round(36 - width / 2) : 18
+                    x: searchBox.plain ? Math.round(36 - width / 2) : view.eclipse ? 16 : 18
                     anchors.verticalCenter: parent.verticalCenter
                     text: "\u{F0349}"
-                    font.pixelSize: 19
-                    color: Theme.primary
+                    font.pixelSize: view.eclipse ? 16 : 19
+                    color: view.eclipse ? Theme.textMuted : Theme.primary
                 }
 
                 TextInput {
@@ -174,8 +203,8 @@ DropWindow {
                     selectionColor: Theme.withAlpha(Theme.primary, 0.4)
                     selectedTextColor: Theme.text
                     font.family: Theme.font
-                    font.pixelSize: 16
-                    font.weight: Font.Medium
+                    font.pixelSize: view.eclipse ? 14 : 16
+                    font.weight: view.eclipse ? Font.Normal : Font.Medium
                     clip: true
                     focus: view.open
 
@@ -184,7 +213,7 @@ DropWindow {
                     Keys.onPressed: event => {
                         const ctrl = event.modifiers & Qt.ControlModifier;
                         if (event.key === Qt.Key_Escape) {
-                            Bus.card = "";
+                            view.close();
                         } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
                             if (view.webSearch)
                                 view.searchWeb();
@@ -222,9 +251,10 @@ DropWindow {
                     }
                 }
 
-                // match count, or the active prefix (accent)
+                // match count, or the active prefix (accent); Eclipse: the prefix only
                 Rectangle {
                     id: count
+                    visible: !view.eclipse || !!view.mode
                     anchors.right: parent.right
                     anchors.rightMargin: view.mode ? 12 : 14
                     anchors.verticalCenter: parent.verticalCenter
@@ -248,8 +278,11 @@ DropWindow {
             ListView {
                 id: list
 
+                readonly property int rows: Math.max(1, Math.min(view.results.length, view.visibleRows))
+
                 width: parent.width
-                height: Math.max(1, Math.min(view.results.length, view.visibleRows)) * view.rowHeight
+                height: rows * view.rowHeight + (rows - 1) * view.rowGap
+                spacing: view.rowGap
                 clip: true
                 model: view.results
                 currentIndex: view.current
@@ -258,10 +291,11 @@ DropWindow {
                 boundsBehavior: Flickable.StopAtBounds
 
                 highlight: Rectangle {
-                    radius: Theme.box(18)
-                    color: Theme.withAlpha(Theme.primary, 0.14)
+                    radius: view.eclipse ? 16 : Theme.box(18)
+                    color: view.eclipse ? Theme.tileFill : Theme.withAlpha(Theme.primary, 0.14)
 
                     Rectangle {
+                        visible: !view.eclipse
                         x: 4
                         anchors.verticalCenter: parent.verticalCenter
                         width: 4
@@ -283,6 +317,7 @@ DropWindow {
 
                     Rectangle {
                         id: iconTile
+                        visible: !view.eclipse
                         x: 16
                         anchors.verticalCenter: parent.verticalCenter
                         width: 40
@@ -299,6 +334,7 @@ DropWindow {
                     }
 
                     Column {
+                        visible: !view.eclipse
                         anchors.left: iconTile.right
                         anchors.leftMargin: 14
                         anchors.right: parent.right
@@ -326,6 +362,58 @@ DropWindow {
                         }
                     }
 
+                    // Eclipse: icon, name (accent and bold when picked), a short
+                    // muted description at the end
+                    Item {
+                        visible: view.eclipse
+                        anchors.fill: parent
+                        anchors.leftMargin: 16
+                        anchors.rightMargin: 16
+
+                        IconImage {
+                            id: flatIcon
+                            anchors.verticalCenter: parent.verticalCenter
+                            implicitSize: 24
+                            source: Quickshell.iconPath(row.modelData.icon, "application-x-executable")
+                            asynchronous: true
+                        }
+
+                        Label {
+                            anchors.left: flatIcon.right
+                            anchors.leftMargin: 16
+                            anchors.right: about.visible ? about.left : parent.right
+                            anchors.rightMargin: 12
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: row.modelData.name
+                            elide: Text.ElideRight
+                            font.pixelSize: 14
+                            font.weight: row.selected ? Font.Bold : Font.Normal
+                            color: row.selected ? Theme.primary : Theme.text
+                            scale: row.selected ? 1.02 : 1
+                            transformOrigin: Item.Left
+                            Behavior on color {
+                                ColorAnimation { duration: Theme.normal }
+                            }
+                            Behavior on scale {
+                                NumberAnimation { duration: Theme.normal; easing.type: Easing.OutQuint }
+                            }
+                        }
+
+                        Label {
+                            id: about
+                            anchors.right: parent.right
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: Math.min(implicitWidth, parent.width / 3)
+                            visible: text !== ""
+                            text: row.modelData.genericName || row.modelData.comment || ""
+                            elide: Text.ElideRight
+                            horizontalAlignment: Text.AlignRight
+                            font.pixelSize: 12
+                            font.weight: Font.Normal
+                            color: Theme.textMuted
+                        }
+                    }
+
                     MouseArea {
                         anchors.fill: parent
                         hoverEnabled: true
@@ -344,7 +432,7 @@ DropWindow {
                 Label {
                     anchors.centerIn: parent
                     visible: view.results.length === 0
-                    text: "No app matches “" + search.text + "”" + (view.webSearch ? "\n↵ searches " + Engines.byId(Prefs.searchEngine).label : "")
+                    text: (view.eclipse ? "No results found" : "No app matches “" + search.text + "”") + (view.webSearch ? "\n↵ searches " + Engines.byId(Prefs.searchEngine).label : "")
                     horizontalAlignment: Text.AlignHCenter
                     font.weight: Font.Normal
                     color: Theme.textMuted
@@ -357,6 +445,7 @@ DropWindow {
 
             // ── Keys ──────────────────────────────────────────────────────
             Row {
+                visible: !view.eclipse
                 anchors.right: parent.right
                 rightPadding: 6
                 spacing: 14

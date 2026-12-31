@@ -16,7 +16,7 @@ import qs.widgets
 DropWindow {
     id: root
 
-    readonly property bool shown: Menus.open && onScreen
+    readonly property bool shown: Menus.open && !Menus.hosted && onScreen
     readonly property bool held: shown || linger.running
     property real armedAt: 0
 
@@ -82,6 +82,9 @@ DropWindow {
         readonly property bool markup: request?.markup ?? false
         readonly property int rowHeight: Theme.menu.row
         readonly property int visibleRows: 9
+        // Eclipse: the field as its launcher's (launcher/Launcher.qml): a soft
+        // box, no accent ring, the prompt as the text it shows while empty
+        readonly property bool eclipse: Style.current === "eclipse"
 
         // set only by reset(): a password stays dots while fading
         property bool masked: false
@@ -182,7 +185,7 @@ DropWindow {
             x: 14
             y: 14
             width: parent.width - 28
-            spacing: 10
+            spacing: view.eclipse ? 12 : 10
 
             // back to the card it came from
             Item {
@@ -207,16 +210,16 @@ DropWindow {
                 id: searchBox
 
                 width: parent.width
-                height: Theme.menu.field
-                radius: Theme.pill(height)
-                focused: field.activeFocus
+                height: view.eclipse ? 40 : Theme.menu.field
+                radius: view.eclipse ? 14 : Theme.pill(height)
+                focused: field.activeFocus && !view.eclipse
                 underline: Theme.menu.underline
 
                 Rectangle {
                     id: promptChip
                     x: 7
                     anchors.verticalCenter: parent.verticalCenter
-                    visible: (view.request?.prompt ?? "") !== ""
+                    visible: !view.eclipse && (view.request?.prompt ?? "") !== ""
                     width: visible ? promptLabel.implicitWidth + 24 : 0
                     height: parent.height - 14
                     radius: Theme.pill(height)
@@ -233,11 +236,11 @@ DropWindow {
 
                 Icon {
                     id: glass
-                    x: promptChip.visible ? promptChip.x + promptChip.width + 12 : searchBox.plain ? Math.round(26 - width / 2) : 18
+                    x: promptChip.visible ? promptChip.x + promptChip.width + 12 : searchBox.plain ? Math.round(26 - width / 2) : view.eclipse ? 16 : 18
                     anchors.verticalCenter: parent.verticalCenter
                     visible: !view.inputOnly
                     text: "\u{F0349}"
-                    font.pixelSize: 17
+                    font.pixelSize: view.eclipse ? 16 : 17
                     color: Theme.textMuted
                 }
 
@@ -245,7 +248,7 @@ DropWindow {
                     id: field
 
                     anchors.left: glass.visible ? glass.right : promptChip.right
-                    anchors.leftMargin: glass.visible ? (searchBox.plain && !promptChip.visible ? 50 - glass.x - glass.width : 12) : (promptChip.visible ? 14 : 20)
+                    anchors.leftMargin: glass.visible ? (searchBox.plain && !promptChip.visible ? 50 - glass.x - glass.width : view.eclipse ? 14 : 12) : (promptChip.visible ? 14 : view.eclipse ? 9 : 20)
                     anchors.right: parent.right
                     anchors.rightMargin: 20
                     anchors.verticalCenter: parent.verticalCenter
@@ -253,7 +256,7 @@ DropWindow {
                     selectionColor: Theme.withAlpha(Theme.primary, 0.4)
                     selectedTextColor: Theme.text
                     font.family: Theme.font
-                    font.pixelSize: 15
+                    font.pixelSize: view.eclipse ? 14 : 15
                     echoMode: view.masked ? TextInput.Password : TextInput.Normal
                     clip: true
 
@@ -286,8 +289,8 @@ DropWindow {
                     Search.Hint {
                         anchors.verticalCenter: parent.verticalCenter
                         visible: field.text === ""
-                        pixelSize: 15
-                        parts: [view.inputOnly ? "Type here" : "Type to filter"]
+                        pixelSize: view.eclipse ? 16 : 15
+                        parts: [view.eclipse && (view.request?.prompt ?? "") !== "" ? view.request.prompt : view.inputOnly ? "Type here" : "Type to filter"]
                     }
                 }
             }

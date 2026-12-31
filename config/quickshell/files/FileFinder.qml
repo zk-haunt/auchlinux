@@ -41,6 +41,18 @@ DropWindow {
         property bool open: false
         // hanging from the strip: the frame draws the surface
         property bool bare: false
+        // in another shell's panel (Eclipse's Convex centre): closing asks it
+        property bool hosted: false
+        signal closeRequested
+
+        function close() {
+            if (hosted)
+                closeRequested();
+            else
+                Bus.card = "";
+        }
+        // Eclipse: the launcher's minflair look (soft search pill, plain highlight)
+        readonly property bool eclipse: Style.current === "eclipse"
         // current folder, kept between openings
         property string folder: Paths.home
         property bool everywhere: false
@@ -106,18 +118,18 @@ DropWindow {
                 go(f.path);
                 return;
             }
-            Bus.card = "";
             Run.app(["xdg-open", f.path]);
+            close();
         }
 
         function reveal(f) {
-            Bus.card = "";
             Run.app(f ? ["dolphin", "--select", f.path] : ["dolphin", folder]);
+            close();
         }
 
         function copyPath(f) {
             Quickshell.execDetached(["wl-copy", "--", f ? f.path : folder]);
-            Bus.card = "";
+            close();
         }
 
         function size(n) {
@@ -236,8 +248,10 @@ DropWindow {
             }
         }
 
-        width: 680
-        height: column.implicitHeight + 28
+        implicitWidth: 680
+        implicitHeight: column.implicitHeight + 28
+        width: implicitWidth
+        height: implicitHeight
         radius: 30
         color: bare ? "transparent" : Theme.cardFill
         border.color: Theme.islandBorder
@@ -259,22 +273,22 @@ DropWindow {
             x: 14
             y: 14
             width: parent.width - 28
-            spacing: 10
+            spacing: view.eclipse ? 12 : 10
 
             // ── Search ────────────────────────────────────────────────────
             Search.Box {
                 width: parent.width
-                height: 52
-                radius: height / 2
-                focused: search.activeFocus
+                height: view.eclipse ? 40 : 52
+                radius: view.eclipse ? 14 : height / 2
+                focused: search.activeFocus && !view.eclipse
 
                 Icon {
                     id: glyph
-                    x: 18
+                    x: view.eclipse ? 16 : 18
                     anchors.verticalCenter: parent.verticalCenter
                     text: view.everywhere ? "\u{F0349}" : "\u{F024B}"
-                    font.pixelSize: 19
-                    color: Theme.primary
+                    font.pixelSize: view.eclipse ? 16 : 19
+                    color: view.eclipse ? Theme.textMuted : Theme.primary
                 }
 
                 TextInput {
@@ -289,8 +303,8 @@ DropWindow {
                     selectionColor: Theme.withAlpha(Theme.primary, 0.4)
                     selectedTextColor: Theme.text
                     font.family: Theme.font
-                    font.pixelSize: 16
-                    font.weight: Font.Medium
+                    font.pixelSize: view.eclipse ? 14 : 16
+                    font.weight: view.eclipse ? Font.Normal : Font.Medium
                     clip: true
                     focus: view.open
 
@@ -320,7 +334,7 @@ DropWindow {
                             if (search.text)
                                 search.text = "";
                             else
-                                Bus.card = "";
+                                view.close();
                         } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
                             if (ctrl)
                                 view.reveal(view.selected);
@@ -355,7 +369,7 @@ DropWindow {
                     Search.Hint {
                         anchors.verticalCenter: parent.verticalCenter
                         visible: search.text === ""
-                        pixelSize: 16
+                        pixelSize: view.eclipse ? 14 : 16
                         parts: [view.everywhere ? "Search everywhere in ~" : "Filter " + view.tilde(view.folder)]
                     }
                 }
@@ -483,9 +497,10 @@ DropWindow {
 
                 highlight: Rectangle {
                     radius: 16
-                    color: Theme.withAlpha(Theme.primary, 0.14)
+                    color: view.eclipse ? Theme.tileFill : Theme.withAlpha(Theme.primary, 0.14)
 
                     Rectangle {
+                        visible: !view.eclipse
                         x: 4
                         anchors.verticalCenter: parent.verticalCenter
                         width: 4

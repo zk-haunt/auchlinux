@@ -1193,7 +1193,7 @@ DropWindow {
                             { f: "{date}", tip: "Today's date, when it's used" },
                             { f: "{time}", tip: "The time, when it's used" },
                             { f: "{clipboard}", tip: "What's copied, when it's used" },
-                            { f: "{setup}", tip: "This computer: " + Machine.line(false) },
+                            { f: "{setup}", tip: "This computer: " + AiChat.machine(false) },
                             { f: "{?name}", tip: "A blank asked for each time (type over “name”: {?client}, {?link})" }
                         ]
 

@@ -35,11 +35,17 @@ Column {
     property bool editing: false
     // the brightness slider (Settings); the edge drawer has its own already
     property bool showBrightness: Prefs.quickBrightness
+    // in another shell's panel (Eclipse's right drawer): closing asks it
+    property bool hosted: false
+    signal closeRequested
     readonly property var tiles: ({ wifi: tile_wifi, bluetooth: tile_bluetooth, nightlight: tile_nightlight, caffeine: tile_caffeine, updates: tile_updates, mic: tile_mic, speaker: tile_speaker, vpn: tile_vpn, dnd: tile_dnd, dark: tile_dark, flashbang: tile_flashbang, greyscale: tile_greyscale, invert: tile_invert, paper: tile_paper, airplane: tile_airplane, offline: tile_offline, saver: tile_saver, record: tile_record, picker: tile_picker })
 
     function launch(argv) {
-        Bus.card = "";
         Run.app(argv);
+        if (hosted)
+            closeRequested();
+        else
+            Bus.card = "";
     }
 
     spacing: 10

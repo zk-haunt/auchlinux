@@ -129,8 +129,8 @@ NAMES = {
     shell_key("snippet"): ("The selected text as a new snippet", "Utilities"),
     shell_key("card-files"): ("Find files", "Utilities"),
     SCRIPTS + "apps/web-search.sh": ("Search the web", "Utilities"),
-    SCRIPTS + "clipboard/emoji-picker.sh": ("Emoji, copied", "Utilities"),
-    SCRIPTS + "clipboard/glyph-picker.sh": ("Nerd Font icons, copied", "Utilities"),
+    SCRIPTS + "clipboard/symbol-picker.sh emoji": ("Emoji, copied", "Utilities"),
+    SCRIPTS + "clipboard/symbol-picker.sh glyph": ("Nerd Font icons, copied", "Utilities"),
     "hyprpicker -a -f hex": ("Pick a colour, hex copied", "Utilities"),
     shell_key("todo"): ("Add a to-do", "Utilities"),
     SCRIPTS + "system/updates.sh upgrade": ("Updates", "Utilities"),
@@ -188,7 +188,6 @@ NAMES = {
     SCRIPTS + "look/change-animation.sh": ("Animations", "Looks"),
     SCRIPTS + "look/change-workflow.sh": ("Workflow preset", "Looks"),
     SCRIPTS + "look/gtk-theme-picker.sh": ("GTK theme", "Looks"),
-    SCRIPTS + "look/gtk-font-picker.sh": ("GTK font", "Looks"),
     "luafunctions.toggle_zsh_theme": ("Terminal prompt style", "Looks"),
     # Session
     SCRIPTS + "system/lock.sh": ("Lock", "Session"),

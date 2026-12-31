@@ -319,7 +319,7 @@ Item {
             Item {
                 id: trayMore
 
-                visible: TrayPins.hidden > 0
+                visible: BarItems.trayHidden > 0
                 width: Theme.itemHeight
                 height: Theme.itemHeight
 
@@ -346,7 +346,7 @@ Item {
 
                 Tooltip {
                     target: trayMore
-                    text: TrayPins.hidden + " more · Ctrl+click an icon to move it on or off the bar"
+                    text: BarItems.trayHidden + " more · Ctrl+click an icon to move it on or off the bar"
                     hovered: trayMoreArea.containsMouse && Bus.card !== "tray"
                 }
             }
@@ -360,9 +360,9 @@ Item {
                 id: tray
                 model: SystemTray.items
                 delegate: TrayIcon {
-                    shown: TrayPins.pinned(modelData.id)
+                    shown: BarItems.trayPinned(modelData.id)
                     tint: Prefs.trayTint ? Theme.text : "transparent"
-                    onPinToggled: TrayPins.toggle(modelData.id)
+                    onPinToggled: BarItems.trayToggle(modelData.id)
                 }
             }
         }
@@ -390,9 +390,9 @@ Item {
             Repeater {
                 model: SystemTray.items
                 delegate: TrayIcon {
-                    shown: !TrayPins.pinned(modelData.id)
+                    shown: !BarItems.trayPinned(modelData.id)
                     tint: Prefs.trayTint ? Theme.text : "transparent"
-                    onPinToggled: TrayPins.toggle(modelData.id)
+                    onPinToggled: BarItems.trayToggle(modelData.id)
                 }
             }
         }

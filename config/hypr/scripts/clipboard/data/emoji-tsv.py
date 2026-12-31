@@ -5,7 +5,7 @@
     python3 emoji-tsv.py emoji-test.txt > emoji.tsv
 
 Unicode's emoji-test.txt gives every emoji in keyboard order with its group and
-name; emoji.db (beside this file, also read by emoji-picker.sh's fallback menu)
+name; emoji.db (beside this file, also read by symbol-picker.sh's fallback menu)
 adds search words. One line per emoji, tab-separated:
 
     emoji  group  name  words  tones
